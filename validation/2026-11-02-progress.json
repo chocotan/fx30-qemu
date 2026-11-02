@@ -7,7 +7,7 @@
       "liro: Unknown symbol pciatu_map / pciatu_unmap (no PCIe ATU / CP link)",
       "udif cdev_ioctl: uipc warning ret = -1020 / -1021 / -1024"
     ],
-    "summary": "original app waits for uipc service replies that have no receiver in this VM"
+    "summary": "UI engine (Stella) runs and issues drawing-like sync_direct traffic, but no service answers 0x86f/0x83f/0x8fc and no screen is created"
   },
   "date": "2026-11-02",
   "goal": "reach the original shooting screen and menu, no CMOS requirement",
@@ -32,7 +32,7 @@
     "libimdb_mask_patch": "A7C2 mask-bit patch has no effect on FX30: table layout differs and UsbBusPower still loaded",
     "monitor_shim": "null-safe MonQueue/MonDrv shims remove the libMWF+0x409d0 crash but capture no error text; that crash was a timing side effect, not the app root cause",
     "two_vcpu_serial_input": "PL011 RX never arrives at -smp 2 (uart-pl011 IRQ count stays 0; not a DTB issue)",
-    "usb_kernel_modules": "usb_portMonitor.ko and usb_current.ko fault the kernel (NULL call in udm_usbprtm/udm_usbcur)"
+    "usb_kernel_modules": "usb_current.ko/usb_buspwr.ko fault the kernel (udm_usbcur/udm_usbprtm at 0x0); they are removed from the image"
   },
   "not_verified": {
     "cmos_or_capture": false,
@@ -46,6 +46,11 @@
   },
   "package": "fx30-qemu",
   "runtime": {
+    "app_profile": {
+      "autostart": true,
+      "reason": "two vCPU is the only profile where the UI engine starts; serial input is unusable at 2 vCPU so init runs the session",
+      "smp": 2
+    },
     "cpio_bytes": 605024256,
     "cpio_sha256_note": "raw newc cpio embeds file mtimes, so the digest changes on every rebuild; native-assets.json records the digest of the run it describes",
     "dtb": "fixed-address: DTB 0x400002000, kernel 0x400080000, initrd 0x440000000",
@@ -72,6 +77,12 @@
   "verified": {
     "app_graphics_context": "CGL-VERSION: \"20180404MCA\" (GLES context created)",
     "app_process_started": true,
+    "app_ui_engine_evidence": [
+      "CGL-VERSION: \"20180404MCA\"",
+      "I/stella: Created HeapAllocator",
+      "mpMemoryHeap 0x410524000-0x410924000"
+    ],
+    "app_ui_engine_started": true,
     "camera_init_module_chain": {
       "evidence": "menu-runs/app-*/evidence.json",
       "failed": 0,
@@ -104,11 +115,15 @@
       ],
       "observed_sends": [
         "0x8f013a",
+        "0x8f0313",
         "0x3e014d",
         "0x14c0424",
-        "0x61003c",
-        "0x811006e9",
-        "0x910042"
+        "0x80cf016d",
+        "0x80924127",
+        "0x910040",
+        "0x910041",
+        "0x910042",
+        "0x90013d"
       ],
       "source": "guest/fx30_ipc_tap.c"
     },

@@ -117,6 +117,22 @@ def run_app(guest, seconds=45, command=None, poll=1.0):
     return bytes(observed)
 
 
+def watch(guest, seconds=45, poll=1.0):
+    """Collect console output for a guest that runs the session by itself."""
+    console = guest.console
+    offset = 0
+    started = time.monotonic()
+    observed = bytearray()
+    while time.monotonic() - started < seconds:
+        chunk = console.read_bytes()[offset + len(observed):]
+        if chunk:
+            observed.extend(chunk)
+        if guest.proc.poll() is not None:
+            break
+        time.sleep(poll)
+    return bytes(observed)
+
+
 def evidence(text):
     """Summarise the console stream into checkable facts (no success claims)."""
     blob = text.decode('utf-8', 'replace')

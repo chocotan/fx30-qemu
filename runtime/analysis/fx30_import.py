@@ -45,6 +45,13 @@ BOOT_FILES = ('av-cam.bin', 'bonobo.bin', 'btfw32.tlv', 'btfw32a.tlv', 'btnv32.b
 # removed so libIMDB's dlopen fails cleanly instead of entering a NULL callback;
 # the same entries are also dropped from the IMDB target mask.
 HARDWARE_ONLY_LIBS = ('libUsbBusPower.so',)
+# Kernel modules that need the CXD90057 USB IC. Measured 2026-11-02: loading
+# usb_current/usb_buspwr makes kernel threads udm_usbcur/udm_usbprtm fault at 0x0,
+# and the firmware's own USB service fails to register its uipc queue either way.
+# They are removed from the image so the guest never insmods them.
+HARDWARE_ONLY_MODULES = ('usb_current.ko', 'usb_buspwr.ko', 'usb_beets.ko',
+                         'usb_portMonitor.ko', 'usbg_buspower.ko', 'usbg_sen.ko',
+                         'usb_extcmd.ko')
 IMDB_MASK_CLEAR = {'UsbBusPower', 'InfraUsbCmn', 'sensapi', 'UsbControl', 'BusPower',
                    'Hotplug', 'InfraCrypt', 'InfraMediaPwrMgr', 'NetServiceTethering',
                    'TetheringResource'}
@@ -285,6 +292,11 @@ export LD_LIBRARY_PATH=/usr/lib:/lib
 export HOME=/
 export TOPRC=/etc/toprc
 echo FX30_GUEST_READY
+if grep -q 'fx30.run=1' /proc/cmdline; then
+  # Unattended session: the host cannot use the serial port as a shell when the
+  # guest runs with more than one vCPU, so the bring-up is executed by init.
+  /bin/sh /simulation/session.sh
+fi
 exec /bin/sh </dev/ttyAMA0 >/dev/ttyAMA0 2>&1
 """
 
@@ -352,6 +364,12 @@ def build_rootfs(fw, dest, identity):
     # 4. Remove libraries whose hardware service cannot initialise in this VM.
     # libIMDB's mask table layout differs from the A7C2 generation, so no mask edit
     # is attempted here; the absence of the library makes IMDB's dlopen fail cleanly.
+    removed_modules = []
+    for name in HARDWARE_ONLY_MODULES:
+        target = dest / 'usr/kmod' / name
+        if target.exists():
+            target.unlink()
+            removed_modules.append(name)
     for name in HARDWARE_ONLY_LIBS:
         target = dest / 'usr/lib' / name
         if target.exists() and name not in KEEP_LIBS:
@@ -364,15 +382,37 @@ def build_rootfs(fw, dest, identity):
         (dest / 'simulation').mkdir(exist_ok=True)
         for item in sorted(tap_dir.glob('*.so')):
             shutil.copy2(item, dest / 'simulation' / item.name)
+    write_session(dest)
     (dest / 'init').write_text(INIT_TEMPLATE)
     (dest / 'init').chmod(0o755)
     return {
         'model': '%#x' % identity.model, 'version': identity.version, 'region': identity.region,
         'package_sha256': identity.sha, 'crypter': identity.crypter,
         'removed_libs': list(HARDWARE_ONLY_LIBS),
+        'removed_modules': removed_modules,
         'libimdb_sha256': sha256((dest / 'usr/lib/libIMDB.so').read_bytes()),
         'rootfs': {'files': 0},
     }
+
+
+def write_session(dest):
+    """Guest bring-up script used by the unattended profile (fx30.run=1)."""
+    sys.path.insert(0, str(KIT))
+    import fx30_session
+    lines = ['#!/bin/busybox sh', 'echo FX30_SESSION_START']
+    for command in fx30_session.setup_commands():
+        lines.append(command)
+    lines.append('echo FX30_SESSION_MODULES_DONE')
+    lines.append('if grep -q \'fx30.tap=1\' /proc/cmdline; then')
+    lines.append('  LD_PRELOAD="/simulation/fx30_ipc_tap.so" ' + fx30_session.APP_COMMAND)
+    lines.append('else')
+    lines.append('  ' + fx30_session.APP_COMMAND)
+    lines.append('fi')
+    lines.append('echo FX30_SESSION_APP_STARTED')
+    (dest / 'simulation').mkdir(exist_ok=True)
+    script = dest / 'simulation/session.sh'
+    script.write_text('\n'.join(lines) + '\n')
+    script.chmod(0o755)
 
 
 def build_cpio(root, output):

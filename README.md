@@ -3,9 +3,9 @@
 在 Linux 电脑上用 QEMU 跑 Sony ILME-FX30（FX30）的原厂固件：解包官方更新包、按相机自己的
 `/sbin/initrc` 顺序加载内核模块、启动原厂进程 `bootin.elf` → `im.elf`。
 
-> **当前状态（2026-11-02）**：内核、guest 根文件系统、相机模块链和原厂应用**都能实际跑起来**，
-> 但**还没有进入拍摄页面或菜单**。应用初始化到图形上下文（CGL/GLES）后停在
-> `uipc` 端点 `0x8fc`，等待一个本 VM 里不存在的服务应答。详见
+> **当前状态（2026-11-02）**：内核、guest 根文件系统、相机模块链、原厂应用和 Sony UI 引擎
+> （Stella）**都能实际跑起来**，但**还没有进入拍摄页面或菜单**：应用在等 `uipc` 端点
+> （`0x86f` 轮询、`0x83f`/`0x8fc` 无接收方）的应答，且没有建屏/像素输出。详见
 > [进展与阻塞](report/2026-11-02-fx30-qemu-bringup/README.md)。
 
 本包是 [A7C II QEMU 运行时](../a7c2-qemu/) 的姐妹项目：复用了它的 QEMU 板级补丁、
@@ -21,6 +21,7 @@
 | 内核启动到 guest shell | `Linux (none) 4.9.337-scel+ #1 SMP PREEMPT Thu Dec 25 02:47:45 JST 2025` |
 | 相机模块链 | `insmod_drv1`/`insmod_drv2` 的 20 个模块全部 `rc=0`（含 `osal_uipc`、`ldec`、`utimer`、`dmm`、`upm`、`grm_ma`） |
 | 原厂应用启动 | `bootin.elf 'target=qemu ' dmode=3` 拉起 `im.elf`；库加载、`CGL-VERSION: "20180404MCA"`、GRM 内存区打印 |
+| 原厂 UI 引擎（Stella） | `I/stella(...): Created HeapAllocator`，按 `kemco.txt` 的 `wbimem=` 建堆（0x410524000…） |
 | 虚拟 SD / 磁盘 | ❌ 未实现（本阶段不做） |
 | 拍摄页面 / 菜单 | ❌ 未实现（停在 uipc 等待） |
 | CMOS / 取景 | ❌ 未实现（本次目标不含） |
@@ -46,11 +47,15 @@ QEMU 二进制与 `libfdt` 已随包提供（`runtime/sources/`），无需重�
 ./start.sh shell --command 'uname -a'
 ```
 
-4. 按相机顺序加载模块并启动原厂应用（默认观察 45 秒）：
+4. 按相机顺序加载模块并启动原厂应用（默认 2 vCPU + guest 自启动，观察 45 秒）：
 
 ```bash
 ./start.sh app --seconds 60
 ```
+
+单 vCPU 下应用会把唯一 CPU 占满、串口 shell 不可用；两 vCPU 下串口只能输出不能输入，
+所以 `app` 默认让 guest 的 init 自己执行模块链和启动，宿主只收控制台。要改回串口驱动：
+`--no-autostart --smp 1`。
 
 5. 需要看固件的实际 IPC 流量时（只观测、不改变行为）：
 
@@ -99,6 +104,9 @@ runtime/bodydata-cache/      解出来的固件（.gitignore，不入库）
   读控制台，不再向 guest 发命令。
 - **需要真实硬件的模块**不能加载，见 `fx30_session.py::OMITTED`（USB IC、PCIe/CP、
   eMMC、NFC、GLES 等），每条都写了观察到的现象和真正实现需要什么。
+- **USB 内核模块已从镜像移除**：`usb_current.ko`/`usb_buspwr.ko` 会让内核线程
+  `udm_usbcur`/`udm_usbprtm` 在 0x0 取指崩溃；移除后应用才能继续走到 UI 引擎。
+  记录在 `native-assets.json` 的 `removed_modules`。
 - **只转发 `kemco.txt` 的 `memrsv=`**：实测把 `mem=4G` 也转给内核会让可用内存只剩
   ~240 MB（ramdisk 装不下，panic），`cfg.uart=1`/`exception.stop=1` 会让内核在 20 s 处
   `BUG at panic.c:191`。需要时用 `--kemco-include` 显式选择。

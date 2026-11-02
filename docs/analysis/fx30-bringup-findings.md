@@ -186,3 +186,47 @@ CGL-VERSION: "20180404MCA"                    ← GLES 上下文已建
 | `cfg.uart=1` + `exception.stop=1` | 20 s 处 `kernel BUG at panic.c:191`（未逐条隔离，二者至少一个触发） |
 
 因此本包默认只转发 `memrsv=`，其它参数通过 `--kemco-include` 显式选择。
+
+## 9. 2026-11-02 追加进展：应用进入 Sony UI 引擎（Stella）
+
+两处改动让原厂应用从"停在 0x8fc"推进到"UI 引擎在跑"：
+
+1. **从镜像里移除 USB 内核模块**（`usb_current/usb_buspwr/usb_beets/usb_portMonitor/
+   usbg_buspower/usbg_sen/usb_extcmd`）。实测：`usb_current.ko`/`usb_buspwr.ko` 需要
+   CXD90057 的 USB IC 驱动符号；加载后内核线程 `udm_usbcur`/`udm_usbprtm` 在 0x0 取指崩溃。
+   移除后 guest 侧不再 insmod 它们（`native-assets.json` 的 `removed_modules` 记录）。
+2. **2 vCPU + init 自启动**（`--smp 2 --autostart`，现为 `app` 默认）。单 vCPU 下应用会把唯一
+   CPU 占满（`MPGRM_GPE0` 一类线程），shell 不可用且应用自己推进很慢；两 vCPU 下应用能继续走。
+
+实测控制台（`--smp 2 --autostart`，45 s 窗口）：
+
+```
+CGL-VERSION: "20180404MCA"
+dosfsck 2.11, 12 Mar 2005, FAT32, LFN
+open /dev/nflasha22:No such file or directory          ← AI 词典分区不存在（不致命）
+I/stella(   251): Created HeapAllocator: 0x7f8c000920((nil))
+I/stella(   251): Replaced log-hook: ...
+    mpMemoryHeap  on 0x0000000410524000-0x0000000410924000 (4194304)
+    mpMemoryHeap2 on 0x0000000410924000-0x0000000410C64000 (3407872)
+    mpTextHeap    on 0x0000000410C64000-0x0000000410E64000 (2097152)
+```
+
+- `stella` 是 Sony 的 UI 引擎；它按 `kemco.txt` 的 `wbimem=` 地址建立堆（0x410524000…），
+  说明 DMM 内存配置这条链通了。
+- 应用保持运行（无 crash dump、无 abort），并对 SID `0x86f` 每约 31 s 重试一次：
+  `[K] ... No snd_msg registered. Skip snd to 0x86f`。这是"某个服务没在跑"的轮询，不是崩溃。
+
+`--tap` 抓到的活跃流量（同一配置，40 s）：
+
+| 事件 | SID（次数） |
+| --- | --- |
+| `osal_snd_sync_direct` | `0x910042`(4823) `0x910041`(2278) `0x90013d`(95) `0x910040`(89) |
+| 同步发送 | `0x8f0313`(811) `0x3e014d`(793) `0x8f013a`(日志 325) `0x80cf016d`(24) `0x80924127`(14) `0x14c0424`(11) |
+| 接收等待 | `0x7a804c`(455) `0xa1e000`(48) `0x108e001`(48) |
+
+`0x910041`/`0x910042` 的载荷前 4 字节是 `0x28`/`0x20`（40/32），是最可能的 GPE 绘图命令通道；
+它们的发出方在 `appFw.so` 里（未在 `libgpe.so`/`libObj.so`/`libMWF.so` 中找到该常量）。
+**下一步就是解码这条通道并实现消费者**，这与 A7C2 的 `0x8280084d` 像素提交是同一层。
+
+注意：2 vCPU 下串口只能输出、不能输入（见 §7），所以自启动模式是必须的；
+`--tap` 也是纯输出，因此照样可用。

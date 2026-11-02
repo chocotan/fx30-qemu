@@ -1,5 +1,5 @@
 {
-  "bytes": 1205,
+  "bytes": 151415,
   "has_abort_or_fault": false,
   "has_crash_dump": false,
   "has_create_screen": false,
@@ -7,30 +7,50 @@
   "has_liro_symbol_error": true,
   "has_uipc_warning": true,
   "lines": [
-    "/usr/bin/bootin.elf 'target=qemu ' dmode=3 2>&1 &",
-    "/ # [  205.103241] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020",
-    "[  205.440341] open /tmp/kikilog.dat failed, start create mode.",
-    " FixedAreaTop  : 10268000",
-    " FixedAreaSize : 0007C000",
-    " Physical Addr : 102BB400",
-    " Logical  Addr : 0x7fb073b400",
-    " Mon Buf Size  : 00008000",
-    "[  205.977418] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024",
-    "[  205.985066] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024",
-    "[  206.490347] liro: Unknown symbol pciatu_unmap (err 0)",
-    "[  206.503805] liro: Unknown symbol pciatu_map (err 0)",
-    "[  206.575124] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f",
-    "[  206.582302] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f",
-    "[  206.590456] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f",
-    "[  206.595890] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f",
-    "[  206.662598] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020",
-    "[  206.668821] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020",
-    "CGL-VERSION: \"20180404MCA\"",
-    "[  339.536545] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x8fc"
+    "[  237.151962] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1023",
+    "[  237.159528] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x15a",
+    "[  237.431481] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1022",
+    "[  247.131469] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020",
+    "[  247.144802] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  278.413254] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  309.687923] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  318.102167] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x8fc",
+    "[  340.958916] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  372.441576] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  403.714738] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  434.984031] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  466.253436] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  497.527114] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  528.797960] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  560.069413] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  591.337849] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  622.609970] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  653.884688] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  685.153242] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  716.422731] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  747.693694] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  778.966269] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  810.237003] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  841.504558] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  872.771334] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  904.042509] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  935.314144] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  966.587782] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[  998.065801] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[ 1029.338602] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[ 1060.608608] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[ 1091.878209] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[ 1123.151620] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[ 1154.428146] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[ 1185.703364] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[ 1216.977267] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[ 1248.253515] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[ 1279.523878] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+    "[ 1310.791925] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f"
   ],
   "run": {
     "app": {
-      "bytes": 1205,
+      "bytes": 151415,
       "has_abort_or_fault": false,
       "has_crash_dump": false,
       "has_create_screen": false,
@@ -38,120 +58,55 @@
       "has_liro_symbol_error": true,
       "has_uipc_warning": true,
       "lines": [
-        "/usr/bin/bootin.elf 'target=qemu ' dmode=3 2>&1 &",
-        "/ # [  205.103241] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020",
-        "[  205.440341] open /tmp/kikilog.dat failed, start create mode.",
-        " FixedAreaTop  : 10268000",
-        " FixedAreaSize : 0007C000",
-        " Physical Addr : 102BB400",
-        " Logical  Addr : 0x7fb073b400",
-        " Mon Buf Size  : 00008000",
-        "[  205.977418] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024",
-        "[  205.985066] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024",
-        "[  206.490347] liro: Unknown symbol pciatu_unmap (err 0)",
-        "[  206.503805] liro: Unknown symbol pciatu_map (err 0)",
-        "[  206.575124] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f",
-        "[  206.582302] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f",
-        "[  206.590456] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f",
-        "[  206.595890] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f",
-        "[  206.662598] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020",
-        "[  206.668821] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020",
-        "CGL-VERSION: \"20180404MCA\"",
-        "[  339.536545] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x8fc"
+        "[  237.151962] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1023",
+        "[  237.159528] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x15a",
+        "[  237.431481] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1022",
+        "[  247.131469] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020",
+        "[  247.144802] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  278.413254] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  309.687923] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  318.102167] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x8fc",
+        "[  340.958916] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  372.441576] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  403.714738] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  434.984031] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  466.253436] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  497.527114] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  528.797960] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  560.069413] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  591.337849] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  622.609970] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  653.884688] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  685.153242] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  716.422731] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  747.693694] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  778.966269] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  810.237003] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  841.504558] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  872.771334] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  904.042509] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  935.314144] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  966.587782] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[  998.065801] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[ 1029.338602] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[ 1060.608608] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[ 1091.878209] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[ 1123.151620] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[ 1154.428146] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[ 1185.703364] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[ 1216.977267] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[ 1248.253515] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[ 1279.523878] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f",
+        "[ 1310.791925] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x86f"
       ]
     },
     "bootin": {
       "dmode": 3,
       "target": "qemu"
     },
-    "console_sha256": "cc332c9d4ecae23bd2fcdee2077ba528d8544f402df5b86e0a2fefddc021f43f",
-    "modules": [
-      {
-        "command": "insmod /kmod/devno.ko; echo MOD_OK devno=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /kmod/dma330.ko phy_inst_area=0x4102E4000; echo MOD_OK dma330=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/osal_utm.ko; echo MOD_OK osal_utm=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/osal_uipc.ko; echo MOD_OK osal_uipc=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/ldec.ko; echo MOD_OK ldec=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/utimer.ko; echo MOD_OK utimer=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/backup.ko Backup_load=1 Backup_save=0; echo MOD_OK backup=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/osal_ulogio.ko ulogio_initfile=/setting/ulogio.bin; echo MOD_OK osal_ulogio=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/input.ko; echo MOD_OK input=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/ioexp.ko; echo MOD_OK ioexp=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/indctr.ko; echo MOD_OK indctr=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/udate.ko; echo MOD_OK udate=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/stream.ko; echo MOD_OK stream=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/stream2.ko; echo MOD_OK stream2=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/dmm.ko DmmConfig=/setting/DmmCfg.bin; echo MOD_OK dmm=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/icdt.ko; echo MOD_OK icdt=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/kikilog.ko; echo MOD_OK kikilog=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/upm.ko; echo MOD_OK upm=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/grm_ma.ko; echo MOD_OK grm_ma=$?",
-        "rc": 0
-      },
-      {
-        "command": "insmod /usr/kmod/codec_drv.ko; echo MOD_OK codec_drv=$?",
-        "rc": 0
-      },
-      {
-        "command": "ls -l /dev/uipc /dev/ldec /dev/grm 2>&1",
-        "rc": 1
-      }
-    ],
+    "console_sha256": "05f2a8a11053b18f1d99f1974f20b05031a0b021615671a62bcbeed0228dfb1e",
+    "modules": [],
     "profile": "device-modules",
-    "run_dir": "/home/choco/Downloads/20261009sony7c2/final/fx30-qemu/runtime/analysis/menu-runs/app-20261102-151851"
+    "run_dir": "/home/choco/Downloads/20261009sony7c2/final/fx30-qemu/runtime/analysis/menu-runs/app-20261102-163912"
   }
 }

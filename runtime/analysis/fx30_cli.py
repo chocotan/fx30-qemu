@@ -46,7 +46,12 @@ def cmd_prepare(args):
 def cmd_shell(args):
     rootfs, cpio = need_prepared()
     run_dir = fx30_import.ANALYSIS / 'menu-runs' / time.strftime('shell-%Y%m%d-%H%M%S')
-    with fx30_qemu.Guest(run_dir, cpio, smp=args.smp, extra_cmdline=args.extra_cmdline or '',
+    extra = args.extra_cmdline or ''
+    if getattr(args, 'autostart', False):
+        extra = (extra + ' fx30.run=1').strip()
+    if getattr(args, 'tap', False):
+        extra = (extra + ' fx30.tap=1').strip()
+    with fx30_qemu.Guest(run_dir, cpio, smp=args.smp, extra_cmdline=extra,
                          kemco_include=[x for x in (args.kemco_include or '').split(',') if x]) as guest:
         guest.wait_ready(timeout=args.timeout)
         print('GUEST_READY ' + str(run_dir), flush=True)
@@ -64,17 +69,26 @@ def cmd_app(args):
     run_dir.mkdir(parents=True, exist_ok=True)
     result = {'run_dir': str(run_dir), 'profile': 'device-modules', 'modules': [], 'app': {},
               'bootin': {'target': args.target, 'dmode': args.dmode}}
-    with fx30_qemu.Guest(run_dir, cpio, smp=args.smp, extra_cmdline=args.extra_cmdline or '',
+    extra = args.extra_cmdline or ''
+    if getattr(args, 'autostart', False):
+        extra = (extra + ' fx30.run=1').strip()
+    if getattr(args, 'tap', False):
+        extra = (extra + ' fx30.tap=1').strip()
+    with fx30_qemu.Guest(run_dir, cpio, smp=args.smp, extra_cmdline=extra,
                          kemco_include=[x for x in (args.kemco_include or '').split(',') if x]) as guest:
         guest.wait_ready(timeout=args.timeout)
-        for command in fx30_session.setup_commands(include_missing=args.try_missing):
+        commands = [] if args.autostart else fx30_session.setup_commands(include_missing=args.try_missing)
+        for command in commands:
             output, rc = guest.run(command, timeout=args.timeout)
             name = command.split()[1] if len(command.split()) > 1 else command
             result['modules'].append({'command': command, 'rc': rc})
             if rc:
                 sys.stdout.write(output.decode('utf-8', 'replace'))
-        stream = fx30_session.run_app(guest, seconds=args.seconds,
-                                      command=fx30_session.app_command(args.target, args.dmode, args.tap))
+        if args.autostart:
+            stream = fx30_session.watch(guest, seconds=args.seconds)
+        else:
+            stream = fx30_session.run_app(guest, seconds=args.seconds,
+                                          command=fx30_session.app_command(args.target, args.dmode, args.tap))
         facts = fx30_session.evidence(stream)
         result['app'] = facts
         result['console_sha256'] = fx30_qemu.sha256_file(run_dir / 'console.log')
@@ -115,12 +129,18 @@ def main():
 
     p = sub.add_parser('app', help='load the camera modules and start bootin.elf')
     p.add_argument('--seconds', type=int, default=45)
-    p.add_argument('--smp', type=int, default=1)
+    # Two vCPU is the only profile where the firmware reaches its UI engine, and the
+    # serial port cannot be used as a shell there, so init runs the bring-up itself.
+    p.add_argument('--smp', type=int, default=2)
     p.add_argument('--timeout', type=int, default=300)
     p.add_argument('--try-missing', action='store_true', help='also probe omitted modules')
     p.add_argument('--target', default='qemu', help='bootin.elf target name (default: qemu)')
     p.add_argument('--dmode', type=int, default=3, help='bootin.elf dmode (default: 3)')
     p.add_argument('--tap', action='store_true', help='preload the guest IPC tap (observation only)')
+    p.add_argument('--autostart', dest='autostart', action='store_true', default=True,
+                   help='let guest init run the bring-up (default; required with --smp 2)')
+    p.add_argument('--no-autostart', dest='autostart', action='store_false',
+                   help='drive the bring-up over the serial shell instead (single vCPU)')
     p.add_argument('--extra-cmdline', default='', help='additional guest kernel parameters')
     p.add_argument('--kemco-include', default='', help='comma-separated kemco parameter prefixes to forward')
     p.set_defaults(func=cmd_app)
