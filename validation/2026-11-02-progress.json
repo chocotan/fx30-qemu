@@ -2,12 +2,12 @@
   "blocking_frontier": {
     "next_step": "LD_PRELOAD service responder for the FX30 uipc endpoints, then software GPE/OSD export",
     "observed": [
-      "osal_snd_msg: No snd_msg registered. Skip snd to 0x83f (x4)",
-      "osal_snd_msg: No snd_msg registered. Skip snd to 0x8fc",
-      "liro: Unknown symbol pciatu_map / pciatu_unmap (no PCIe ATU / CP link)",
-      "udif cdev_ioctl: uipc warning ret = -1020 / -1021 / -1024"
+      "u_osal_reg_msg_queue_cb(0x92b4086f, ...) -> 0 with kernel handle 0xffffffc1146ec5c0",
+      "osal_snd_msg(0x92b4086f, 1504B) payload starts 04 23 00 00 (request 0x2304)",
+      "[K] No snd_msg registered. Skip snd to 0x86f (about 1/s)",
+      "extra registrations from the tap (full id and low 16 bits, both APIs) do not make delivery succeed"
     ],
-    "summary": "UI engine (Stella) runs and issues drawing-like sync_direct traffic, but no service answers 0x86f/0x83f/0x8fc and no screen is created"
+    "summary": "UI engine runs and the app registers endpoint 0x92b4086f itself (rc=0, kernel handle), yet the kernel still drops its 1504-byte request and the app retries about once per second; no screen is created"
   },
   "date": "2026-11-02",
   "goal": "reach the original shooting screen and menu, no CMOS requirement",

@@ -14,6 +14,8 @@ __asm__(".symver dlsym,dlsym@GLIBC_2.17");
 typedef int (*snd_t)(unsigned int, void *);
 typedef int (*rcv_t)(unsigned int, void **, long);
 typedef int (*reg_t)(unsigned int, void **, void *, unsigned long);
+typedef unsigned int (*size_t_fn)(void *);
+typedef unsigned int (*src_t)(void *);
 
 static snd_t real_snd, real_sync, real_direct, real_internal;
 static rcv_t real_rcv, real_u_rcv;
@@ -78,6 +80,63 @@ static void emit(const char *tag, unsigned int id, void *message, int dump)
     (void)!write(2, buffer, (size_t)(p - buffer));
 }
 
+/*
+ * Diagnostic endpoint: the FX30 UI engine sends a 1504-byte request to the full id
+ * 0x92b4086f (`mov w0,#0x86f; movk w0,#0x92b4,lsl#16` in libObj.so) and no service
+ * answers. Register that id from the sending process and log the request instead of
+ * letting the kernel drop it. Observation only: no reply is fabricated.
+ */
+#define FX30_ENDPOINT 0x92b4086fu
+static int endpoint_armed;
+static reg_t real_reg_endpoint;
+
+static void endpoint_callback(void *argument, void *message)
+{
+    (void)argument;
+    unsigned int size = 0, src = 0;
+    size_t_fn sizefn = (size_t_fn)resolve("osal_msg_size");
+    src_t srcfn = (src_t)resolve("osal_get_msg_src");
+    if (message && sizefn) size = sizefn(message);
+    if (message && srcfn) src = srcfn(message);
+    emit("E", src, message, size >= 16 ? 16 : 0);
+    char buffer[64];
+    char *p = buffer;
+    *p++ = 'e'; *p++ = ' ';
+    p = put_hex(p, size);
+    *p++ = '\n';
+    (void)!write(2, buffer, (size_t)(p - buffer));
+}
+
+static void arm_endpoint(void)
+{
+    if (endpoint_armed) return;
+    endpoint_armed = 1;
+    void *handle = 0;
+    if (!real_reg_endpoint) real_reg_endpoint = (reg_t)resolve("osal_reg_msg_queue_cb");
+    if (!real_reg_endpoint) return;
+    /* Arm every combination: full id and low 16 bits, internal and user registration. */
+    reg_t regs[2] = {real_reg_endpoint, real_u_reg};
+    unsigned int ids[2] = {FX30_ENDPOINT, 0x86fu};
+    for (int r = 0; r < 2; r++) {
+        if (!regs[r]) continue;
+        for (int i = 0; i < 2; i++) {
+            void *slot = 0;
+            int rc = regs[r](ids[i], &slot, (void *)endpoint_callback, 0);
+            char buffer[64];
+            char *p = buffer;
+            *p++ = 'A'; *p++ = ' ';
+            p = put_hex(p, (unsigned long)r);
+            *p++ = ' ';
+            p = put_hex(p, ids[i]);
+            *p++ = ' ';
+            p = put_hex(p, (unsigned long)rc);
+            *p++ = '\n';
+            (void)!write(2, buffer, (size_t)(p - buffer));
+        }
+    }
+    (void)handle;
+}
+
 static int first_send(unsigned int id)
 {
     static unsigned int seen[64];
@@ -90,14 +149,36 @@ static int first_send(unsigned int id)
 
 int osal_reg_msg_queue_cb(unsigned int id, void **handle, void *callback, unsigned long argument)
 {
-    setup(); emit("R", id, 0, 0);
-    return real_reg ? real_reg(id, handle, callback, argument) : -38;
+    setup();
+    int rc = real_reg ? real_reg(id, handle, callback, argument) : -38;
+    char buffer[96];
+    char *p = buffer;
+    *p++ = 'R'; *p++ = ' ';
+    p = put_hex(p, id);
+    *p++ = ' ';
+    p = put_hex(p, (unsigned long)rc);
+    *p++ = ' ';
+    p = put_hex(p, (unsigned long)(uintptr_t)(handle ? *handle : 0));
+    *p++ = '\n';
+    (void)!write(2, buffer, (size_t)(p - buffer));
+    return rc;
 }
 
 int u_osal_reg_msg_queue_cb(unsigned int id, void **handle, void *callback, unsigned long argument)
 {
-    setup(); emit("R", id, 0, 0);
-    return real_u_reg ? real_u_reg(id, handle, callback, argument) : -38;
+    setup();
+    int rc = real_u_reg ? real_u_reg(id, handle, callback, argument) : -38;
+    char buffer[96];
+    char *p = buffer;
+    *p++ = 'U'; *p++ = ' ';
+    p = put_hex(p, id);
+    *p++ = ' ';
+    p = put_hex(p, (unsigned long)rc);
+    *p++ = ' ';
+    p = put_hex(p, (unsigned long)(uintptr_t)(handle ? *handle : 0));
+    *p++ = '\n';
+    (void)!write(2, buffer, (size_t)(p - buffer));
+    return rc;
 }
 
 int u_osal_reg_sync_msg_queue_cb(unsigned int id, void **handle, void *callback, unsigned long argument)
@@ -109,6 +190,7 @@ int u_osal_reg_sync_msg_queue_cb(unsigned int id, void **handle, void *callback,
 int osal_snd_msg(unsigned int id, void *message)
 {
     setup();
+    if (id == FX30_ENDPOINT) arm_endpoint();
     if (sends++ < 300 || first_send(id)) emit("S", id, message, 1);
     return real_snd ? real_snd(id, message) : -38;
 }
