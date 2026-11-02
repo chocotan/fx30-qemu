@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <unistd.h>
 #include <string.h>
+#include <stdlib.h>
 
 __asm__(".symver dlsym,dlsym@GLIBC_2.17");
 
@@ -91,6 +92,54 @@ static void emit(const char *tag, unsigned int id, void *message, int dump)
 #define FX30_ENDPOINT 0x92b4086fu
 static int endpoint_armed;
 static reg_t real_reg_endpoint;
+
+/* Loopback experiment: remember the app's own (id, callback, argument) pairs so a
+   send to a local endpoint can be delivered in-process when the kernel drops it. */
+struct local_endpoint { unsigned int id; void *callback; unsigned long argument; };
+static struct local_endpoint locals[16];
+static int local_count;
+
+static void remember_local(unsigned int id, void *callback, unsigned long argument)
+{
+    int i;
+    for (i = 0; i < local_count; i++) {
+        if (locals[i].id == id) { locals[i].callback = callback; locals[i].argument = argument; return; }
+    }
+    if (local_count < 16) {
+        locals[local_count].id = id;
+        locals[local_count].callback = callback;
+        locals[local_count].argument = argument;
+        local_count++;
+    }
+}
+
+/* User-space queue for the endpoint the kernel refuses to deliver. */
+static void *pending[4];
+static int pending_count;
+static int loopback_enabled = -1;
+
+static int want_loopback(void)
+{
+    if (loopback_enabled < 0) {
+        const char *value = getenv("FX30_TAP_LOOPBACK");
+        loopback_enabled = (value && value[0] == '1') ? 1 : 0;
+    }
+    return loopback_enabled;
+}
+
+static int deliver_local(unsigned int id, void *message)
+{
+    int i;
+    for (i = 0; i < local_count; i++) {
+        if (locals[i].id == (id & 0x0fffffffu) || locals[i].id == id) {
+            void (*callback)(void *, void *) = (void (*)(void *, void *))locals[i].callback;
+            emit("L", id, message, 1);
+            callback((void *)locals[i].argument, message);
+            return 1;
+        }
+    }
+    return 0;
+}
 
 static void endpoint_callback(void *argument, void *message)
 {
@@ -182,6 +231,7 @@ int u_osal_reg_msg_queue_cb(unsigned int id, void **handle, void *callback, unsi
         void *mirror = 0;
         real_u_reg(id & 0x0fffffffu, &mirror, callback, argument);
     }
+    if (rc == 0 && callback) remember_local(id, callback, argument);
     char buffer[96];
     char *p = buffer;
     *p++ = 'U'; *p++ = ' ';
@@ -206,7 +256,17 @@ int u_osal_reg_sync_msg_queue_cb(unsigned int id, void **handle, void *callback,
 int osal_snd_msg(unsigned int id, void *message)
 {
     setup();
-    if (id == FX30_ENDPOINT) arm_endpoint();
+    if (id == FX30_ENDPOINT) {
+        /* Try the in-process loopback first: the kernel drops this send because the
+           queue it registered is not visible to the delivery lookup. */
+        if (want_loopback() && deliver_local(id, message)) return 0;
+        if (want_loopback() && pending_count < 4) {
+            pending[pending_count++] = message;
+            emit("Q", id, message, 1);
+            return 0;
+        }
+        arm_endpoint();
+    }
     if (sends++ < 300 || first_send(id)) emit("S", id, message, 1);
     return real_snd ? real_snd(id, message) : -38;
 }
@@ -235,6 +295,14 @@ int osal_snd_sync_direct(unsigned int id, void *message)
 int osal_rcv_msg_tmo(unsigned int id, void **message, long timeout)
 {
     setup(); emit("V", id, 0, 0);
+    if (want_loopback() && id == FX30_ENDPOINT && pending_count > 0 && message) {
+        int i;
+        *message = pending[0];
+        for (i = 1; i < pending_count; i++) pending[i-1] = pending[i];
+        pending_count--;
+        emit("G", id, *message, 1);
+        return 0;
+    }
     return real_rcv ? real_rcv(id, message, timeout) : -38;
 }
 

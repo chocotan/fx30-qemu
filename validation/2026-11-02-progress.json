@@ -14,7 +14,7 @@
       "owner_compare": "id & 0x0fffffff versus entry+0x30",
       "source": "libosal_uipc.so disassembly 0x5e60"
     },
-    "summary": "UI engine runs and the app registers endpoint 0x92b4086f itself (rc=0, kernel handle), yet the kernel still drops its 1504-byte request and the app retries about once per second; no screen is created"
+    "summary": "UI engine runs and keeps issuing drawing traffic, but the service behind 0x92b4086f does not exist; no screen is created and nothing is rasterised"
   },
   "date": "2026-11-02",
   "goal": "reach the original shooting screen and menu, no CMOS requirement",
@@ -42,7 +42,8 @@
     "monitor_shim": "null-safe MonQueue/MonDrv shims remove the libMWF+0x409d0 crash but capture no error text; that crash was a timing side effect, not the app root cause",
     "no_ui_pixels_in_memory": "32 MB at 0x410000000 and the 9 MB Stella heap contain no image-like blocks (max 49 unique 16-bit values per 2 KB)",
     "two_vcpu_serial_input": "PL011 RX never arrives at -smp 2 (uart-pl011 IRQ count stays 0; not a DTB issue)",
-    "usb_kernel_modules": "usb_current.ko/usb_buspwr.ko fault the kernel (udm_usbcur/udm_usbprtm at 0x0); they are removed from the image"
+    "usb_kernel_modules": "usb_current.ko/usb_buspwr.ko fault the kernel (udm_usbcur/udm_usbprtm at 0x0); they are removed from the image",
+    "user_space_queue": "tap-side queue delivers the send (4 requests captured) but the app never receives on 0x92b4086f, so behaviour is unchanged; the endpoint needs a real service, not a delivery workaround"
   },
   "not_verified": {
     "cmos_or_capture": false,
@@ -112,6 +113,20 @@
         "0x83f",
         "0x8fc"
       ]
+    },
+    "endpoint_request_captured": {
+      "app_receive_queues": [
+        "0x7a804c",
+        "0xa1e000",
+        "0x108e001",
+        "0x807a0020"
+      ],
+      "id": "0x92b4086f",
+      "messages": [
+        "1504 bytes type 0x2304",
+        "3x 12 bytes type 0x2300"
+      ],
+      "receives_on_that_id": 0
     },
     "guest_serial_transactions": true,
     "ipc_tap": {
