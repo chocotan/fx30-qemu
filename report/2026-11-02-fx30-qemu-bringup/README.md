@@ -39,6 +39,23 @@
    （kernel DABT，进异常监视器）。
 8. **2 vCPU 下 PL011 收不到输入**（`uart-pl011` 计数恒 0），所以运行时默认单 vCPU。
 
+## 截图（2026-11-02 实拍）
+
+`./start.sh app --window --seconds 120` 在本机 X11 上打开 QEMU 原生窗口，用
+`import -window <id>` 抓的窗口图：
+
+![QEMU 窗口](../../docs/images/qemu-window.png)
+
+窗口/菜单正常，LCD 区域显示 QEMU 自己的 "Guest has not initialized the display (yet)." ——
+这是**如实**的结果：固件没有建屏。`--screenshot` 走 QMP `screendump`，同样得到 640×480 的
+空帧（全黑，只有 QEMU 这段提示文字）。
+
+另外做了两个否定实验，确认"没有画面"不是抓帧方式的问题：
+- 在应用运行时对 `0x410200000+190 MB`（GPE 保留区）和 `0x424000000+196 MB` 各做两次
+  `pmemsave`（间隔 3 s）并逐页比较：**0 页变化**，即固件没有往这两块画。
+- `0x410000000+32 MB` 与 Stella 堆（`0x410524000+9 MB`）的转储里，2 KB 窗口内的 16 位
+  唯一值最多 49 个，远低于图像内容应有的量级。
+
 ## 运行与复核
 
 ```bash

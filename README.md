@@ -12,6 +12,14 @@
 固定地址 DTB 装配方法、串口控制协议和"每步留证据"的验收纪律；**没有**复用它的任何
 相机二进制、地址常量或界面观测器（那些是 A7C II 专属的）。
 
+![QEMU 窗口：能启动，但原厂固件还没有建屏](docs/images/qemu-window.png)
+
+上图是 2026-11-02 实际运行 `./start.sh app --window` 时抓的窗口：QEMU 正常启动、GTK 窗口和
+菜单都在，但 LCD 区域是空的（"Guest has not initialized the display (yet)."）。
+**这是真实状态**：固件已经跑到 Sony UI 引擎，但还没有建屏/像素输出，见
+[进展与阻塞](report/2026-11-02-fx30-qemu-bringup/README.md)。`--screenshot out.png` 可以在
+不改窗口的情况下把 LCD 当前帧存成 PNG。
+
 ## 已经实测通过的部分
 
 | 环节 | 证据 |
@@ -57,7 +65,14 @@ QEMU 二进制与 `libfdt` 已随包提供（`runtime/sources/`），无需重�
 所以 `app` 默认让 guest 的 init 自己执行模块链和启动，宿主只收控制台。要改回串口驱动：
 `--no-autostart --smp 1`。
 
-5. 需要看固件的实际 IPC 流量时（只观测、不改变行为）：
+5. 要开窗口并截图：
+
+```bash
+./start.sh app --window --seconds 90            # 在本机 X11 上打开 QEMU 窗口
+./start.sh app --screenshot lcd.png --seconds 60  # 无窗口，直接存一帧 PNG（640x480）
+```
+
+6. 需要看固件的实际 IPC 流量时（只观测、不改变行为）：
 
 ```bash
 ./tools/build-guest.sh          # 交叉编译 guest/fx30_ipc_tap.c（需要 aarch64-linux-gnu-gcc）

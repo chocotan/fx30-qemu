@@ -7,11 +7,14 @@ We therefore load a fixed-address DTB plus the kernel and initrd at the
 addresses the original bootloader uses, and patch the DTB with libfdt.
 """
 import ctypes
+import json
 import os
 import re
 import secrets
 import shutil
 import signal
+import socket
+import tempfile
 import struct
 import subprocess
 import sys
@@ -163,7 +166,7 @@ class Guest:
     """One QEMU guest: serial console plus bounded command transactions."""
 
     def __init__(self, run_dir, rootfs, kernel=None, smp=1, kalimba=None, extra_cmdline='',
-                 timers=True, display='none', kemco_include=()):
+                 timers=True, display='none', kemco_include=(), ramfb=True):
         self.dir = Path(run_dir).resolve()
         self.dir.mkdir(parents=True, exist_ok=True)
         self.rootfs = Path(rootfs).resolve()
@@ -186,12 +189,19 @@ class Guest:
         args = [str(QEMU), '-machine', 'virt,secure=off,gic-version=2', '-cpu', 'cortex-a35',
                 '-smp', str(smp), '-m', str(RAM_MB), '-nodefaults', '-display', display,
                 '-monitor', 'none', '-serial', 'stdio', '-nic', 'none', '-no-reboot',
+                *(['-device', 'ramfb,id=fx30-screen'] if ramfb else []),
+                *(['-name', 'Sony FX30 - experimental LCD'] if display != 'none' else []),
                 '-device', 'loader,file=%s,addr=%#x' % (self.dtb, DTB_ADDR),
                 '-device', 'loader,file=%s,addr=%#x,force-raw=on' % (self.kernel, KERNEL_ADDR),
                 '-device', 'loader,file=%s,addr=%#x,force-raw=on' % (self.rootfs, INITRD_ADDR),
                 '-device', 'loader,addr=%#x,cpu-num=0' % KERNEL_ADDR,
                 '-kernel', str(self.kernel), '-initrd', str(self.rootfs),
                 '-append', self.cmdline]
+        # QMP lives in a short private path: the run directory can exceed the
+        # 108-byte unix socket limit.
+        self._qmp_dir = Path(tempfile.mkdtemp(prefix='fx30-qmp-'))
+        self.qmp_path = self._qmp_dir / 'sock'
+        args += ['-qmp', 'unix:%s,server=on,wait=off' % self.qmp_path]
         environment = {**os.environ, 'QEMU_SONY_TIMERS': '1' if timers else '0'}
         self.proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=self._log,
                                      stderr=subprocess.STDOUT, cwd=str(self.dir), env=environment)
@@ -230,6 +240,41 @@ class Guest:
             time.sleep(0.05)
         raise TimeoutError('no completion marker for: ' + command[:60])
 
+    def qmp(self, command, arguments=None):
+        if not hasattr(self, '_qmp'):
+            deadline = time.monotonic() + 30
+            while time.monotonic() < deadline and not self.qmp_path.exists():
+                time.sleep(0.05)
+            sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            sock.settimeout(30)
+            sock.connect(str(self.qmp_path))
+            stream = sock.makefile('rwb')
+            json.loads(stream.readline())          # greeting
+            stream.write(b'{"execute":"qmp_capabilities"}\n'); stream.flush()
+            json.loads(stream.readline())
+            self._qmp = stream
+        message = {'execute': command}
+        if arguments:
+            message['arguments'] = arguments
+        self._qmp.write((json.dumps(message) + '\n').encode())
+        self._qmp.flush()
+        while True:
+            reply = json.loads(self._qmp.readline())
+            if 'error' in reply:
+                raise RuntimeError('QMP %s failed: %s' % (command, reply['error']))
+            if 'return' in reply:
+                return reply['return']
+
+    def screendump(self, path):
+        """Save the current console (ramfb) frame as PPM."""
+        self.qmp('screendump', {'filename': str(Path(path).resolve())})
+        return Path(path)
+
+    def pmemsave(self, address, size, path):
+        self.qmp('pmemsave', {'val': address, 'size': size,
+                              'filename': str(Path(path).resolve())})
+        return Path(path)
+
     def stop(self):
         if self._closed:
             return
@@ -247,12 +292,29 @@ class Guest:
                 self.proc.kill()
                 self.proc.wait(10)
         self._log.close()
+        if hasattr(self, '_qmp'):
+            try:
+                self._qmp.close()
+            except Exception:
+                pass
+        shutil.rmtree(self._qmp_dir, ignore_errors=True)
 
     def __enter__(self):
         return self
 
     def __exit__(self, *exc):
         self.stop()
+
+
+def ppm_to_png(ppm, png):
+    """Convert QEMU's P6 screendump to PNG (Pillow when present, raw PPM otherwise)."""
+    ppm, png = Path(ppm), Path(png)
+    try:
+        from PIL import Image
+    except ImportError:
+        return ppm
+    Image.open(ppm).save(png)
+    return png
 
 
 def main():

@@ -27,10 +27,12 @@
   },
   "negative_results": {
     "bootin_target_sim": "target=sim behaves like target=qemu: stalls at the same uipc endpoint (0x8fc)",
+    "gpe_region_static": "pmemsave of 0x410200000+190MB and 0x424000000+196MB twice, 3 s apart: 0 changed pages",
     "kemco_full_forwarding": "forwarding mem=4G leaves ~240 MB usable (ramdisk will not fit -> panic); cfg.uart=1/exception.stop=1 panic at ~20 s",
     "lib_removal_without_keep_list": "removing libInfraUsbCmn.so/libUsbControl.so breaks libObj.so DT_NEEDED",
     "libimdb_mask_patch": "A7C2 mask-bit patch has no effect on FX30: table layout differs and UsbBusPower still loaded",
     "monitor_shim": "null-safe MonQueue/MonDrv shims remove the libMWF+0x409d0 crash but capture no error text; that crash was a timing side effect, not the app root cause",
+    "no_ui_pixels_in_memory": "32 MB at 0x410000000 and the 9 MB Stella heap contain no image-like blocks (max 49 unique 16-bit values per 2 KB)",
     "two_vcpu_serial_input": "PL011 RX never arrives at -smp 2 (uart-pl011 IRQ count stays 0; not a DTB issue)",
     "usb_kernel_modules": "usb_current.ko/usb_buspwr.ko fault the kernel (udm_usbcur/udm_usbprtm at 0x0); they are removed from the image"
   },
@@ -139,6 +141,11 @@
       "cases": 12,
       "files": 3,
       "result": "12 passed"
+    },
+    "window_and_screenshot": {
+      "image": "docs/images/qemu-window.png",
+      "screenshot": "QMP screendump -> 640x480 PNG; frame is black with QEMU \"Guest has not initialized the display (yet).\"",
+      "window": "QEMU GTK window opens (Machine/View menu, 640x480 surface)"
     }
   }
 }

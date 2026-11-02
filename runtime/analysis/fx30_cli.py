@@ -51,7 +51,8 @@ def cmd_shell(args):
         extra = (extra + ' fx30.run=1').strip()
     if getattr(args, 'tap', False):
         extra = (extra + ' fx30.tap=1').strip()
-    with fx30_qemu.Guest(run_dir, cpio, smp=args.smp, extra_cmdline=extra,
+    display = args.display or ('gtk,gl=off' if args.window else 'none')
+    with fx30_qemu.Guest(run_dir, cpio, smp=args.smp, extra_cmdline=extra, display=display,
                          kemco_include=[x for x in (args.kemco_include or '').split(',') if x]) as guest:
         guest.wait_ready(timeout=args.timeout)
         print('GUEST_READY ' + str(run_dir), flush=True)
@@ -60,6 +61,14 @@ def cmd_shell(args):
             sys.stdout.write(output.decode('utf-8', 'replace'))
             sys.stdout.flush()
             print('[rc=%d]' % rc, flush=True)
+
+
+def take_screenshot(guest, run_dir, target):
+    ppm = Path(run_dir) / 'screen.ppm'
+    guest.screendump(ppm)
+    png = fx30_qemu.ppm_to_png(ppm, target)
+    print('SCREENSHOT %s (%d bytes PPM)' % (png, ppm.stat().st_size))
+    return png
 
 
 def cmd_app(args):
@@ -74,7 +83,8 @@ def cmd_app(args):
         extra = (extra + ' fx30.run=1').strip()
     if getattr(args, 'tap', False):
         extra = (extra + ' fx30.tap=1').strip()
-    with fx30_qemu.Guest(run_dir, cpio, smp=args.smp, extra_cmdline=extra,
+    display = args.display or ('gtk,gl=off' if args.window else 'none')
+    with fx30_qemu.Guest(run_dir, cpio, smp=args.smp, extra_cmdline=extra, display=display,
                          kemco_include=[x for x in (args.kemco_include or '').split(',') if x]) as guest:
         guest.wait_ready(timeout=args.timeout)
         commands = [] if args.autostart else fx30_session.setup_commands(include_missing=args.try_missing)
@@ -89,7 +99,13 @@ def cmd_app(args):
         else:
             stream = fx30_session.run_app(guest, seconds=args.seconds,
                                           command=fx30_session.app_command(args.target, args.dmode, args.tap))
+        shot = None
+        if args.screenshot or args.window:
+            target = Path(args.screenshot) if args.screenshot else run_dir / 'screen.png'
+            shot = take_screenshot(guest, run_dir, target)
         facts = fx30_session.evidence(stream)
+        if shot:
+            facts['screenshot'] = str(shot)
         result['app'] = facts
         result['console_sha256'] = fx30_qemu.sha256_file(run_dir / 'console.log')
         fx30_session.write_evidence(run_dir / 'evidence.json', facts, {'run': result})
@@ -141,6 +157,9 @@ def main():
                    help='let guest init run the bring-up (default; required with --smp 2)')
     p.add_argument('--no-autostart', dest='autostart', action='store_false',
                    help='drive the bring-up over the serial shell instead (single vCPU)')
+    p.add_argument('--window', action='store_true', help='open the native QEMU window (GTK)')
+    p.add_argument('--display', default='', help='override the QEMU display backend')
+    p.add_argument('--screenshot', default='', help='save a PNG frame of the LCD (implies no window)')
     p.add_argument('--extra-cmdline', default='', help='additional guest kernel parameters')
     p.add_argument('--kemco-include', default='', help='comma-separated kemco parameter prefixes to forward')
     p.set_defaults(func=cmd_app)
