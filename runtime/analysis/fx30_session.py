@@ -62,9 +62,13 @@ OMITTED = {
     '/usr/kmod/msen_drv.ko': ('not shipped in this update package', 'media sensor'),
 }
 
-def app_command(target='qemu', dmode=3):
+TAP_PATH = '/simulation/fx30_ipc_tap.so'
+
+
+def app_command(target='qemu', dmode=3, tap=False):
     """bootin.elf accepts target=<name> and dmode=<n>; the camera's init uses dmode=3."""
-    return "/usr/bin/bootin.elf 'target=%s ' dmode=%d 2>&1 &" % (target, dmode)
+    preload = 'LD_PRELOAD="/usr/lib/libMWF.so /usr/lib/libObj.so %s" ' % TAP_PATH if tap else ''
+    return "%s/usr/bin/bootin.elf 'target=%s ' dmode=%d 2>&1 &" % (preload, target, dmode)
 
 
 APP_COMMAND = app_command()

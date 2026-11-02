@@ -27,8 +27,10 @@
   },
   "negative_results": {
     "bootin_target_sim": "target=sim behaves like target=qemu: stalls at the same uipc endpoint (0x8fc)",
+    "kemco_full_forwarding": "forwarding mem=4G leaves ~240 MB usable (ramdisk will not fit -> panic); cfg.uart=1/exception.stop=1 panic at ~20 s",
     "lib_removal_without_keep_list": "removing libInfraUsbCmn.so/libUsbControl.so breaks libObj.so DT_NEEDED",
     "libimdb_mask_patch": "A7C2 mask-bit patch has no effect on FX30: table layout differs and UsbBusPower still loaded",
+    "monitor_shim": "null-safe MonQueue/MonDrv shims remove the libMWF+0x409d0 crash but capture no error text; that crash was a timing side effect, not the app root cause",
     "two_vcpu_serial_input": "PL011 RX never arrives at -smp 2 (uart-pl011 IRQ count stays 0; not a DTB issue)",
     "usb_kernel_modules": "usb_portMonitor.ko and usb_current.ko fault the kernel (NULL call in udm_usbprtm/udm_usbcur)"
   },
@@ -58,7 +60,12 @@
     "machine": "virt,secure=off,gic-version=2 -cpu cortex-a35 -smp 1 -m 24576",
     "qemu": "11.1.2 patched (A7C2 board/input patches, no camera-model code)",
     "rootfs_files": 4353,
-    "sony_timers": true
+    "sony_timers": true,
+    "unit_tests": {
+      "cases": 14,
+      "files": 3,
+      "result": "14 passed"
+    }
   },
   "schema": 1,
   "scope": "ILME-FX30 6.01 ALLLANG, local isolated QEMU only",
@@ -81,6 +88,30 @@
       ]
     },
     "guest_serial_transactions": true,
+    "ipc_tap": {
+      "build": "tools/build-guest.sh (aarch64-linux-gnu-gcc)",
+      "display_channel_traffic": false,
+      "guest_glibc_max_version": "GLIBC_2.17",
+      "observed_registrations": [
+        "0x803f6000",
+        "0x803f6001",
+        "0x811e02ec",
+        "0x811e6002",
+        "0x82dd08fa",
+        "0x94016a",
+        "0x94020a",
+        "0x940270"
+      ],
+      "observed_sends": [
+        "0x8f013a",
+        "0x3e014d",
+        "0x14c0424",
+        "0x61003c",
+        "0x811006e9",
+        "0x910042"
+      ],
+      "source": "guest/fx30_ipc_tap.c"
+    },
     "kernel_boots_to_shell": true,
     "package_decrypt_and_identity": true,
     "partition_extract": [

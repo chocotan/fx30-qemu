@@ -50,3 +50,12 @@ def test_evidence_does_not_invent_success():
     facts = fx30_session.evidence(b'hello\n')
     assert facts['has_create_screen'] is False
     assert facts['has_grm_area'] is False
+
+
+def test_app_command_tap_preloads_without_changing_target():
+    plain = fx30_session.app_command('qemu', 3)
+    tapped = fx30_session.app_command('qemu', 3, tap=True)
+    assert plain.startswith('/usr/bin/bootin.elf')
+    assert tapped.startswith('LD_PRELOAD=')
+    assert fx30_session.TAP_PATH in tapped
+    assert "'target=qemu '" in tapped and ' dmode=3 ' in tapped

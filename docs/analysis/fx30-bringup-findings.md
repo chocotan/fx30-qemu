@@ -141,3 +141,48 @@ CGL-VERSION: "20180404MCA"                    ← GLES 上下文已建
 
 未验证：Sony SDK 的 IRQ 助手在 2-CPU 下是否把 SPI 目标改到了未使能的 CPU 上。继续排查应从
 `sony-gic-alias`（0xf13a1000）读写的 GICD 目标寄存器入手。
+
+## 8. IPC 观测层（`--tap`）与当前的真正阻塞点
+
+`libosal_uipc.so` 在 A7C2 与 FX30 上**字节相同**（`09ebf598…`），所以用户态 IPC ABI 一致。
+`tools/build-guest.sh` 用交叉编译器构建 `guest/fx30_ipc_tap.c` → `runtime/analysis/tap/fx30_ipc_tap.so`
+（只用 `GLIBC_2.17` 符号，能进 glibc 2.25 的相机用户态）。`./start.sh app --tap` 会把它加进
+`LD_PRELOAD`，拦截 `osal_snd_msg` / `osal_snd_sync_msg` / `osal_snd_sync_direct` /
+`__osal_snd_sync_msg` / `osal_rcv_msg_tmo` / `u_osal_*` 注册，并把 SID 与消息前 16 字节打到串口。
+
+实测（`--tap`）观测到的 im.elf 注册与发送：
+
+| 事件 | ID |
+| --- | --- |
+| `u_osal_reg_sync_msg_queue_cb` 注册 | `0x803f6000` `0x803f6001` `0x811e02ec` `0x811e6002` `0x82dd08fa` `0x94016a` `0x94020a` `0x940270` |
+| 同步发送 | `0x8f013a`（ulogio 日志，文本）、`0x3e014d`（内部周期性消息）、`0x14c0424`（握手/状态） |
+| 异步发送 | `0x61003c`、`0x811006e9`、`0x8f013a` |
+| `osal_snd_sync_direct` | `0x910042` |
+| 接收等待 | `0x282078f`、`0x80bd017a`、`0x82cd08e0`、`0x94020a` |
+
+结论与边界：
+
+- 应用**没有**进入 UI 层：没有任何 `0x8280074d`/`0x8280084d` 一类的显示/GUI 通道流量，
+  也没有建屏调用可观测。
+- 内核侧 `[K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x8fc` 是**内核模块**
+  发给用户 SID `0x8fc` 的消息；`0x8fc` 的注册方（`libUsbControl.so` 的 init，见其
+  `mov w0,#0x8fc` 处）没有执行——因为它的硬件后端（USB IC / `usb_buspwr.ko`）不存在。
+- 未加监视器垫片时，`--tap` 会让应用在 `libMWF.so+0x409d0`
+  （`MonQueue::GetQueueRemain()`，`this==0`）上空指针崩溃。MonQueue 是 Sony 调试监视器
+  的队列：板上没有它初始化的调试 UART，于是"应用报错 → 通过监视器报告"这条链本身会崩。
+  在 tap 里给 `MonQueue::GetQueueRemain/IsEmpty/IsFull` 和 `MonDrv::Putchar/PutsNoCR`
+  加空安全垫片后，崩溃消失，但**没有捕获到任何上报文本**——说明那次崩溃是时序副作用，
+  不是应用的根因，也不该被当作"有错误发生"的证据。
+- 稳定复现的终点仍是：内核侧向用户 SID `0x8fc` 投递失败（该队列的注册方不存在），之后
+  应用不再产生任何 IPC 流量（观察窗口 40 s，串口 37 KB）。
+
+### 关于完整 `kemco.txt` 参数
+
+把 `kemco.txt` 的其它参数也转给内核会破坏启动，实测两条：
+
+| 参数 | 现象 |
+| --- | --- |
+| `mem=4G` | `Memory: 244416K/4194304K available … 3949888K reserved`：3.9 GB 被 `memrsv=` 占走，ramdisk 装不下，`kernel_init` 空指针 panic |
+| `cfg.uart=1` + `exception.stop=1` | 20 s 处 `kernel BUG at panic.c:191`（未逐条隔离，二者至少一个触发） |
+
+因此本包默认只转发 `memrsv=`，其它参数通过 `--kemco-include` 显式选择。

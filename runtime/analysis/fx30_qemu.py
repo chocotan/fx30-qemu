@@ -31,6 +31,10 @@ DTB_ADDR = 0x400002000
 KERNEL_ADDR = 0x400080000
 INITRD_ADDR = 0x440000000
 RAM_MB = 24576
+# Guest DDR bank declared to the kernel. The camera passes mem=4G, but that leaves only
+# ~240 MB usable once the memrsv= workspaces are reserved, which cannot hold the ramdisk.
+# The board therefore declares one extra GiB beyond the camera's 4 GiB window.
+DDR_BYTES = 0x140000000
 
 # Sony iomap nodes: physical address -> fixed virtual address used by Sony's
 # address-conversion helpers (documented in the A7C2 runtime; the layout is a
@@ -67,14 +71,34 @@ def kemco_parameters(kemco):
     return [line for line in lines if line.startswith('memrsv=') and 'tmonitor.' not in line]
 
 
-def build_cmdline(kemco, initrd_size, timers=True, extra=''):
+def kemco_tokens(kemco, include=()):
+    """Camera bootloader parameters the guest needs here.
+
+    The base profile forwards only the memrsv= workspace reservations. Every other
+    camera parameter (cfg.uart=, exception.stop=, page_alloc.*, adrs_conv.* ...) is
+    opt-in through `include` prefixes, so a profile never silently inherits a
+    setting that changes kernel memory behaviour.
+    """
+    tokens = []
+    for line in Path(kemco).read_text().splitlines():
+        if line.strip() in ('kemco', '*', '') or line.startswith('#'):
+            continue
+        for token in line.split():
+            if token.startswith('memrsv=') and 'tmonitor.' not in token:
+                tokens.append(token)
+            elif token.startswith(tuple(include)):
+                tokens.append(token)
+    return tokens
+
+
+def build_cmdline(kemco, initrd_size, timers=True, extra='', include=()):
     kib = (initrd_size + 1023) // 1024
     blacklist = list(BLACKLIST)
     if not timers:
         blacklist.insert(0, '__boottime___udif_init_udif_hwtimer')
     parts = ['console=ttyAMA0', 'earlycon=pl011,0x09000000', 'loglevel=8', 'root=/dev/ram0',
              'init=/bin/sh', 'ramdisk_size=%d' % kib, 'rdinit=/init']
-    parts += kemco_parameters(kemco)
+    parts += kemco_tokens(kemco, include=tuple(include))
     parts.append('initcall_debug')
     parts.append('initcall_blacklist=' + ','.join(blacklist))
     if extra:
@@ -114,7 +138,7 @@ def build_dtb(base, output, cmdline, initrd_size, smp=1):
         length = ctypes.c_int()
         pointer = fdt.fdt_getprop(buffer, node, b'device_type', ctypes.byref(length))
         if pointer and ctypes.string_at(pointer, length.value).rstrip(b'\0') == b'memory':
-            ram = 0x140000000
+            ram = DDR_BYTES
             if fdt.fdt_setprop(buffer, node, b'reg', struct.pack('>QQ', 0x400000000, ram), 16) != 0:
                 raise RuntimeError('cannot relocate DDR bank')
             break
@@ -139,7 +163,7 @@ class Guest:
     """One QEMU guest: serial console plus bounded command transactions."""
 
     def __init__(self, run_dir, rootfs, kernel=None, smp=1, kalimba=None, extra_cmdline='',
-                 timers=True, display='none'):
+                 timers=True, display='none', kemco_include=()):
         self.dir = Path(run_dir).resolve()
         self.dir.mkdir(parents=True, exist_ok=True)
         self.rootfs = Path(rootfs).resolve()
@@ -153,7 +177,8 @@ class Guest:
             kemco = kalimba
         if kemco is None or not Path(kemco).is_file():
             raise SystemExit('kemco.txt missing from the imported rootfs')
-        self.cmdline = build_cmdline(kemco, self.rootfs.stat().st_size, timers, extra_cmdline)
+        self.cmdline = build_cmdline(kemco, self.rootfs.stat().st_size, timers, extra_cmdline,
+                                     include=tuple(kemco_include))
         self.dtb = build_dtb(BASE_DTB, self.dir / 'virt.dtb', self.cmdline,
                              self.rootfs.stat().st_size, smp=smp)
         self.console = self.dir / 'console.log'

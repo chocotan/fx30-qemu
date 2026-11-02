@@ -70,3 +70,15 @@ def test_build_dtb_relocates_ddr_and_adds_iomaps(tmp_path):
 def test_guest_requires_prepared_rootfs(tmp_path):
     with pytest.raises(SystemExit):
         fx30_qemu.Guest(tmp_path / 'run', tmp_path / 'missing.cpio')
+
+
+def test_kemco_tokens_only_forwards_memrsv_by_default():
+    if not KEMCO.is_file():
+        pytest.skip('runtime not prepared')
+    from pathlib import Path as _Path
+    line = fx30_qemu.build_cmdline(KEMCO, 1024)
+    assert 'cfg.uart=1' not in line
+    assert 'mem=4G' not in line
+    assert 'exception.stop=1' not in line
+    included = fx30_qemu.build_cmdline(KEMCO, 1024, include=('cfg.uart=1',))
+    assert 'cfg.uart=1' in included

@@ -46,7 +46,8 @@ def cmd_prepare(args):
 def cmd_shell(args):
     rootfs, cpio = need_prepared()
     run_dir = fx30_import.ANALYSIS / 'menu-runs' / time.strftime('shell-%Y%m%d-%H%M%S')
-    with fx30_qemu.Guest(run_dir, cpio, smp=args.smp) as guest:
+    with fx30_qemu.Guest(run_dir, cpio, smp=args.smp, extra_cmdline=args.extra_cmdline or '',
+                         kemco_include=[x for x in (args.kemco_include or '').split(',') if x]) as guest:
         guest.wait_ready(timeout=args.timeout)
         print('GUEST_READY ' + str(run_dir), flush=True)
         for command in args.command:
@@ -63,7 +64,8 @@ def cmd_app(args):
     run_dir.mkdir(parents=True, exist_ok=True)
     result = {'run_dir': str(run_dir), 'profile': 'device-modules', 'modules': [], 'app': {},
               'bootin': {'target': args.target, 'dmode': args.dmode}}
-    with fx30_qemu.Guest(run_dir, cpio, smp=args.smp) as guest:
+    with fx30_qemu.Guest(run_dir, cpio, smp=args.smp, extra_cmdline=args.extra_cmdline or '',
+                         kemco_include=[x for x in (args.kemco_include or '').split(',') if x]) as guest:
         guest.wait_ready(timeout=args.timeout)
         for command in fx30_session.setup_commands(include_missing=args.try_missing):
             output, rc = guest.run(command, timeout=args.timeout)
@@ -72,7 +74,7 @@ def cmd_app(args):
             if rc:
                 sys.stdout.write(output.decode('utf-8', 'replace'))
         stream = fx30_session.run_app(guest, seconds=args.seconds,
-                                      command=fx30_session.app_command(args.target, args.dmode))
+                                      command=fx30_session.app_command(args.target, args.dmode, args.tap))
         facts = fx30_session.evidence(stream)
         result['app'] = facts
         result['console_sha256'] = fx30_qemu.sha256_file(run_dir / 'console.log')
@@ -118,6 +120,9 @@ def main():
     p.add_argument('--try-missing', action='store_true', help='also probe omitted modules')
     p.add_argument('--target', default='qemu', help='bootin.elf target name (default: qemu)')
     p.add_argument('--dmode', type=int, default=3, help='bootin.elf dmode (default: 3)')
+    p.add_argument('--tap', action='store_true', help='preload the guest IPC tap (observation only)')
+    p.add_argument('--extra-cmdline', default='', help='additional guest kernel parameters')
+    p.add_argument('--kemco-include', default='', help='comma-separated kemco parameter prefixes to forward')
     p.set_defaults(func=cmd_app)
 
     p = sub.add_parser('status', help='show the imported runtime identity')

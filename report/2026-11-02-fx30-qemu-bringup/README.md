@@ -78,6 +78,17 @@ CGL-VERSION: "20180404MCA"
 [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x8fc
 ```
 
+## 这次追加的观测手段：`--tap`（IPC 抓包）
+
+`libosal_uipc.so` 在 A7C2 与 FX30 上字节相同，因此可以直接在用户态拦截 osal 收发。
+`guest/fx30_ipc_tap.c`（`./tools/build-guest.sh` 交叉编译）把 SID 与消息前 16 字节打到串口；
+`./start.sh app --tap` 启用。已看到的端点见
+[事实清单 §8](../../docs/analysis/fx30-bringup-findings.md)。
+
+它证明了：应用在停住之前**没有**任何显示/GUI 通道流量，也没走到建屏；最后一步是内核模块向
+用户 SID `0x8fc` 投递失败（该队列应由 `libUsbControl.so` 注册，而它的 `/dev/usb/buspwric`、
+`/dev/usb/portmon` 来自无法加载的 USB IC 驱动）。
+
 ## 为什么进不了界面（根因与后续路径）
 
 FX30 的 AP 侧架构与 A7C2 同类：界面由用户态 `libgpe.so` 绘制，帧要经 `LIRO`/`uipc` 消息送到

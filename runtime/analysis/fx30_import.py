@@ -357,6 +357,13 @@ def build_rootfs(fw, dest, identity):
         if target.exists() and name not in KEEP_LIBS:
             target.unlink()
     (dest / 'etc/ld.so.preload').write_text('/usr/lib/libMWF.so\n/usr/lib/libObj.so\n')
+    # Optional guest diagnostics (built by tools/build-guest.sh) are shipped in the
+    # image but only loaded when a run asks for them.
+    tap_dir = KIT / 'tap'
+    if tap_dir.is_dir():
+        (dest / 'simulation').mkdir(exist_ok=True)
+        for item in sorted(tap_dir.glob('*.so')):
+            shutil.copy2(item, dest / 'simulation' / item.name)
     (dest / 'init').write_text(INIT_TEMPLATE)
     (dest / 'init').chmod(0o755)
     return {

@@ -52,6 +52,15 @@ QEMU 二进制与 `libfdt` 已随包提供（`runtime/sources/`），无需重�
 ./start.sh app --seconds 60
 ```
 
+5. 需要看固件的实际 IPC 流量时（只观测、不改变行为）：
+
+```bash
+./tools/build-guest.sh          # 交叉编译 guest/fx30_ipc_tap.c（需要 aarch64-linux-gnu-gcc）
+./start.sh app --tap --seconds 40
+```
+
+tap 会把 SID 和消息前 16 字节打到串口，用来定位"应用在等谁"。
+
 每次运行都会写到 `runtime/analysis/menu-runs/<kind>-<时间戳>/`：
 `console.log`（完整串口）、`virt.dtb`、`evidence.json`（本次事实摘要）。
 2026-11-02 那次验证的副本已提交在 [`validation/evidence/`](validation/evidence/)，便于不开机复核。
@@ -74,9 +83,11 @@ runtime/analysis/
   fx30_qemu.py               固定地址 DTB 装配 + QEMU 启动 + 串口事务
   fx30_session.py            guest 模块顺序、应用启动、证据摘要
   fx30_cli.py                CLI
+  tap/fx30_ipc_tap.so        guest 侧 IPC 抓包（tools/build-guest.sh 构建）
   native_smp.py              2-CPU DTB 改造（A7C2 运行时来源，见 SOURCES.md）
   qemu-virt-board/           固定地址基准 DTB
   vendor/                    fwtool（DAT/FDAT 解析）与 Cryptodome
+guest/fx30_ipc_tap.c          guest 侧 IPC 抓包源码（LD_PRELOAD）
 runtime/bodydata-cache/      解出来的固件（.gitignore，不入库）
 ```
 
@@ -88,6 +99,9 @@ runtime/bodydata-cache/      解出来的固件（.gitignore，不入库）
   读控制台，不再向 guest 发命令。
 - **需要真实硬件的模块**不能加载，见 `fx30_session.py::OMITTED`（USB IC、PCIe/CP、
   eMMC、NFC、GLES 等），每条都写了观察到的现象和真正实现需要什么。
+- **只转发 `kemco.txt` 的 `memrsv=`**：实测把 `mem=4G` 也转给内核会让可用内存只剩
+  ~240 MB（ramdisk 装不下，panic），`cfg.uart=1`/`exception.stop=1` 会让内核在 20 s 处
+  `BUG at panic.c:191`。需要时用 `--kemco-include` 显式选择。
 - 固件、私有设置、解包结果与运行输出都不入库。
 
 ## 下一步（按依赖顺序）
