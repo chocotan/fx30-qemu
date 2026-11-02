@@ -172,6 +172,16 @@ int u_osal_reg_msg_queue_cb(unsigned int id, void **handle, void *callback, unsi
 {
     setup();
     int rc = real_u_reg ? real_u_reg(id, handle, callback, argument) : -38;
+    /*
+     * osal_snd_msg keys the table on id & 0x7fff and then compares id & 0x0fffffff
+     * with the owner stored in the entry (libosal_uipc 0x5e60). For ids above
+     * 0x0fffffff the registered form and the compared form differ, so mirror the
+     * registration in the masked form the send path actually compares against.
+     */
+    if (rc == 0 && real_u_reg && (id & 0xf0000000u)) {
+        void *mirror = 0;
+        real_u_reg(id & 0x0fffffffu, &mirror, callback, argument);
+    }
     char buffer[96];
     char *p = buffer;
     *p++ = 'U'; *p++ = ' ';

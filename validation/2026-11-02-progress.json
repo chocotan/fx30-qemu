@@ -38,6 +38,7 @@
     "kemco_full_forwarding": "forwarding mem=4G leaves ~240 MB usable (ramdisk will not fit -> panic); cfg.uart=1/exception.stop=1 panic at ~20 s",
     "lib_removal_without_keep_list": "removing libInfraUsbCmn.so/libUsbControl.so breaks libObj.so DT_NEEDED",
     "libimdb_mask_patch": "A7C2 mask-bit patch has no effect on FX30: table layout differs and UsbBusPower still loaded",
+    "mirror_masked_registration": "registering id & 0x0fffffff in addition to the raw id (same callback) does not make delivery succeed (32 skips, 0 callbacks)",
     "monitor_shim": "null-safe MonQueue/MonDrv shims remove the libMWF+0x409d0 crash but capture no error text; that crash was a timing side effect, not the app root cause",
     "no_ui_pixels_in_memory": "32 MB at 0x410000000 and the 9 MB Stella heap contain no image-like blocks (max 49 unique 16-bit values per 2 KB)",
     "two_vcpu_serial_input": "PL011 RX never arrives at -smp 2 (uart-pl011 IRQ count stays 0; not a DTB issue)",
