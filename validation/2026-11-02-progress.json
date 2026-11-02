@@ -8,6 +8,12 @@
       "registrant and sender are the same pid (0xfb), so it is not a cross-process lookup issue",
       "extra registrations from the tap (full id and low 16 bits, both APIs) do not make delivery succeed"
     ],
+    "osal_snd_msg_id_encoding": {
+      "lookup_key": "id & 0x7fff",
+      "observed_id": "0x92b4086f (low15 0x086f, masked 0x2b4086f)",
+      "owner_compare": "id & 0x0fffffff versus entry+0x30",
+      "source": "libosal_uipc.so disassembly 0x5e60"
+    },
     "summary": "UI engine runs and the app registers endpoint 0x92b4086f itself (rc=0, kernel handle), yet the kernel still drops its 1504-byte request and the app retries about once per second; no screen is created"
   },
   "date": "2026-11-02",
@@ -79,6 +85,11 @@
   "scope": "ILME-FX30 6.01 ALLLANG, local isolated QEMU only",
   "verified": {
     "app_graphics_context": "CGL-VERSION: \"20180404MCA\" (GLES context created)",
+    "app_keeps_drawing": {
+      "sync_direct_0x910041": 1545,
+      "sync_direct_0x910042": 3927,
+      "window_seconds": 40
+    },
     "app_process_started": true,
     "app_ui_engine_evidence": [
       "CGL-VERSION: \"20180404MCA\"",
