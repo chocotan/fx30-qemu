@@ -12,6 +12,12 @@
 /runtime/analysis/menu-root.cpio
 /runtime/analysis/menu-runs/
 /runtime/analysis/native-assets.json
+/runtime/analysis/ui-assets.json
+/runtime/analysis/ui-originals/
+/runtime/analysis/ui/
+/runtime/analysis/menu-root.rootfs/
+/runtime/analysis/menu-root.usr/
+/runtime/analysis/.native-assets-staging-*/
 /runtime/analysis/*.cpio
 /runtime/analysis/*.log
 /validation/*.log

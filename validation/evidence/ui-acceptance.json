@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "goal_met": true,
+  "model": "0x11030082",
+  "firmware": "6.01",
+  "run": "runtime/analysis/menu-runs/20261102-231328-shooting-and-menu-acceptance",
+  "screenshots": {
+    "shooting": {
+      "path": "docs/images/fx30-shooting.png",
+      "sha256": "0cb934963aa4c09d997e25eb640195f7b0648f707dec5de55e3ab25ebb1dfc48",
+      "width": 640,
+      "height": 480,
+      "colors": 61,
+      "source": "runtime/analysis/menu-runs/20261102-231328-shooting-and-menu-acceptance/after-00.png"
+    },
+    "menu": {
+      "path": "docs/images/fx30-menu.png",
+      "sha256": "90ec438acdb86a51227efbb953d14bf4f4aaf438960079849243c023af51071c",
+      "width": 640,
+      "height": 480,
+      "colors": 90,
+      "source": "runtime/analysis/menu-runs/20261102-231328-shooting-and-menu-acceptance/after-01.png"
+    }
+  },
+  "native_input": [
+    "FX30_INPUT_REQUEST raw=0x1ac status=1 result=0",
+    "FX30_INPUT_REQUEST raw=0x1ac status=0 result=0",
+    "FX30_INPUT_REQUEST raw=0x1ab status=1 result=0",
+    "FX30_INPUT_REQUEST raw=0x1ab status=0 result=0"
+  ],
+  "ramfb_submitted_tail": [
+    "RAMFB_SUBMITTED reason=DMA is not screenshot proof errno=2 seq=896 pixel_source=896 source_phys=0x438796100 hash=c7e467d8dbd90741 scanout=0x41e100000",
+    "RAMFB_SUBMITTED reason=DMA is not screenshot proof errno=2 seq=899 pixel_source=899 source_phys=0x438796100 hash=6d884b25ee192cd1 scanout=0x41e300000",
+    "RAMFB_SUBMITTED reason=DMA is not screenshot proof errno=2 seq=902 pixel_source=902 source_phys=0x438796100 hash=522f1c539442e491 scanout=0x41e100000"
+  ],
+  "firmware_fault": false,
+  "cmos_simulated": false,
+  "capture_verified": false,
+  "physical_asic_compatibility_verified": false,
+  "cpio_sha256_at_acceptance": "d39220677a377c432612cd1b633e06b6c22c56bc9ecf5fd8654c530f69090d0f",
+  "kernel_sha256": "6c47049aff99bac2fcab2f43566a5ea26321b153d7e123bdc414e43a773d184c",
+  "ui_preload_sha256": "cfdb39b872aa0c5fb6835b13e43363122164ca163b3a40194b08b1dd7dc01943"
+}

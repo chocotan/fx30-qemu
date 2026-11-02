@@ -1,24 +1,10 @@
 {
-  "blocking_frontier": {
-    "next_step": "LD_PRELOAD service responder for the FX30 uipc endpoints, then software GPE/OSD export",
-    "observed": [
-      "u_osal_reg_msg_queue_cb(0x92b4086f, ...) -> 0 with kernel handle 0xffffffc1146ec5c0",
-      "osal_snd_msg(0x92b4086f, 1504B) payload starts 04 23 00 00 (request 0x2304)",
-      "[K] No snd_msg registered. Skip snd to 0x86f (about 1/s)",
-      "registrant and sender are the same pid (0xfb), so it is not a cross-process lookup issue",
-      "extra registrations from the tap (full id and low 16 bits, both APIs) do not make delivery succeed"
-    ],
-    "osal_snd_msg_id_encoding": {
-      "lookup_key": "id & 0x7fff",
-      "observed_id": "0x92b4086f (low15 0x086f, masked 0x2b4086f)",
-      "owner_compare": "id & 0x0fffffff versus entry+0x30",
-      "source": "libosal_uipc.so disassembly 0x5e60"
-    },
-    "summary": "UI engine runs and keeps issuing drawing traffic, but the service behind 0x92b4086f does not exist; no screen is created and nothing is rasterised"
-  },
+  "schema": 2,
   "date": "2026-11-02",
-  "goal": "reach the original shooting screen and menu, no CMOS requirement",
-  "goal_met": false,
+  "package": "fx30-qemu",
+  "scope": "ILME-FX30 6.01 ALLLANG; local isolated QEMU only",
+  "goal": "reach original shooting screen and MENU and show native UI screenshots; no CMOS required",
+  "goal_met": true,
   "identity": {
     "crypter": "CXD90057_k8",
     "kernel": "4.9.337-scel+ #1 SMP PREEMPT Thu Dec 25 02:47:45 JST 2025",
@@ -28,11 +14,68 @@
     "region_name": "ALLLANG",
     "version": "6.01"
   },
-  "limitations": {
-    "etch_and_tmp_seed": "device /etc and /tmp live on nflasha10, which the update package does not ship; seeded from 0800_appli/tmp (inferred from updater behaviour, not read from a device)",
-    "single_vcpu_only": "app occupies the only CPU after start; app profile observes the console from the host only"
+  "acceptance": {
+    "evidence": "validation/evidence/ui-acceptance.json",
+    "run": "runtime/analysis/menu-runs/20261102-231328-shooting-and-menu-acceptance",
+    "screenshots": {
+      "shooting": {
+        "path": "docs/images/fx30-shooting.png",
+        "sha256": "0cb934963aa4c09d997e25eb640195f7b0648f707dec5de55e3ab25ebb1dfc48",
+        "width": 640,
+        "height": 480,
+        "colors": 61,
+        "source": "runtime/analysis/menu-runs/20261102-231328-shooting-and-menu-acceptance/after-00.png"
+      },
+      "menu": {
+        "path": "docs/images/fx30-menu.png",
+        "sha256": "90ec438acdb86a51227efbb953d14bf4f4aaf438960079849243c023af51071c",
+        "width": 640,
+        "height": 480,
+        "colors": 90,
+        "source": "runtime/analysis/menu-runs/20261102-231328-shooting-and-menu-acceptance/after-01.png"
+      }
+    },
+    "firmware_fault": false,
+    "input_route": "original InfraInput callback -> original AP queue 0x005503e0",
+    "display_route": "original GPE requests -> software raster -> original bitmap read lease -> OSD -> ramfb -> QMP screendump"
   },
-  "negative_results": {
+  "verified": {
+    "kernel_boot": true,
+    "original_app_init": true,
+    "original_uxengine_init": true,
+    "shooting_screen": true,
+    "menu": true,
+    "enter_and_menu_consumed": true,
+    "current_bitmap_pixels_consumed": true,
+    "virtual_fat_mounted_by_original_fsys": true,
+    "static_and_dynamic_sound_tables_consumed": true
+  },
+  "not_verified": [
+    "CMOS/live view",
+    "lens/autofocus",
+    "capture/recording/encoded media",
+    "settings and virtual-card persistence across runs",
+    "all buttons and dials",
+    "physical ASIC pixel equivalence",
+    "physical PCIe DMA and audio output"
+  ],
+  "capture_verified": false,
+  "physical_asic_compatibility_verified": false,
+  "runtime": {
+    "smp": 1,
+    "ui_image": "runtime/analysis/ui.cpio",
+    "baseline_manifest": "runtime/analysis/native-assets.json",
+    "ui_manifest": "runtime/analysis/ui-assets.json",
+    "virtual_card": "128 MiB FAT file copied inside disposable guest; FX30 slot1=RM3",
+    "guest_glibc_max_requirement": "GLIBC_2.17",
+    "ui_content_selftests": "5 passed (ASan/UBSan)",
+    "python_regression": "14 passed"
+  },
+  "blocking_frontier": {
+    "summary": "Requested UI milestone complete; CMOS and capture outside this milestone",
+    "next_step": null
+  },
+  "historical_negative_results": {
     "bootin_target_sim": "target=sim behaves like target=qemu: stalls at the same uipc endpoint (0x8fc)",
     "gpe_region_static": "pmemsave of 0x410200000+190MB and 0x424000000+196MB twice, 3 s apart: 0 changed pages",
     "kemco_full_forwarding": "forwarding mem=4G leaves ~240 MB usable (ramdisk will not fit -> panic); cfg.uart=1/exception.stop=1 panic at ~20 s",
@@ -45,135 +88,15 @@
     "usb_kernel_modules": "usb_current.ko/usb_buspwr.ko fault the kernel (udm_usbcur/udm_usbprtm at 0x0); they are removed from the image",
     "user_space_queue": "tap-side queue delivers the send (4 requests captured) but the app never receives on 0x92b4086f, so behaviour is unchanged; the endpoint needs a real service, not a delivery workaround"
   },
-  "not_verified": {
-    "cmos_or_capture": false,
-    "display_pixels": false,
-    "input_injection": false,
-    "menu": false,
-    "screen_creation_call": false,
-    "settings_persistence": false,
-    "shooting_screen": false,
-    "virtual_sd": false
-  },
-  "package": "fx30-qemu",
-  "runtime": {
-    "app_profile": {
-      "autostart": true,
-      "reason": "two vCPU is the only profile where the UI engine starts; serial input is unusable at 2 vCPU so init runs the session",
-      "smp": 2
-    },
-    "cpio_bytes": 605024256,
-    "cpio_sha256_note": "raw newc cpio embeds file mtimes, so the digest changes on every rebuild; native-assets.json records the digest of the run it describes",
-    "dtb": "fixed-address: DTB 0x400002000, kernel 0x400080000, initrd 0x440000000",
-    "initcall_blacklist": [
-      "__boottime___udif_init_udif_wdt",
-      "__boottime___udif_init_udif_fusb_otg",
-      "__boottime___udif_init_udif_pcie",
-      "__boottime___udif_init_udif_ddrc",
-      "__boottime___udif_init_pcidma",
-      "__boottime_sony_usb_init"
-    ],
-    "machine": "virt,secure=off,gic-version=2 -cpu cortex-a35 -smp 1 -m 24576",
-    "qemu": "11.1.2 patched (A7C2 board/input patches, no camera-model code)",
-    "rootfs_files": 4353,
-    "sony_timers": true,
-    "unit_tests": {
-      "cases": 14,
-      "files": 3,
-      "result": "14 passed"
-    }
-  },
-  "schema": 1,
-  "scope": "ILME-FX30 6.01 ALLLANG, local isolated QEMU only",
-  "verified": {
-    "app_graphics_context": "CGL-VERSION: \"20180404MCA\" (GLES context created)",
-    "app_keeps_drawing": {
-      "sync_direct_0x910041": 1545,
-      "sync_direct_0x910042": 3927,
-      "window_seconds": 40
-    },
-    "app_process_started": true,
-    "app_ui_engine_evidence": [
-      "CGL-VERSION: \"20180404MCA\"",
-      "I/stella: Created HeapAllocator",
-      "mpMemoryHeap 0x410524000-0x410924000"
-    ],
-    "app_ui_engine_started": true,
-    "camera_init_module_chain": {
-      "evidence": "menu-runs/app-*/evidence.json",
-      "failed": 0,
-      "loaded": 20
-    },
-    "console_facts_app_run": {
-      "bytes": 1205,
-      "cgl_gles_context": true,
-      "crash_dump": false,
-      "grm_area_printed": true,
-      "uipc_endpoints_without_receiver": [
-        "0x83f",
-        "0x8fc"
-      ]
-    },
-    "endpoint_request_captured": {
-      "app_receive_queues": [
-        "0x7a804c",
-        "0xa1e000",
-        "0x108e001",
-        "0x807a0020"
-      ],
-      "id": "0x92b4086f",
-      "messages": [
-        "1504 bytes type 0x2304",
-        "3x 12 bytes type 0x2300"
-      ],
-      "receives_on_that_id": 0
-    },
-    "guest_serial_transactions": true,
-    "ipc_tap": {
-      "build": "tools/build-guest.sh (aarch64-linux-gnu-gcc)",
-      "display_channel_traffic": false,
-      "guest_glibc_max_version": "GLIBC_2.17",
-      "observed_registrations": [
-        "0x803f6000",
-        "0x803f6001",
-        "0x811e02ec",
-        "0x811e6002",
-        "0x82dd08fa",
-        "0x94016a",
-        "0x94020a",
-        "0x940270"
-      ],
-      "observed_sends": [
-        "0x8f013a",
-        "0x8f0313",
-        "0x3e014d",
-        "0x14c0424",
-        "0x80cf016d",
-        "0x80924127",
-        "0x910040",
-        "0x910041",
-        "0x910042",
-        "0x90013d"
-      ],
-      "source": "guest/fx30_ipc_tap.c"
-    },
-    "kernel_boots_to_shell": true,
-    "package_decrypt_and_identity": true,
-    "partition_extract": [
-      "nflasha3 FAT12 /system",
-      "nflasha7 ext2 rootfs",
-      "nflasha8 FAT12 /cp",
-      "nflasha15 ext2 /usr"
-    ],
-    "unit_tests": {
-      "cases": 12,
-      "files": 3,
-      "result": "12 passed"
-    },
-    "window_and_screenshot": {
-      "image": "docs/images/qemu-window.png",
-      "screenshot": "QMP screendump -> 640x480 PNG; frame is black with QEMU \"Guest has not initialized the display (yet).\"",
-      "window": "QEMU GTK window opens (Machine/View menu, 640x480 surface)"
-    }
+  "superseded_interpretations": [
+    "0x92b4086f uses public/PCIe routing; ordinary queue registration and owner-mask guesses do not fix it",
+    "0x910041 and 0x910042 are utimer services, not drawing operations",
+    "FX30 libIMDB exact mask patch works; the earlier A7C2-layout attempt failed",
+    "Actual FP chains distinguish current waits from historical stack LR values",
+    "Initial black/empty screenshots are historical evidence; current shooting and MENU screenshots are verified"
+  ],
+  "publication": {
+    "authorized_after_ui_acceptance": true,
+    "git_state_at_ui_acceptance": "uncommitted"
   }
 }

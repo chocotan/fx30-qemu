@@ -9,6 +9,7 @@
 #include <unistd.h>
 #include <string.h>
 #include <stdlib.h>
+#include <fcntl.h>
 
 __asm__(".symver dlsym,dlsym@GLIBC_2.17");
 
@@ -118,12 +119,218 @@ static void *pending[4];
 static int pending_count;
 static int loopback_enabled = -1;
 
+/* The host cannot pass environment variables into the guest; switches ride on the
+   kernel command line like the unattended session does. */
+static int cmdline_has(const char *token)
+{
+    char buffer[1024];
+    int fd = open("/proc/cmdline", O_RDONLY);
+    if (fd < 0) return 0;
+    ssize_t n = read(fd, buffer, sizeof buffer - 1);
+    close(fd);
+    if (n <= 0) return 0;
+    buffer[n] = 0;
+    return strstr(buffer, token) != 0;
+}
+
+static int selftest_hits;
+static int selftest_done;
+
+static void selftest_callback(void *argument, void *message)
+{
+    (void)argument; (void)message;
+    selftest_hits++;
+}
+
+/*
+ * One-shot loopback probe: register a private id and send the message we just
+ * intercepted to it, inside the running firmware process (which already called
+ * u_osal_init). Tells us which id form the kernel actually delivers.
+ */
+static int probe_hits[3];
+
+static void probe0(void *a, void *m) { (void)a; (void)m; probe_hits[0]++; }
+static void probe1(void *a, void *m) { (void)a; (void)m; probe_hits[1]++; }
+static void probe2(void *a, void *m) { (void)a; (void)m; probe_hits[2]++; }
+
+static void log_t(const char *tag, unsigned int id, int rc, int sent, int hit)
+{
+    char buffer[96];
+    char *p = buffer;
+    *p++ = 'T'; *p++ = ' '; *p++ = tag[0];
+    *p++ = ' ';
+    p = put_hex(p, id);
+    *p++ = ' ';
+    p = put_hex(p, (unsigned long)rc);
+    *p++ = ' ';
+    p = put_hex(p, (unsigned long)sent);
+    *p++ = ' ';
+    p = put_hex(p, (unsigned long)hit);
+    *p++ = '\n';
+    (void)!write(2, buffer, (size_t)(p - buffer));
+}
+
+static void loopback_selftest(void *message)
+{
+    if (selftest_done) return;
+    selftest_done = 1;
+    if (!cmdline_has("fx30.selftest=1")) return;
+    /* Baseline: register and send the same id. */
+    unsigned int same[3] = {0x3bu, 0x2b4086fu, 0x92b4086fu};
+    for (int i = 0; i < 3; i++) {
+        void *handle = 0;
+        int rc = real_reg ? real_reg(same[i], &handle, (void *)selftest_callback, 0) : -38;
+        int before = selftest_hits;
+        int sent = real_snd ? real_snd(same[i], message) : -38;
+        char tag[2] = {'s', 0};
+        log_t(tag, same[i], rc, sent, selftest_hits - before);
+    }
+    /* Which registration receives a send addressed to the full id? */
+    unsigned int registers[3] = {0x86fu, 0x2b4086fu, 0x92b4086fu};
+    void *cbs[3] = {(void *)probe0, (void *)probe1, (void *)probe2};
+    for (int i = 0; i < 3; i++) {
+        void *handle = 0;
+        real_reg ? real_reg(registers[i], &handle, cbs[i], 0) : 0;
+    }
+    int sent = real_snd ? real_snd(0x92b4086fu, message) : -38;
+    char tag[2] = {'x', 0};
+    log_t(tag, 0x92b4086fu, sent, probe_hits[0], probe_hits[1]);
+    /* Which of the firmware's own channels can this process loop back at all? */
+    unsigned int channels[6] = {0x80924127u, 0x80cf016du, 0x910041u, 0x910042u,
+                                0x8f0313u, 0x7a804cu};
+    for (int i = 0; i < 6; i++) {
+        void *handle = 0;
+        int rc = real_reg ? real_reg(channels[i], &handle, (void *)selftest_callback, 0) : -38;
+        int before = selftest_hits;
+        int r = real_snd ? real_snd(channels[i], message) : -38;
+        char t2[2] = {'c', 0};
+        log_t(t2, channels[i], rc, r, selftest_hits - before);
+    }
+}
+
+/*
+ * Service probe: the kernel masks the destination to 0x0fffffff when it looks up the
+ * receiving queue (osal_snd_msg) while the app addresses 0x92b4086f. Registering the
+ * masked id therefore receives the app's requests; this callback only records them.
+ */
+static int serve_enabled = -1;
+static int serve_armed;
+
+static int want_serve(void)
+{
+    if (serve_enabled < 0) serve_enabled = cmdline_has("fx30.serve=1");
+    return serve_enabled;
+}
+
+static void serve_callback(void *argument, void *message)
+{
+    (void)argument;
+    unsigned int size = 0, src = 0;
+    size_t_fn sizefn = (size_t_fn)resolve("osal_msg_size");
+    src_t srcfn = (src_t)resolve("osal_get_msg_src");
+    if (message && sizefn) size = sizefn(message);
+    if (message && srcfn) src = srcfn(message);
+    emit("E", src, message, 16);
+    char buffer[64];
+    char *p = buffer;
+    *p++ = 'e'; *p++ = ' ';
+    p = put_hex(p, size);
+    *p++ = '\n';
+    (void)!write(2, buffer, (size_t)(p - buffer));
+}
+
+static void arm_service(void)
+{
+    if (serve_armed || !want_serve()) return;
+    serve_armed = 1;
+    reg_t reg = (reg_t)resolve("u_osal_reg_msg_queue_cb");
+    if (!reg) return;
+    void *handle = 0;
+    int rc = reg(0x2b4086fu, &handle, (void *)serve_callback, 0);
+    char buffer[64];
+    char *p = buffer;
+    *p++ = 'S'; *p++ = 'v'; *p++ = ' ';
+    p = put_hex(p, (unsigned long)rc);
+    *p++ = ' ';
+    p = put_hex(p, (unsigned long)(uintptr_t)(handle ? handle : 0));
+    *p++ = '\n';
+    (void)!write(2, buffer, (size_t)(p - buffer));
+}
+
+/* Channel monitor: attach a callback to a firmware display/GUI channel and record
+   the message size plus a longer prefix so the wire format can be reconstructed. */
+static int monitor_enabled = -1;
+static int monitor_count;
+
+static int want_monitor(void)
+{
+    if (monitor_enabled < 0) monitor_enabled = cmdline_has("fx30.monitor=1");
+    return monitor_enabled;
+}
+
+static void monitor_callback(void *argument, void *message)
+{
+    (void)argument;
+    unsigned int size = 0, src = 0;
+    size_t_fn sizefn = (size_t_fn)resolve("osal_msg_size");
+    src_t srcfn = (src_t)resolve("osal_get_msg_src");
+    if (message && sizefn) size = sizefn(message);
+    if (message && srcfn) src = srcfn(message);
+    if (monitor_count++ > 12) return;
+    char buffer[160];
+    char *p = buffer;
+    *p++ = 'M'; *p++ = ' ';
+    p = put_hex(p, src);
+    *p++ = ' ';
+    p = put_hex(p, size);
+    *p++ = ' ';
+    {
+        unsigned int n = size < 32 ? size : 32;
+        const unsigned char *data = (const unsigned char *)message;
+        for (unsigned int i = 0; i < n; i++) {
+            *p++ = "0123456789abcdef"[data[i] >> 4];
+            *p++ = "0123456789abcdef"[data[i] & 15];
+        }
+    }
+    *p++ = '\n';
+    (void)!write(2, buffer, (size_t)(p - buffer));
+}
+
+static int is_main_app(void)
+{
+    char buffer[32];
+    int fd = open("/proc/self/comm", O_RDONLY);
+    if (fd < 0) return 0;
+    ssize_t n = read(fd, buffer, sizeof buffer - 1);
+    close(fd);
+    if (n <= 0) return 0;
+    buffer[n] = 0;
+    return strncmp(buffer, "im.elf", 6) == 0;
+}
+
+static void arm_monitor(void)
+{
+    if (!want_monitor() || !is_main_app()) return;
+    reg_t reg = (reg_t)resolve("u_osal_reg_msg_queue_cb");
+    if (!reg) return;
+    unsigned int ids[2] = {0x80924127u, 0x80cf016du};
+    for (int i = 0; i < 2; i++) {
+        void *handle = 0;
+        int rc = reg(ids[i], &handle, (void *)monitor_callback, 0);
+        char buffer[64];
+        char *p = buffer;
+        *p++ = 'm'; *p++ = ' ';
+        p = put_hex(p, ids[i]);
+        *p++ = ' ';
+        p = put_hex(p, (unsigned long)rc);
+        *p++ = '\n';
+        (void)!write(2, buffer, (size_t)(p - buffer));
+    }
+}
+
 static int want_loopback(void)
 {
-    if (loopback_enabled < 0) {
-        const char *value = getenv("FX30_TAP_LOOPBACK");
-        loopback_enabled = (value && value[0] == '1') ? 1 : 0;
-    }
+    if (loopback_enabled < 0) loopback_enabled = cmdline_has("fx30.loopback=1");
     return loopback_enabled;
 }
 
@@ -221,6 +428,7 @@ int u_osal_reg_msg_queue_cb(unsigned int id, void **handle, void *callback, unsi
 {
     setup();
     int rc = real_u_reg ? real_u_reg(id, handle, callback, argument) : -38;
+    arm_monitor();
     /*
      * osal_snd_msg keys the table on id & 0x7fff and then compares id & 0x0fffffff
      * with the owner stored in the entry (libosal_uipc 0x5e60). For ids above
@@ -232,6 +440,7 @@ int u_osal_reg_msg_queue_cb(unsigned int id, void **handle, void *callback, unsi
         real_u_reg(id & 0x0fffffffu, &mirror, callback, argument);
     }
     if (rc == 0 && callback) remember_local(id, callback, argument);
+    arm_monitor();
     char buffer[96];
     char *p = buffer;
     *p++ = 'U'; *p++ = ' ';
@@ -257,6 +466,9 @@ int osal_snd_msg(unsigned int id, void *message)
 {
     setup();
     if (id == FX30_ENDPOINT) {
+        loopback_selftest(message);
+        arm_service();
+        arm_monitor();
         /* Try the in-process loopback first: the kernel drops this send because the
            queue it registered is not visible to the delivery lookup. */
         if (want_loopback() && deliver_local(id, message)) return 0;
@@ -288,8 +500,10 @@ int __osal_snd_sync_msg(unsigned int id, void *message)
 int osal_snd_sync_direct(unsigned int id, void *message)
 {
     setup();
-    emit("D", id, message, 1);
-    return real_direct ? real_direct(id, message) : -38;
+    int rc = real_direct ? real_direct(id, message) : -38;
+    /* First call per id with its result: tells us whether the drawing path is alive. */
+    if (first_send(id) || rc) emit("d", id, (void *)(long)rc, 0);
+    return rc;
 }
 
 int osal_rcv_msg_tmo(unsigned int id, void **message, long timeout)

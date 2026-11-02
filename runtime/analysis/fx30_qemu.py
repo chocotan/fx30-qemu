@@ -122,6 +122,10 @@ def build_dtb(base, output, cmdline, initrd_size, smp=1):
     value = cmdline.encode() + b'\0'
     if fdt.fdt_setprop(buffer, chosen, b'bootargs', value, len(value)) != 0:
         raise RuntimeError('cannot set bootargs')
+    if 'fullsystem.pin-control-memory=1' in cmdline.split():
+        value = struct.pack('>QQ', 0x500000000, 0x2000)
+        if fdt.fdt_setprop(buffer, chosen, b'qemu,a7c2-pin-control-buffer-owner', value, len(value)) != 0:
+            raise RuntimeError('cannot declare virtual pin-control owner')
     for name, number in ((b'linux,initrd-start', INITRD_ADDR),
                          (b'linux,initrd-end', INITRD_ADDR + initrd_size)):
         if fdt.fdt_setprop(buffer, chosen, name, struct.pack('>Q', number), 8) != 0:
@@ -285,12 +289,13 @@ class Guest:
         except Exception:
             pass
         if self.proc.poll() is None:
-            self.proc.send_signal(signal.SIGTERM)
             try:
+                self.qmp('quit')
                 self.proc.wait(20)
-            except subprocess.TimeoutExpired:
-                self.proc.kill()
-                self.proc.wait(10)
+            except Exception as error:
+                (self.dir / 'shutdown-error.txt').write_text(str(error) + '\n')
+                self._closed = False
+                raise RuntimeError('QMP shutdown failed; VM retained for diagnosis') from error
         self._log.close()
         if hasattr(self, '_qmp'):
             try:

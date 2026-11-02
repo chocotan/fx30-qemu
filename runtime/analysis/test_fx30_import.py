@@ -47,7 +47,17 @@ def test_prepared_manifest_declares_identity_and_cleared_services():
     assert data['version'] == '6.01'
     assert data['region'] == 0
     assert set(fx30_import.HARDWARE_ONLY_LIBS) == set(data['removed_libs'])
-    assert data['libimdb_sha256'] == fx30_import.sha256(
+    ui_manifest = fx30_import.ANALYSIS / 'ui-assets.json'
+    expected = data['libimdb_sha256']
+    if ui_manifest.is_file():
+        ui = json.loads(ui_manifest.read_text())
+        assert ui['model'] == data['model'] and ui['version'] == data['version']
+        assert ui['source_libimdb_sha256'] == expected
+        expected = ui['libimdb_sha256']
+        for name, digest in ui['guest_files'].items():
+            assert fx30_import.sha256_file(fx30_import.ANALYSIS / 'menu-root' / name) == digest
+        assert fx30_import.sha256_file(fx30_import.ANALYSIS / ui['cpio']['path']) == ui['cpio']['sha256']
+    assert expected == fx30_import.sha256(
         (fx30_import.ANALYSIS / 'menu-root/usr/lib/libIMDB.so').read_bytes())
     assert data['cpio']['sha256'] == fx30_import.sha256_file(
         fx30_import.ANALYSIS / data['cpio']['path'])

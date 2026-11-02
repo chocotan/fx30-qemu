@@ -38,7 +38,12 @@ def cmd_prepare(args):
     if bodydata is None:
         raise SystemExit('BODYDATA.DAT not found; pass --bodydata')
     if args.check:
-        return fx30_import.main.__globals__['read_package']
+        identity, _, stream, temporary = fx30_import.read_package(bodydata)
+        stream.close()
+        shutil.rmtree(temporary)
+        print('FX30_PACKAGE_OK model=%#x version=%s sha256=%s' %
+              (identity.model, identity.version, identity.sha))
+        return
     manifest = fx30_import.prepare(Path(bodydata), fx30_import.ANALYSIS / 'native-assets.json')
     return manifest
 
@@ -46,14 +51,7 @@ def cmd_prepare(args):
 def cmd_shell(args):
     rootfs, cpio = need_prepared()
     run_dir = fx30_import.ANALYSIS / 'menu-runs' / time.strftime('shell-%Y%m%d-%H%M%S')
-    extra = args.extra_cmdline or ''
-    if getattr(args, 'autostart', False):
-        extra = (extra + ' fx30.run=1').strip()
-    if getattr(args, 'tap', False):
-        extra = (extra + ' fx30.tap=1').strip()
-    display = args.display or ('gtk,gl=off' if args.window else 'none')
-    with fx30_qemu.Guest(run_dir, cpio, smp=args.smp, extra_cmdline=extra, display=display,
-                         kemco_include=[x for x in (args.kemco_include or '').split(',') if x]) as guest:
+    with fx30_qemu.Guest(run_dir, cpio, smp=args.smp) as guest:
         guest.wait_ready(timeout=args.timeout)
         print('GUEST_READY ' + str(run_dir), flush=True)
         for command in args.command:

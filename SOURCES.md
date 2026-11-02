@@ -7,6 +7,8 @@
 | `runtime/analysis/vendor/host-python/` | PyCryptodomex（Apache-2.0/BSD） | FDAT 解密需要 AES/SHA |
 | `source/qemu-sony-native.patch`、`qemu-sony-usb.patch`、`qemu-directory-sd.patch` | 本项目 A7C2 运行时（`final/a7c2-qemu`） | 板级 UART/GIC 别名、`sony-ui-input` 窗口按键、目录卡 vvfat 补丁 |
 | `runtime/analysis/native_smp.py` | 本项目 A7C2 运行时 | 单 CPU DTB → 双 CPU DTB 的 PSCI/PPI 改造，FX30 复用时未改 |
+| `guest/ui/` 菜单观察器、GPE/OSD、设备模型 | 本项目 A7C2 运行时，菜单核心起点 `c0e7e72`；HDMI 状态等 helper 取自同项目已有实现 | FX30 重新核对函数布局、FrameBuffer、HDMI/音频协议、输入回调、DMM/ICDT、图形参数和RM拓扑；未复制A7C2相机固件 |
+| `guest/ui/fx30-*.c`、`tools/*-ui.*` 与本次自检 | 本次 FX30 移植 | 对原件与实际VM消费分别留证；普通功能模型不是物理ASIC等价证明 |
 | `runtime/analysis/qemu-virt-board/virt-packed.dtb` | 由 QEMU `-machine virt,dumpdtb=` 生成后用于固定地址装配 | 不是相机 DTB；相机 DTB（`cxd90057.dtb`）在更新包 `0800_appli/setting/` 内，未被使用 |
 | 内核平台事实（内存图、`cxd90057-memmap.dtsi`、`qemu.dts`、驱动清单） | Sony 开源发布 `ILME-FX30 Ver.6.00` 的 `linux-kernel.tar.gz`（https://oss.sony.net/Products/Linux/B2B/ILME-FX30_Ver600.html） | 仅用于核对事实与写文档；**不随包分发**，构建也不需要它 |
 | 官方更新包 `BODYDATA.DAT` | 用户自备（Sony） | 仓库不提供固件，解包结果在 `.gitignore` 内 |
