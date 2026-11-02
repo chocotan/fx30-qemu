@@ -1,0 +1,1299 @@
+[    0.050691] Booting Linux on physical CPU 0x0
+[    0.066527] Linux version 4.9.337-scel+ (jp10239@dic-build-scm-u20-018) (gcc version 6.4.0 (20201211 (Sony CE Linux 14.0.1.0)) ) #1 SMP PREEMPT Thu Dec 25 02:47:45 JST 2025
+[    0.069469] Boot CPU: AArch64 Processor [411fd040]
+[    0.123456] random: crng init done
+[    0.143258] invalid cmdline override @ 0x400001000. Using default cmdline.
+[    0.163388] earlycon: pl11 at MMIO 0x0000000009000000 (options '')
+[    0.189427] bootconsole [pl11] enabled
+[    0.196003] memrsv: 0x1000@0x400000000
+[    0.197409] memrsv: 0x60000@0x400020000
+[    0.197592] memrsv: 0x1000000@0x401000000
+[    0.199704] memrsv: 0x200000@0x403e00000
+[    0.200777] memrsv: 0x600000@0x404000000
+[    0.200941] memrsv: 0x1000000@0x405000000
+[    0.201099] memrsv: 0x200000@0x410000000
+[    0.201266] memrsv: 0xbe00000@0x410200000
+[    0.201451] memrsv: 0x2000000@0x422000000
+[    0.201614] memrsv: 0xc400000@0x424000000
+[    0.201780] memrsv: 0xcfc00000@0x430400000
+[    0.287961] cannot reserve memory at 0x00000000 size 0x0 it is already reserved
+[    0.963342] On node 0 totalpages: 1310720
+[    0.965777]   DMA zone: 14336 pages used for memmap
+[    0.966180]   DMA zone: 0 pages reserved
+[    0.967073]   DMA zone: 1048576 pages, LIFO batch:31
+[    2.181512]   Normal zone: 3584 pages used for memmap
+[    2.182915]   Normal zone: 262144 pages, LIFO batch:31
+[    2.503358] sony-timer-map: f1042000,fffffffff1042000,4000,1
+[    2.504418] sony-scu-map: f1388000,fffffffff1388000,2000,1
+[    2.504706] sony-register-backing: f101d000,fffffffff101d000,20000,1
+[    2.504931] sony-gicc-alias: 8010000,fffffffff13a2000,1000,1
+[    2.505151] sony-gic-alias: 8000000,fffffffff13a1000,1000,1
+[    2.510269] psci: probing for conduit method from DT.
+[    2.514051] psci: PSCIv1.1 detected in firmware.
+[    2.514302] psci: Using standard PSCI v0.2 function IDs
+[    2.515210] psci: Trusted OS migration not required
+[    2.515826] psci: SMC Calling Convention v1.0
+[    2.538005] percpu: Embedded 17 pages/cpu s29464 r8192 d31976 u69632
+[    2.546641] pcpu-alloc: s29464 r8192 d31976 u69632 alloc=17*4096
+[    2.548809] pcpu-alloc: [0] 0 
+[    2.573838] Detected VIPT I-cache on CPU0
+[    2.588075] Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 1292800
+[    2.589315] Kernel command line: console=ttyAMA0 earlycon=pl011,0x09000000 loglevel=8 root=/dev/ram0 init=/bin/sh ramdisk_size=590844 rdinit=/init memrsv=0x00001000@0x400000000 memrsv=0x00060000@0x400020000 memrsv=0x01000000@0x401000000:ex memrsv=0x00200000@0x403e00000:uc memrsv=0x00600000@0x404000000 memrsv=0x01000000@0x405000000 memrsv=0x00200000@0x410000000 memrsv=0x0BE00000@0x410200000:uc memrsv=0x02000000@0x422000000 memrsv=0x0C400000@0x424000000 memrsv=0xCFC00000@0x430400000:uc initcall_debug initcall_blacklist=__boottime___udif_init_udif_wdt,__boottime___udif_init_udif_fusb_otg,__boottime___udif_init_udif_pcie,__boottime___udif_init_udif_ddrc,__boottime___udif_init_pcidma,__boottime_sony_usb_init
+[    2.610828] blacklisting initcall __boottime___udif_init_udif_wdt
+[    2.611753] blacklisting initcall __boottime___udif_init_udif_fusb_otg
+[    2.611890] blacklisting initcall __boottime___udif_init_udif_pcie
+[    2.612003] blacklisting initcall __boottime___udif_init_udif_ddrc
+[    2.612120] blacklisting initcall __boottime___udif_init_pcidma
+[    2.612316] blacklisting initcall __boottime_sony_usb_init
+[    2.616007] PID hash table entries: 4096 (order: 3, 32768 bytes)
+[    2.684775] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes)
+[    2.798481] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes)
+[    3.392688] software IO TLB: mapped [mem 0x41dfff000-0x421fff000] (64MB)
+[    5.017818] Memory: 1210656K/5242880K available (4286K kernel code, 312K rwdata, 1524K rodata, 320K init, 362K bss, 4032224K reserved, 0K cma-reserved)
+[    5.018149] Virtual kernel memory layout:
+[    5.018440]     modules : 0xffffff8000000000 - 0xffffff8008000000   (   128 MB)
+[    5.018618]     vmalloc : 0xffffff8008000000 - 0xffffffbebfff0000   (   250 GB)
+[    5.019375]       .text : 0xffffff8008080000 - 0xffffff80084b0000   (  4288 KB)
+[    5.019529]     .rodata : 0xffffff80084b0000 - 0xffffff8008630000   (  1536 KB)
+[    5.019682]       .init : 0xffffff8008630000 - 0xffffff8008680000   (   320 KB)
+[    5.019840]       .data : 0xffffff8008680000 - 0xffffff80086ce008   (   313 KB)
+[    5.020000]        .bss : 0xffffff80086ce008 - 0xffffff8008728874   (   363 KB)
+[    5.020161]     fixed   : 0xffffffbefe7f9000 - 0xffffffbefec00000   (  4124 KB)
+[    5.020307]     PCI I/O : 0xffffffbefee00000 - 0xffffffbeffe00000   (    16 MB)
+[    5.020449]     vmemmap : 0xffffffbf00000000 - 0xffffffc000000000   (     4 GB maximum)
+[    5.020942]               0xffffffbf00000000 - 0xffffffbf04600000   (    70 MB actual)
+[    5.021583]     memory  : 0xffffffc000000000 - 0xffffffc140000000   (  5120 MB)
+[    5.144481] Preemptible hierarchical RCU implementation.
+[    5.144783] 	Build-time adjustment of leaf fanout to 64.
+[    5.145108] 	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=1.
+[    5.145727] RCU: Adjusting geometry for rcu_fanout_leaf=64, nr_cpu_ids=1
+[    5.157112] NR_IRQS:512 nr_irqs:512 0
+[    5.237667] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    5.359605] arm_arch_timer: Architected cp15 timer(s) running at 62.50MHz (virt).
+[    5.362801] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    5.368257] sched_clock: 56 bits at 62MHz, resolution 16ns, wraps every 4398046511096ns
+[    5.418096] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=625000)
+[    5.419176] pid_max: default: 32768 minimum: 301
+[    5.434547] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes)
+[    5.435027] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes)
+[    5.731140] /cpus/cpu-map: empty cluster
+[    6.689595] calling  __boottime_cpu_suspend_init+0x0/0x58 @ 1
+[    6.693477] initcall __boottime_cpu_suspend_init+0x0/0x58 returned 0 after 0 usecs
+[    6.696021] calling  __boottime_asids_init+0x0/0xd4 @ 1
+[    6.698631] ASID allocator initialised with 32768 entries
+[    6.700173] initcall __boottime_asids_init+0x0/0xd4 returned 0 after 0 usecs
+[    6.702013] calling  __boottime_spawn_ksoftirqd+0x0/0x5c @ 1
+[    7.312908] initcall __boottime_spawn_ksoftirqd+0x0/0x5c returned 0 after 19531 usecs
+[    7.316375] calling  __boottime_migration_init+0x0/0x58 @ 1
+[    7.319018] initcall __boottime_migration_init+0x0/0x58 returned 0 after 0 usecs
+[    7.320969] calling  __boottime_check_cpu_stall_init+0x0/0x34 @ 1
+[    7.323278] initcall __boottime_check_cpu_stall_init+0x0/0x34 returned 0 after 0 usecs
+[    7.325354] calling  __boottime_rcu_spawn_gp_kthread+0x0/0x138 @ 1
+[    7.351164] initcall __boottime_rcu_spawn_gp_kthread+0x0/0x138 returned 0 after 0 usecs
+[    7.353897] calling  __boottime_cpu_stop_init+0x0/0xf0 @ 1
+[    7.964170] initcall __boottime_cpu_stop_init+0x0/0xf0 returned 0 after 19531 usecs
+[    7.970943] calling  __boottime_jump_label_init_module+0x0/0x28 @ 1
+[    7.976481] initcall __boottime_jump_label_init_module+0x0/0x28 returned 0 after 0 usecs
+[    7.980678] calling  __boottime_kmalloc_trace_init+0x0/0x78 @ 1
+[    7.985631] initcall __boottime_kmalloc_trace_init+0x0/0x78 returned 0 after 0 usecs
+[    7.987628] calling  __boottime_lru_init+0x0/0x60 @ 1
+[    8.257701] initcall __boottime_lru_init+0x0/0x60 returned 0 after 9765 usecs
+[    8.262444] calling  __boottime_init_zero_pfn+0x0/0x78 @ 1
+[    8.266382] initcall __boottime_init_zero_pfn+0x0/0x78 returned 0 after 0 usecs
+[    8.269623] calling  __boottime_its_pci_msi_init+0x0/0x130 @ 1
+[    8.272763] initcall __boottime_its_pci_msi_init+0x0/0x130 returned 0 after 0 usecs
+[    8.274744] calling  __boottime_its_pmsi_init+0x0/0x124 @ 1
+[    8.277399] initcall __boottime_its_pmsi_init+0x0/0x124 returned 0 after 0 usecs
+[    8.279344] calling  __boottime_dummy_timer_register+0x0/0x40 @ 1
+[    8.282937] initcall __boottime_dummy_timer_register+0x0/0x40 returned 0 after 0 usecs
+[    8.895614] Brought up 1 CPUs
+[    8.898105] SMP: Total of 1 processors activated.
+[    8.901587] CPU features: detected feature: 32-bit EL0 Support
+[    8.928663] CPU: All CPU(s) started at EL1
+[    8.938642] alternatives: patching kernel code
+[    9.091880] devtmpfs: initialized
+[    9.254924] calling  __boottime_ipc_ns_init+0x0/0x4c @ 1
+[    9.257596] initcall __boottime_ipc_ns_init+0x0/0x4c returned 0 after 0 usecs
+[    9.259757] calling  __boottime_init_mmap_min_addr+0x0/0x30 @ 1
+[    9.261621] initcall __boottime_init_mmap_min_addr+0x0/0x30 returned 0 after 0 usecs
+[    9.263745] calling  __boottime_net_ns_init+0x0/0x1f4 @ 1
+[    9.285161] initcall __boottime_net_ns_init+0x0/0x1f4 returned 0 after 0 usecs
+[    9.305327] calling  __boottime_map_entry_trampoline+0x0/0x184 @ 1
+[    9.313276] initcall __boottime_map_entry_trampoline+0x0/0x184 returned 0 after 0 usecs
+[    9.315584] calling  __boottime_cpu_hotplug_pm_sync_init+0x0/0x30 @ 1
+[    9.317936] initcall __boottime_cpu_hotplug_pm_sync_init+0x0/0x30 returned 0 after 0 usecs
+[    9.320114] calling  __boottime_alloc_frozen_cpus+0x0/0x20 @ 1
+[    9.321832] initcall __boottime_alloc_frozen_cpus+0x0/0x20 returned 0 after 0 usecs
+[    9.323854] calling  __boottime_wq_sysfs_init+0x0/0x4c @ 1
+[    9.329045] initcall __boottime_wq_sysfs_init+0x0/0x4c returned 0 after 0 usecs
+[    9.331029] calling  __boottime_ksysfs_init+0x0/0xc8 @ 1
+[    9.333768] initcall __boottime_ksysfs_init+0x0/0xc8 returned 0 after 0 usecs
+[    9.335660] calling  __boottime_pm_init+0x0/0x94 @ 1
+[    9.338942] initcall __boottime_pm_init+0x0/0x94 returned 0 after 0 usecs
+[    9.340886] calling  __boottime_rcu_exp_runtime_mode+0x0/0x34 @ 1
+[    9.342824] initcall __boottime_rcu_exp_runtime_mode+0x0/0x34 returned 0 after 0 usecs
+[    9.344921] calling  __boottime_init_jiffies_clocksource+0x0/0x30 @ 1
+[    9.347474] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    9.350694] initcall __boottime_init_jiffies_clocksource+0x0/0x30 returned 0 after 0 usecs
+[    9.352884] calling  __boottime_futex_init+0x0/0x10c @ 1
+[    9.355098] futex hash table entries: 256 (order: 2, 16384 bytes)
+[    9.359451] initcall __boottime_futex_init+0x0/0x10c returned 0 after 0 usecs
+[    9.361381] calling  __boottime_cgroup_wq_init+0x0/0x78 @ 1
+[    9.363583] initcall __boottime_cgroup_wq_init+0x0/0x78 returned 0 after 0 usecs
+[    9.365571] calling  __boottime_cpu_pm_init+0x0/0x2c @ 1
+[    9.367878] initcall __boottime_cpu_pm_init+0x0/0x2c returned 0 after 0 usecs
+[    9.369808] calling  __boottime_fsnotify_init+0x0/0x38 @ 1
+[    9.371834] initcall __boottime_fsnotify_init+0x0/0x38 returned 0 after 0 usecs
+[    9.373782] calling  __boottime_filelock_init+0x0/0xd8 @ 1
+[    9.377128] initcall __boottime_filelock_init+0x0/0xd8 returned 0 after 0 usecs
+[    9.379091] calling  __boottime_init_script_binfmt+0x0/0x30 @ 1
+[    9.381650] initcall __boottime_init_script_binfmt+0x0/0x30 returned 0 after 0 usecs
+[    9.383713] calling  __boottime_init_elf_binfmt+0x0/0x30 @ 1
+[    9.385436] initcall __boottime_init_elf_binfmt+0x0/0x30 returned 0 after 0 usecs
+[    9.387424] calling  __boottime_configfs_init+0x0/0xbc @ 1
+[    9.389963] initcall __boottime_configfs_init+0x0/0xbc returned 0 after 0 usecs
+[    9.391935] calling  __boottime_debugfs_init+0x0/0x80 @ 1
+[    9.394026] initcall __boottime_debugfs_init+0x0/0x80 returned 0 after 0 usecs
+[    9.395964] calling  __boottime_prandom_init_early+0x0/0x138 @ 1
+[    9.398868] initcall __boottime_prandom_init_early+0x0/0x138 returned 0 after 0 usecs
+[    9.400954] calling  __boottime_sock_init+0x0/0xbc @ 1
+[    9.433656] initcall __boottime_sock_init+0x0/0xbc returned 0 after 0 usecs
+[    9.435714] calling  __boottime_net_defaults_init+0x0/0x3c @ 1
+[    9.437648] initcall __boottime_net_defaults_init+0x0/0x3c returned 0 after 0 usecs
+[    9.439702] calling  __boottime_init_default_flow_dissectors+0x0/0x60 @ 1
+[    9.443269] initcall __boottime_init_default_flow_dissectors+0x0/0x60 returned 0 after 0 usecs
+[    9.445541] calling  __boottime_netlink_proto_init+0x0/0x1ac @ 1
+[    9.457931] NET: Registered protocol family 16
+[    9.473795] initcall __boottime_netlink_proto_init+0x0/0x1ac returned 0 after 0 usecs
+[    9.486061] calling  __boottime_debug_monitors_init+0x0/0x40 @ 1
+[    9.490261] initcall __boottime_debug_monitors_init+0x0/0x40 returned 0 after 0 usecs
+[    9.492370] calling  __boottime_irq_sysfs_init+0x0/0xc0 @ 1
+[    9.577456] initcall __boottime_irq_sysfs_init+0x0/0xc0 returned 0 after 9765 usecs
+[    9.579698] calling  __boottime_init_per_zone_wmark_min+0x0/0x20 @ 1
+[    9.590621] initcall __boottime_init_per_zone_wmark_min+0x0/0x20 returned 0 after 0 usecs
+[    9.592925] calling  __boottime_bdi_class_init+0x0/0x80 @ 1
+[    9.612520] initcall __boottime_bdi_class_init+0x0/0x80 returned 0 after 0 usecs
+[    9.614675] calling  __boottime_mm_sysfs_init+0x0/0x48 @ 1
+[    9.616737] initcall __boottime_mm_sysfs_init+0x0/0x48 returned 0 after 0 usecs
+[    9.618739] calling  __boottime_kobject_uevent_init+0x0/0x2c @ 1
+[    9.622388] initcall __boottime_kobject_uevent_init+0x0/0x2c returned 0 after 0 usecs
+[    9.624562] calling  __boottime_pcibus_class_init+0x0/0x30 @ 1
+[    9.628240] initcall __boottime_pcibus_class_init+0x0/0x30 returned 0 after 0 usecs
+[    9.630356] calling  __boottime_pci_driver_init+0x0/0x28 @ 1
+[    9.632982] initcall __boottime_pci_driver_init+0x0/0x28 returned 0 after 0 usecs
+[    9.634996] calling  __boottime_backlight_class_init+0x0/0xcc @ 1
+[    9.637693] initcall __boottime_backlight_class_init+0x0/0xcc returned 0 after 0 usecs
+[    9.639798] calling  __boottime_amba_init+0x0/0x28 @ 1
+[    9.642063] initcall __boottime_amba_init+0x0/0x28 returned 0 after 0 usecs
+[    9.643939] calling  __boottime_tty_class_init+0x0/0x60 @ 1
+[    9.646509] initcall __boottime_tty_class_init+0x0/0x60 returned 0 after 0 usecs
+[    9.648493] calling  __boottime_wakeup_sources_debugfs_init+0x0/0x40 @ 1
+[    9.652523] initcall __boottime_wakeup_sources_debugfs_init+0x0/0x40 returned 0 after 0 usecs
+[    9.654823] calling  __boottime_regmap_initcall+0x0/0x24 @ 1
+[    9.657546] initcall __boottime_regmap_initcall+0x0/0x24 returned 0 after 0 usecs
+[    9.659574] calling  __boottime_syscon_init+0x0/0x30 @ 1
+[    9.669935] initcall __boottime_syscon_init+0x0/0x30 returned 0 after 0 usecs
+[    9.671899] calling  __boottime_spi_init+0x0/0xcc @ 1
+[    9.675263] initcall __boottime_spi_init+0x0/0xcc returned 0 after 0 usecs
+[    9.677170] calling  __boottime_i2c_init+0x0/0xc8 @ 1
+[    9.682684] initcall __boottime_i2c_init+0x0/0xc8 returned 0 after 0 usecs
+[    9.684777] calling  __boottime_coresight_init+0x0/0x28 @ 1
+[    9.687174] initcall __boottime_coresight_init+0x0/0x28 returned 0 after 0 usecs
+[    9.689169] calling  __boottime_udif_init_proc+0x0/0x74 @ 1
+[    9.691237] initcall __boottime_udif_init_proc+0x0/0x74 returned 0 after 0 usecs
+[    9.693242] calling  __boottime_udif_kmalloc_init+0x0/0x3c @ 1
+[    9.695056] initcall __boottime_udif_kmalloc_init+0x0/0x3c returned 0 after 0 usecs
+[    9.697114] calling  __boottime_udif_module_init+0x0/0x28 @ 1
+[    9.699636] initcall __boottime_udif_module_init+0x0/0x28 returned 0 after 0 usecs
+[    9.701689] calling  __boottime_udif_module_init+0x0/0x2c @ 1
+[    9.703526] initcall __boottime_udif_module_init+0x0/0x2c returned 0 after 0 usecs
+[    9.715713] calling  __boottime_debug_traps_init+0x0/0x68 @ 1
+[    9.717941] initcall __boottime_debug_traps_init+0x0/0x68 returned 0 after 0 usecs
+[    9.719949] calling  __boottime_vdso_init+0x0/0x18c @ 1
+[    9.721937] vdso: 2 pages (1 code @ ffffff80084b6000, 1 data @ ffffff8008684000)
+[    9.725131] initcall __boottime_vdso_init+0x0/0x18c returned 0 after 0 usecs
+[    9.727027] calling  __boottime_arm64_dma_init+0x0/0x54 @ 1
+[    9.740669] DMA: preallocated 256 KiB pool for atomic allocations
+[    9.742657] initcall __boottime_arm64_dma_init+0x0/0x54 returned 0 after 0 usecs
+[    9.744805] calling  __boottime_cxd900xx_reset_init+0x0/0x2c @ 1
+[    9.747815] initcall __boottime_cxd900xx_reset_init+0x0/0x2c returned 0 after 0 usecs
+[    9.749929] calling  __boottime_pl011_init+0x0/0x60 @ 1
+[    9.751501] Serial: AMBA PL011 UART driver
+[    9.754192] initcall __boottime_pl011_init+0x0/0x60 returned 0 after 0 usecs
+[    9.756126] calling  __boottime___udif_init_gpio+0x0/0x38 @ 1
+[    9.859861] initcall __boottime___udif_init_gpio+0x0/0x38 returned 0 after 9765 usecs
+[    9.862215] calling  __boottime_fusb_controller_regs_init+0x0/0x2c @ 1
+[    9.865045] initcall __boottime_fusb_controller_regs_init+0x0/0x2c returned 0 after 0 usecs
+[    9.867293] calling  __boottime_udif_platform_register+0x0/0x44 @ 1
+[    9.870040] initcall __boottime_udif_platform_register+0x0/0x44 returned 0 after 0 usecs
+[    9.872332] calling  __boottime_of_platform_default_populate_init+0x0/0x84 @ 1
+[   10.065940] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 33, base_baud = 0) is a PL011 rev1
+[   10.083279] console [ttyAMA0] enabled
+[   10.083279] console [ttyAMA0] enabled
+[   10.090239] bootconsole [pl11] disabled
+[   10.090239] bootconsole [pl11] disabled
+[   10.126835] initcall __boottime_of_platform_default_populate_init+0x0/0x84 returned 0 after 0 usecs
+[   10.143524] calling  __boottime_topology_init+0x0/0x98 @ 1
+[   10.172638] initcall __boottime_topology_init+0x0/0x98 returned 0 after 0 usecs
+[   10.178033] calling  __boottime_uid_cache_init+0x0/0xb4 @ 1
+[   10.183484] initcall __boottime_uid_cache_init+0x0/0xb4 returned 0 after 0 usecs
+[   10.188686] calling  __boottime_param_sysfs_init+0x0/0x1d8 @ 1
+[   10.588376] initcall __boottime_param_sysfs_init+0x0/0x1d8 returned 0 after 9765 usecs
+[   10.594581] calling  __boottime_user_namespace_sysctl_init+0x0/0x58 @ 1
+[   10.601761] initcall __boottime_user_namespace_sysctl_init+0x0/0x58 returned 0 after 0 usecs
+[   10.607770] calling  __boottime_pm_sysrq_init+0x0/0x30 @ 1
+[   11.414633] initcall __boottime_pm_sysrq_init+0x0/0x30 returned 0 after 29296 usecs
+[   11.423343] calling  __boottime_ssboot_proc_init+0x0/0x10c @ 1
+[   11.433217] initcall __boottime_ssboot_proc_init+0x0/0x10c returned 0 after 0 usecs
+[   11.438597] calling  __boottime_cgroup_namespaces_init+0x0/0x20 @ 1
+[   11.443036] initcall __boottime_cgroup_namespaces_init+0x0/0x20 returned 0 after 0 usecs
+[   11.448570] calling  __boottime_oom_init+0x0/0x78 @ 1
+[   11.455800] initcall __boottime_oom_init+0x0/0x78 returned 0 after 0 usecs
+[   11.460658] calling  __boottime_default_bdi_init+0x0/0x5c @ 1
+[   11.733689] initcall __boottime_default_bdi_init+0x0/0x5c returned 0 after 9765 usecs
+[   11.741263] calling  __boottime_percpu_enable_async+0x0/0x2c @ 1
+[   11.745859] initcall __boottime_percpu_enable_async+0x0/0x2c returned 0 after 0 usecs
+[   11.751189] calling  __boottime_kcompactd_init+0x0/0x38 @ 1
+[   11.758282] initcall __boottime_kcompactd_init+0x0/0x38 returned 0 after 0 usecs
+[   11.763585] calling  __boottime_init_reserve_notifier+0x0/0x20 @ 1
+[   11.767973] initcall __boottime_init_reserve_notifier+0x0/0x20 returned 0 after 0 usecs
+[   11.773426] calling  __boottime_init_admin_reserve+0x0/0x48 @ 1
+[   11.778024] initcall __boottime_init_admin_reserve+0x0/0x48 returned 0 after 0 usecs
+[   11.783300] calling  __boottime_init_user_reserve+0x0/0x48 @ 1
+[   11.787623] initcall __boottime_init_user_reserve+0x0/0x48 returned 0 after 0 usecs
+[   11.792864] calling  __boottime_hugetlb_init+0x0/0x52c @ 1
+[   11.800804] HugeTLB registered 2 MB page size, pre-allocated 0 pages
+[   11.810595] initcall __boottime_hugetlb_init+0x0/0x52c returned 0 after 0 usecs
+[   11.815736] calling  __boottime_crypto_wq_init+0x0/0x50 @ 1
+[   12.054837] initcall __boottime_crypto_wq_init+0x0/0x50 returned 0 after 9765 usecs
+[   12.060778] calling  __boottime_cryptomgr_init+0x0/0x28 @ 1
+[   12.065307] initcall __boottime_cryptomgr_init+0x0/0x28 returned 0 after 0 usecs
+[   12.070384] calling  __boottime_cryptd_init+0x0/0xec @ 1
+[   12.078313] initcall __boottime_cryptd_init+0x0/0xec returned 0 after 0 usecs
+[   12.083466] calling  __boottime_init_bio+0x0/0xf4 @ 1
+[   12.355462] initcall __boottime_init_bio+0x0/0xf4 returned 0 after 9765 usecs
+[   12.364131] calling  __boottime_blk_settings_init+0x0/0x48 @ 1
+[   12.373483] initcall __boottime_blk_settings_init+0x0/0x48 returned 0 after 0 usecs
+[   12.379041] calling  __boottime_blk_ioc_init+0x0/0x44 @ 1
+[   12.383742] initcall __boottime_blk_ioc_init+0x0/0x44 returned 0 after 0 usecs
+[   12.388807] calling  __boottime_blk_softirq_init+0x0/0xc0 @ 1
+[   12.394001] initcall __boottime_blk_softirq_init+0x0/0xc0 returned 0 after 0 usecs
+[   12.399372] calling  __boottime_blk_mq_init+0x0/0x6c @ 1
+[   12.403837] initcall __boottime_blk_mq_init+0x0/0x6c returned 0 after 0 usecs
+[   12.408910] calling  __boottime_genhd_device_init+0x0/0xa0 @ 1
+[   12.673892] initcall __boottime_genhd_device_init+0x0/0xa0 returned 0 after 9765 usecs
+[   12.683158] calling  __boottime_pci_slot_init+0x0/0x60 @ 1
+[   12.690059] initcall __boottime_pci_slot_init+0x0/0x60 returned 0 after 0 usecs
+[   12.697781] calling  __boottime_fbmem_init+0x0/0xfc @ 1
+[   12.706898] initcall __boottime_fbmem_init+0x0/0xfc returned 0 after 0 usecs
+[   12.712444] calling  __boottime_misc_init+0x0/0xf4 @ 1
+[   12.717268] initcall __boottime_misc_init+0x0/0xf4 returned 0 after 0 usecs
+[   12.722130] calling  __boottime_dma_buf_init+0x0/0xa4 @ 1
+[   12.727410] initcall __boottime_dma_buf_init+0x0/0xa4 returned 0 after 0 usecs
+[   12.732456] calling  __boottime_pl022_init+0x0/0x28 @ 1
+[   12.737926] initcall __boottime_pl022_init+0x0/0x28 returned 0 after 0 usecs
+[   12.742883] calling  __boottime_usb_init+0x0/0x1f8 @ 1
+[   12.752656] usbcore: registered new interface driver usbfs
+[   12.759049] usbcore: registered new interface driver hub
+[   12.764427] usbcore: registered new device driver usb
+[   12.789712] initcall __boottime_usb_init+0x0/0x1f8 returned 0 after 0 usecs
+[   12.794864] calling  __boottime_fusb_otg_init+0x0/0xc4 @ 1
+[   12.801328] initcall __boottime_fusb_otg_init+0x0/0xc4 returned 0 after 0 usecs
+[   12.806535] calling  __boottime_usb_udc_init+0x0/0x70 @ 1
+[   12.811374] initcall __boottime_usb_udc_init+0x0/0x70 returned 0 after 0 usecs
+[   12.816504] calling  __boottime_input_init+0x0/0x140 @ 1
+[   12.821795] initcall __boottime_input_init+0x0/0x140 returned 0 after 0 usecs
+[   12.826882] calling  __boottime_dw_i2c_init_driver+0x0/0x2c @ 1
+[   12.832702] initcall __boottime_dw_i2c_init_driver+0x0/0x2c returned 0 after 0 usecs
+[   12.838229] calling  __boottime_power_supply_class_init+0x0/0x6c @ 1
+[   12.844014] initcall __boottime_power_supply_class_init+0x0/0x6c returned 0 after 0 usecs
+[   12.849839] calling  __boottime_arm_pmu_hp_init+0x0/0x64 @ 1
+[   12.854240] initcall __boottime_arm_pmu_hp_init+0x0/0x64 returned 0 after 0 usecs
+[   12.859579] calling  __boottime_ras_init+0x0/0x24 @ 1
+[   12.864361] initcall __boottime_ras_init+0x0/0x24 returned 0 after 0 usecs
+[   12.869346] calling  __boottime_proto_init+0x0/0x28 @ 1
+[   12.873816] initcall __boottime_proto_init+0x0/0x28 returned 0 after 0 usecs
+[   12.878891] calling  __boottime_net_dev_init+0x0/0x1f4 @ 1
+[   12.953767] initcall __boottime_net_dev_init+0x0/0x1f4 returned 0 after 0 usecs
+[   12.959276] calling  __boottime_neigh_init+0x0/0xac @ 1
+[   12.963504] initcall __boottime_neigh_init+0x0/0xac returned 0 after 0 usecs
+[   12.968603] calling  __boottime_fib_rules_init+0x0/0xdc @ 1
+[   12.974188] initcall __boottime_fib_rules_init+0x0/0xdc returned 0 after 0 usecs
+[   12.979443] calling  __boottime_genl_init+0x0/0x98 @ 1
+[   12.991364] initcall __boottime_genl_init+0x0/0x98 returned 0 after 0 usecs
+[   12.996562] calling  __boottime_ipv4_netfilter_init+0x0/0x28 @ 1
+[   13.001641] initcall __boottime_ipv4_netfilter_init+0x0/0x28 returned 0 after 0 usecs
+[   13.007149] calling  __boottime_cfg80211_init+0x0/0xf8 @ 1
+[   13.299287] initcall __boottime_cfg80211_init+0x0/0xf8 returned 0 after 9765 usecs
+[   13.308172] calling  __boottime_wireless_nlevent_init+0x0/0x58 @ 1
+[   13.319021] initcall __boottime_wireless_nlevent_init+0x0/0x58 returned 0 after 0 usecs
+[   13.339807] calling  __boottime_create_debug_debugfs_entry+0x0/0x3c @ 1
+[   13.345879] initcall __boottime_create_debug_debugfs_entry+0x0/0x3c returned 0 after 0 usecs
+[   13.351779] calling  __boottime_dma_debug_do_init+0x0/0x20 @ 1
+[   13.355992] initcall __boottime_dma_debug_do_init+0x0/0x20 returned 0 after 0 usecs
+[   13.361305] calling  __boottime_clocksource_done_booting+0x0/0x64 @ 1
+[   13.372551] clocksource: Switched to clocksource arch_sys_counter
+[   13.377115] initcall __boottime_clocksource_done_booting+0x0/0x64 returned 0 after 225 usecs
+[   13.382941] calling  __boottime_init_pipe_fs+0x0/0x6c @ 1
+[   13.388717] initcall __boottime_init_pipe_fs+0x0/0x6c returned 0 after 62 usecs
+[   13.393773] calling  __boottime_inotify_user_setup+0x0/0x5c @ 1
+[   13.398533] initcall __boottime_inotify_user_setup+0x0/0x5c returned 0 after 21 usecs
+[   13.403997] calling  __boottime_eventpoll_init+0x0/0x20 @ 1
+[   13.410173] initcall __boottime_eventpoll_init+0x0/0x20 returned 0 after 72 usecs
+[   13.415385] calling  __boottime_anon_inode_init+0x0/0x78 @ 1
+[   13.421501] initcall __boottime_anon_inode_init+0x0/0x78 returned 0 after 68 usecs
+[   13.426827] calling  __boottime_proc_locks_init+0x0/0x44 @ 1
+[   13.431194] initcall __boottime_proc_locks_init+0x0/0x44 returned 0 after 13 usecs
+[   13.436563] calling  __boottime_proc_cmdline_init+0x0/0x40 @ 1
+[   13.440922] initcall __boottime_proc_cmdline_init+0x0/0x40 returned 0 after 9 usecs
+[   13.446236] calling  __boottime_proc_consoles_init+0x0/0x44 @ 1
+[   13.450661] initcall __boottime_proc_consoles_init+0x0/0x44 returned 0 after 9 usecs
+[   13.456139] calling  __boottime_proc_cpuinfo_init+0x0/0x40 @ 1
+[   13.460522] initcall __boottime_proc_cpuinfo_init+0x0/0x40 returned 0 after 8 usecs
+[   13.465998] calling  __boottime_proc_devices_init+0x0/0x44 @ 1
+[   13.470466] initcall __boottime_proc_devices_init+0x0/0x44 returned 0 after 10 usecs
+[   13.475920] calling  __boottime_proc_interrupts_init+0x0/0x44 @ 1
+[   13.480520] initcall __boottime_proc_interrupts_init+0x0/0x44 returned 0 after 9 usecs
+[   13.486081] calling  __boottime_proc_loadavg_init+0x0/0x40 @ 1
+[   13.490472] initcall __boottime_proc_loadavg_init+0x0/0x40 returned 0 after 8 usecs
+[   13.495937] calling  __boottime_proc_meminfo_init+0x0/0x44 @ 1
+[   13.500426] initcall __boottime_proc_meminfo_init+0x0/0x44 returned 0 after 11 usecs
+[   13.505860] calling  __boottime_proc_stat_init+0x0/0x40 @ 1
+[   13.510079] initcall __boottime_proc_stat_init+0x0/0x40 returned 0 after 8 usecs
+[   13.515289] calling  __boottime_proc_uptime_init+0x0/0x40 @ 1
+[   13.519614] initcall __boottime_proc_uptime_init+0x0/0x40 returned 0 after 8 usecs
+[   13.524942] calling  __boottime_proc_version_init+0x0/0x44 @ 1
+[   13.530965] initcall __boottime_proc_version_init+0x0/0x44 returned 0 after 56 usecs
+[   13.536488] calling  __boottime_proc_softirqs_init+0x0/0x40 @ 1
+[   13.540969] initcall __boottime_proc_softirqs_init+0x0/0x40 returned 0 after 8 usecs
+[   13.546467] calling  __boottime_proc_kmsg_init+0x0/0x40 @ 1
+[   13.550741] initcall __boottime_proc_kmsg_init+0x0/0x40 returned 0 after 9 usecs
+[   13.556015] calling  __boottime_proc_page_init+0x0/0x68 @ 1
+[   13.560561] initcall __boottime_proc_page_init+0x0/0x68 returned 0 after 15 usecs
+[   13.565940] calling  __boottime_init_ramfs_fs+0x0/0x20 @ 1
+[   13.570153] initcall __boottime_init_ramfs_fs+0x0/0x20 returned 0 after 8 usecs
+[   13.575386] calling  __boottime_init_hugetlbfs_fs+0x0/0x16c @ 1
+[   13.589920] initcall __boottime_init_hugetlbfs_fs+0x0/0x16c returned 0 after 320 usecs
+[   13.595689] calling  __boottime_blk_scsi_ioctl_init+0x0/0xb8 @ 1
+[   13.600650] initcall __boottime_blk_scsi_ioctl_init+0x0/0xb8 returned 0 after 20 usecs
+[   13.606290] calling  __boottime_simplefb_init+0x0/0xa4 @ 1
+[   13.624501] initcall __boottime_simplefb_init+0x0/0xa4 returned 0 after 83 usecs
+[   13.629813] calling  __boottime_chr_dev_init+0x0/0xdc @ 1
+[   13.670608] initcall __boottime_chr_dev_init+0x0/0xdc returned 0 after 1144 usecs
+[   13.676888] calling  __boottime_firmware_class_init+0x0/0xb8 @ 1
+[   13.682152] initcall __boottime_firmware_class_init+0x0/0xb8 returned 0 after 31 usecs
+[   13.694196] calling  __boottime_sysctl_core_init+0x0/0x48 @ 1
+[   13.699534] initcall __boottime_sysctl_core_init+0x0/0x48 returned 0 after 38 usecs
+[   13.704956] calling  __boottime_eth_offload_init+0x0/0x2c @ 1
+[   13.709673] initcall __boottime_eth_offload_init+0x0/0x2c returned 0 after 22 usecs
+[   13.715124] calling  __boottime_inet_init+0x0/0x274 @ 1
+[   13.721636] NET: Registered protocol family 2
+[   13.739407] IP idents hash table entries: 131072 (order: 8, 1048576 bytes)
+[   13.825488] TCP established hash table entries: 65536 (order: 7, 524288 bytes)
+[   13.838379] TCP bind hash table entries: 65536 (order: 8, 1048576 bytes)
+[   13.855333] TCP: Hash tables configured (established 65536 bind 65536)
+[   13.866013] UDP hash table entries: 4096 (order: 5, 131072 bytes)
+[   13.873347] UDP-Lite hash table entries: 4096 (order: 5, 131072 bytes)
+[   13.890967] initcall __boottime_inet_init+0x0/0x274 returned 0 after 5377 usecs
+[   13.896310] calling  __boottime_ipv4_offload_init+0x0/0x78 @ 1
+[   13.903769] initcall __boottime_ipv4_offload_init+0x0/0x78 returned 0 after 102 usecs
+[   13.909369] calling  __boottime_af_unix_init+0x0/0x74 @ 1
+[   13.913569] NET: Registered protocol family 1
+[   13.918151] initcall __boottime_af_unix_init+0x0/0x74 returned 0 after 155 usecs
+[   13.923317] calling  __boottime_ipv6_offload_init+0x0/0x90 @ 1
+[   13.929191] initcall __boottime_ipv6_offload_init+0x0/0x90 returned 0 after 56 usecs
+[   13.934770] calling  __boottime_pci_apply_final_quirks+0x0/0x150 @ 1
+[   13.941734] PCI: CLS 0 bytes, default 64
+[   13.944822] initcall __boottime_pci_apply_final_quirks+0x0/0x150 returned 0 after 175 usecs
+[   13.950599] calling  __boottime_populate_rootfs+0x0/0x120 @ 1
+[   13.984892] Trying to unpack rootfs image as initramfs...
+[   34.760477] Freeing initrd memory: 590844K
+[   34.767984] initcall __boottime_populate_rootfs+0x0/0x120 returned 0 after 650400 usecs
+[   34.784837] calling  __boottime_register_kernel_offset_dumper+0x0/0x34 @ 1
+[   34.791085] initcall __boottime_register_kernel_offset_dumper+0x0/0x34 returned 0 after 40 usecs
+[   34.797263] calling  __boottime_cpuinfo_regs_init+0x0/0xdc @ 1
+[   34.806034] initcall __boottime_cpuinfo_regs_init+0x0/0xdc returned 0 after 144 usecs
+[   34.811721] calling  __boottime_armv8_pmu_driver_init+0x0/0x2c @ 1
+[   34.854217] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 counters available
+[   34.862576] initcall __boottime_armv8_pmu_driver_init+0x0/0x2c returned 0 after 1450 usecs
+[   34.868410] calling  __boottime_register_mem_limit_dumper+0x0/0x38 @ 1
+[   34.873550] initcall __boottime_register_mem_limit_dumper+0x0/0x38 returned 0 after 13 usecs
+[   34.879455] calling  __boottime_cpu_feature_match_SHA1_init+0x0/0x38 @ 1
+[   34.906617] initcall __boottime_cpu_feature_match_SHA1_init+0x0/0x38 returned 0 after 696 usecs
+[   34.912936] calling  __boottime_cpu_feature_match_SHA2_init+0x0/0x3c @ 1
+[   34.928428] initcall __boottime_cpu_feature_match_SHA2_init+0x0/0x3c returned 0 after 334 usecs
+[   34.936695] calling  __boottime_cpu_feature_match_PMULL_init+0x0/0x38 @ 1
+[   34.945847] initcall __boottime_cpu_feature_match_PMULL_init+0x0/0x38 returned 0 after 134 usecs
+[   34.952088] calling  __boottime_cpu_feature_match_AES_init+0x0/0x38 @ 1
+[   34.958664] initcall __boottime_cpu_feature_match_AES_init+0x0/0x38 returned 0 after 59 usecs
+[   34.964821] calling  __boottime_aes_mod_init+0x0/0x38 @ 1
+[   34.971831] initcall __boottime_aes_mod_init+0x0/0x38 returned 0 after 99 usecs
+[   34.977033] calling  __boottime_cpu_feature_match_AES_init+0x0/0x3c @ 1
+[   34.993923] initcall __boottime_cpu_feature_match_AES_init+0x0/0x3c returned 0 after 381 usecs
+[   35.000231] calling  __boottime_aes_init+0x0/0x2c @ 1
+[   35.015293] initcall __boottime_aes_init+0x0/0x2c returned 0 after 357 usecs
+[   35.020562] calling  __boottime_cpu_feature_match_CRC32_init+0x0/0x6c @ 1
+[   35.029084] initcall __boottime_cpu_feature_match_CRC32_init+0x0/0x6c returned 0 after 116 usecs
+[   35.035312] calling  __boottime_proc_execdomains_init+0x0/0x40 @ 1
+[   35.040393] initcall __boottime_proc_execdomains_init+0x0/0x40 returned 0 after 23 usecs
+[   35.046069] calling  __boottime_cpuhp_sysfs_init+0x0/0xbc @ 1
+[   35.051802] initcall __boottime_cpuhp_sysfs_init+0x0/0xbc returned 0 after 52 usecs
+[   35.057182] calling  __boottime_ioresources_init+0x0/0x68 @ 1
+[   35.061931] initcall __boottime_ioresources_init+0x0/0x68 returned 0 after 18 usecs
+[   35.067306] calling  __boottime_ssboot_basic_optimizer_init_module+0x0/0x1c8 @ 1
+[   35.076423] initcall __boottime_ssboot_basic_optimizer_init_module+0x0/0x1c8 returned 0 after 122 usecs
+[   35.083015] calling  __boottime_irq_pm_init_ops+0x0/0x2c @ 1
+[   35.087251] initcall __boottime_irq_pm_init_ops+0x0/0x2c returned 0 after 7 usecs
+[   35.092612] calling  __boottime_init_posix_timers+0x0/0x20 @ 1
+[   35.100657] initcall __boottime_init_posix_timers+0x0/0x20 returned 0 after 122 usecs
+[   35.106209] calling  __boottime_init_posix_cpu_timers+0x0/0x20 @ 1
+[   35.111801] initcall __boottime_init_posix_cpu_timers+0x0/0x20 returned 0 after 39 usecs
+[   35.117473] calling  __boottime_timekeeping_init_ops+0x0/0x2c @ 1
+[   35.122052] initcall __boottime_timekeeping_init_ops+0x0/0x2c returned 0 after 6 usecs
+[   35.127596] calling  __boottime_init_clocksource_sysfs+0x0/0x78 @ 1
+[   35.137083] initcall __boottime_init_clocksource_sysfs+0x0/0x78 returned 0 after 157 usecs
+[   35.142915] calling  __boottime_init_timer_list_procfs+0x0/0x4c @ 1
+[   35.147820] initcall __boottime_init_timer_list_procfs+0x0/0x4c returned 0 after 15 usecs
+[   35.153630] calling  __boottime_alarmtimer_init+0x0/0x20 @ 1
+[   35.169907] initcall __boottime_alarmtimer_init+0x0/0x20 returned 0 after 218 usecs
+[   35.175372] calling  __boottime_clockevents_init_sysfs+0x0/0x124 @ 1
+[   35.185210] initcall __boottime_clockevents_init_sysfs+0x0/0x124 returned 0 after 166 usecs
+[   35.191148] calling  __boottime_sched_clock_syscore_init+0x0/0x30 @ 1
+[   35.195880] initcall __boottime_sched_clock_syscore_init+0x0/0x30 returned 0 after 7 usecs
+[   35.201630] calling  __boottime_proc_modules_init+0x0/0x44 @ 1
+[   35.206096] initcall __boottime_proc_modules_init+0x0/0x44 returned 0 after 12 usecs
+[   35.211456] calling  __boottime_kallsyms_init+0x0/0x44 @ 1
+[   35.215785] initcall __boottime_kallsyms_init+0x0/0x44 returned 0 after 10 usecs
+[   35.220927] calling  __boottime_utsname_sysctl_init+0x0/0x2c @ 1
+[   35.226078] initcall __boottime_utsname_sysctl_init+0x0/0x2c returned 0 after 30 usecs
+[   35.231616] calling  __boottime_perf_event_sysfs_init+0x0/0xc4 @ 1
+[   35.242528] initcall __boottime_perf_event_sysfs_init+0x0/0xc4 returned 0 after 204 usecs
+[   35.252907] calling  __boottime_em_module_init+0x0/0x30 @ 1
+[   35.257215] initcall __boottime_em_module_init+0x0/0x30 returned 0 after 8 usecs
+[   35.262424] calling  __boottime_trace_init+0x0/0xc4 @ 1
+[   35.267188] initcall __boottime_trace_init+0x0/0xc4 returned 0 after 32 usecs
+[   35.272209] calling  __boottime_klog_init+0x0/0x120 @ 1
+[   35.276076] klog: klog.addr is not valid.
+[   35.279564] initcall __boottime_klog_init+0x0/0x120 returned -12 after 105 usecs
+[   35.284746] calling  __boottime_kswapd_init+0x0/0x3c @ 1
+[   35.291712] initcall __boottime_kswapd_init+0x0/0x3c returned 0 after 100 usecs
+[   35.296896] calling  __boottime_extfrag_debug_init+0x0/0x9c @ 1
+[   35.302922] initcall __boottime_extfrag_debug_init+0x0/0x9c returned 0 after 58 usecs
+[   35.308631] calling  __boottime_setup_vmstat+0x0/0x204 @ 1
+[   35.638217] initcall __boottime_setup_vmstat+0x0/0x204 returned 0 after 10172 usecs
+[   35.644039] calling  __boottime_mm_compute_batch_init+0x0/0x70 @ 1
+[   35.649115] initcall __boottime_mm_compute_batch_init+0x0/0x70 returned 0 after 24 usecs
+[   35.655053] calling  __boottime_slab_proc_init+0x0/0x44 @ 1
+[   35.659344] initcall __boottime_slab_proc_init+0x0/0x44 returned 0 after 13 usecs
+[   35.664438] calling  __boottime_workingset_init+0x0/0xb0 @ 1
+[   35.668875] workingset: timestamp_bits=62 max_order=19 bucket_order=0
+[   35.673707] initcall __boottime_workingset_init+0x0/0xb0 returned 0 after 168 usecs
+[   35.678906] calling  __boottime_proc_vmalloc_init+0x0/0x44 @ 1
+[   35.683338] initcall __boottime_proc_vmalloc_init+0x0/0x44 returned 0 after 10 usecs
+[   35.688600] calling  __boottime_memblock_init_debugfs+0x0/0x94 @ 1
+[   35.694685] initcall __boottime_memblock_init_debugfs+0x0/0x94 returned 0 after 58 usecs
+[   35.700209] calling  __boottime_procswaps_init+0x0/0x44 @ 1
+[   35.704373] initcall __boottime_procswaps_init+0x0/0x44 returned 0 after 10 usecs
+[   35.709449] calling  __boottime_slab_proc_init+0x0/0x20 @ 1
+[   35.713400] initcall __boottime_slab_proc_init+0x0/0x20 returned 0 after 4 usecs
+[   35.718488] calling  __boottime_cpucache_init+0x0/0x5c @ 1
+[   35.726420] initcall __boottime_cpucache_init+0x0/0x5c returned 0 after 130 usecs
+[   35.731618] calling  __boottime_fcntl_init+0x0/0x44 @ 1
+[   35.735625] initcall __boottime_fcntl_init+0x0/0x44 returned 0 after 12 usecs
+[   35.740523] calling  __boottime_proc_filesystems_init+0x0/0x40 @ 1
+[   35.745135] initcall __boottime_proc_filesystems_init+0x0/0x40 returned 0 after 11 usecs
+[   35.750776] calling  __boottime_start_dirtytime_writeback+0x0/0x48 @ 1
+[   35.755920] initcall __boottime_start_dirtytime_writeback+0x0/0x48 returned 0 after 21 usecs
+[   35.761661] calling  __boottime_dio_init+0x0/0x44 @ 1
+[   35.765954] initcall __boottime_dio_init+0x0/0x44 returned 0 after 25 usecs
+[   35.770779] calling  __boottime_aio_setup+0x0/0xa0 @ 1
+[   35.777082] initcall __boottime_aio_setup+0x0/0xa0 returned 0 after 84 usecs
+[   35.782006] calling  __boottime_init_devpts_fs+0x0/0x48 @ 1
+[   35.787117] initcall __boottime_init_devpts_fs+0x0/0x48 returned 0 after 40 usecs
+[   35.792310] calling  __boottime_init_ext2_fs+0x0/0x78 @ 1
+[   35.796767] initcall __boottime_init_ext2_fs+0x0/0x78 returned 0 after 22 usecs
+[   35.801829] calling  __boottime_init_squashfs_fs+0x0/0x8c @ 1
+[   35.806312] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[   35.810557] initcall __boottime_init_squashfs_fs+0x0/0x8c returned 0 after 147 usecs
+[   35.815914] calling  __boottime_init_fat_fs+0x0/0x68 @ 1
+[   35.820551] initcall __boottime_init_fat_fs+0x0/0x68 returned 0 after 29 usecs
+[   35.825571] calling  __boottime_init_vfat_fs+0x0/0x28 @ 1
+[   35.829555] initcall __boottime_init_vfat_fs+0x0/0x28 returned 0 after 7 usecs
+[   35.834572] calling  __boottime_init_nls_cp437+0x0/0x2c @ 1
+[   35.840605] initcall __boottime_init_nls_cp437+0x0/0x2c returned 0 after 59 usecs
+[   35.846363] calling  __boottime_init_nls_ascii+0x0/0x2c @ 1
+[   35.850888] initcall __boottime_init_nls_ascii+0x0/0x2c returned 0 after 18 usecs
+[   35.856062] calling  __boottime_fuse_init+0x0/0x1b8 @ 1
+[   35.860013] fuse init (API version 7.26)
+[   35.884968] initcall __boottime_fuse_init+0x0/0x1b8 returned 0 after 778 usecs
+[   35.895630] calling  __boottime_ipc_init+0x0/0x2c @ 1
+[   35.901913] initcall __boottime_ipc_init+0x0/0x2c returned 0 after 84 usecs
+[   35.907183] calling  __boottime_ipc_sysctl_init+0x0/0x2c @ 1
+[   35.911811] initcall __boottime_ipc_sysctl_init+0x0/0x2c returned 0 after 21 usecs
+[   35.917077] calling  __boottime_key_proc_init+0x0/0x88 @ 1
+[   35.921550] initcall __boottime_key_proc_init+0x0/0x88 returned 0 after 20 usecs
+[   35.927603] calling  __boottime_crypto_algapi_init+0x0/0x24 @ 1
+[   35.933296] initcall __boottime_crypto_algapi_init+0x0/0x24 returned 0 after 42 usecs
+[   35.938931] calling  __boottime_seqiv_module_init+0x0/0x28 @ 1
+[   35.943906] initcall __boottime_seqiv_module_init+0x0/0x28 returned 0 after 25 usecs
+[   35.949290] calling  __boottime_echainiv_module_init+0x0/0x28 @ 1
+[   35.953869] initcall __boottime_echainiv_module_init+0x0/0x28 returned 0 after 9 usecs
+[   35.959530] calling  __boottime_hmac_module_init+0x0/0x28 @ 1
+[   35.963956] initcall __boottime_hmac_module_init+0x0/0x28 returned 0 after 12 usecs
+[   35.969340] calling  __boottime_crypto_null_mod_init+0x0/0x74 @ 1
+[   35.982793] initcall __boottime_crypto_null_mod_init+0x0/0x74 returned 0 after 284 usecs
+[   35.988628] calling  __boottime_md5_mod_init+0x0/0x28 @ 1
+[   35.994335] initcall __boottime_md5_mod_init+0x0/0x28 returned 0 after 56 usecs
+[   35.999889] calling  __boottime_sha1_generic_mod_init+0x0/0x28 @ 1
+[   36.006085] initcall __boottime_sha1_generic_mod_init+0x0/0x28 returned 0 after 56 usecs
+[   36.011858] calling  __boottime_sha256_generic_mod_init+0x0/0x2c @ 1
+[   36.019316] initcall __boottime_sha256_generic_mod_init+0x0/0x2c returned 0 after 91 usecs
+[   36.025229] calling  __boottime_sha512_generic_mod_init+0x0/0x2c @ 1
+[   36.032862] initcall __boottime_sha512_generic_mod_init+0x0/0x2c returned 0 after 92 usecs
+[   36.038763] calling  __boottime_crypto_cbc_module_init+0x0/0x28 @ 1
+[   36.043463] initcall __boottime_crypto_cbc_module_init+0x0/0x28 returned 0 after 7 usecs
+[   36.049168] calling  __boottime_crypto_ctr_module_init+0x0/0x64 @ 1
+[   36.054184] initcall __boottime_crypto_ctr_module_init+0x0/0x64 returned 0 after 17 usecs
+[   36.060093] calling  __boottime_crypto_gcm_module_init+0x0/0xf8 @ 1
+[   36.065849] initcall __boottime_crypto_gcm_module_init+0x0/0xf8 returned 0 after 43 usecs
+[   36.071560] calling  __boottime_des_generic_mod_init+0x0/0x2c @ 1
+[   36.079064] initcall __boottime_des_generic_mod_init+0x0/0x2c returned 0 after 100 usecs
+[   36.084865] calling  __boottime_aes_init+0x0/0x28 @ 1
+[   36.090244] initcall __boottime_aes_init+0x0/0x28 returned 0 after 55 usecs
+[   36.095246] calling  __boottime_deflate_mod_init+0x0/0x28 @ 1
+[   36.100942] initcall __boottime_deflate_mod_init+0x0/0x28 returned 0 after 50 usecs
+[   36.106408] calling  __boottime_crypto_authenc_module_init+0x0/0x28 @ 1
+[   36.111293] initcall __boottime_crypto_authenc_module_init+0x0/0x28 returned 0 after 6 usecs
+[   36.117264] calling  __boottime_crypto_authenc_esn_module_init+0x0/0x28 @ 1
+[   36.122581] initcall __boottime_crypto_authenc_esn_module_init+0x0/0x28 returned 0 after 6 usecs
+[   36.128729] calling  __boottime_drbg_init+0x0/0x1e4 @ 1
+[   36.148688] initcall __boottime_drbg_init+0x0/0x1e4 returned 0 after 506 usecs
+[   36.154101] calling  __boottime_jent_mod_init+0x0/0x48 @ 1
+[   36.175104] initcall __boottime_jent_mod_init+0x0/0x48 returned 0 after 533 usecs
+[   36.180578] calling  __boottime_ghash_mod_init+0x0/0x28 @ 1
+[   36.198564] initcall __boottime_ghash_mod_init+0x0/0x28 returned 0 after 270 usecs
+[   36.208703] calling  __boottime_asymmetric_key_init+0x0/0x2c @ 1
+[   36.214425] Key type asymmetric registered
+[   36.217835] initcall __boottime_asymmetric_key_init+0x0/0x2c returned 0 after 151 usecs
+[   36.223490] calling  __boottime_x509_key_init+0x0/0x28 @ 1
+[   36.227964] Asymmetric key parser 'x509' registered
+[   36.231736] initcall __boottime_x509_key_init+0x0/0x28 returned 0 after 136 usecs
+[   36.237000] calling  __boottime_proc_genhd_init+0x0/0x68 @ 1
+[   36.241689] initcall __boottime_proc_genhd_init+0x0/0x68 returned 0 after 22 usecs
+[   36.247061] calling  __boottime_noop_init+0x0/0x28 @ 1
+[   36.252315] io scheduler noop registered (default)
+[   36.255964] initcall __boottime_noop_init+0x0/0x28 returned 0 after 165 usecs
+[   36.260926] calling  __boottime_percpu_counter_startup+0x0/0x34 @ 1
+[   36.265994] initcall __boottime_percpu_counter_startup+0x0/0x34 returned 0 after 21 usecs
+[   36.271654] calling  __boottime_sg_pool_init+0x0/0x114 @ 1
+[   36.277016] initcall __boottime_sg_pool_init+0x0/0x114 returned 0 after 47 usecs
+[   36.282606] calling  __boottime_mod_init+0x0/0x20 @ 1
+[   36.286340] initcall __boottime_mod_init+0x0/0x20 returned 0 after 5 usecs
+[   36.291140] calling  __boottime_pci_proc_init+0x0/0x98 @ 1
+[   36.295924] initcall __boottime_pci_proc_init+0x0/0x98 returned 0 after 29 usecs
+[   36.301030] calling  __boottime_pcie_portdrv_init+0x0/0x98 @ 1
+[   36.308750] initcall __boottime_pcie_portdrv_init+0x0/0x98 returned 0 after 108 usecs
+[   36.314226] calling  __boottime_aer_service_init+0x0/0x48 @ 1
+[   36.319933] initcall __boottime_aer_service_init+0x0/0x48 returned 0 after 53 usecs
+[   36.325236] calling  __boottime_pcie_pme_service_init+0x0/0x28 @ 1
+[   36.330150] initcall __boottime_pcie_pme_service_init+0x0/0x28 returned 0 after 20 usecs
+[   36.335693] calling  __boottime_pci_ep_cfs_init+0x0/0x108 @ 1
+[   36.359355] initcall __boottime_pci_ep_cfs_init+0x0/0x108 returned 0 after 596 usecs
+[   36.365031] calling  __boottime_pci_epc_init+0x0/0x68 @ 1
+[   36.369758] initcall __boottime_pci_epc_init+0x0/0x68 returned 0 after 30 usecs
+[   36.374972] calling  __boottime_pci_epf_init+0x0/0x4c @ 1
+[   36.379800] initcall __boottime_pci_epf_init+0x0/0x4c returned 0 after 33 usecs
+[   36.384838] calling  __boottime_dw_plat_pcie_driver_init+0x0/0x2c @ 1
+[   36.390997] initcall __boottime_dw_plat_pcie_driver_init+0x0/0x2c returned 0 after 53 usecs
+[   36.396684] calling  __boottime_cxd900xx_pcie_driver_init+0x0/0x2c @ 1
+[   36.402628] initcall __boottime_cxd900xx_pcie_driver_init+0x0/0x2c returned 0 after 46 usecs
+[   36.408382] calling  __boottime_amba_clcdfb_init+0x0/0x48 @ 1
+[   36.414571] initcall __boottime_amba_clcdfb_init+0x0/0x48 returned 0 after 70 usecs
+[   36.419828] calling  __boottime_of_fixed_factor_clk_driver_init+0x0/0x2c @ 1
+[   36.426233] initcall __boottime_of_fixed_factor_clk_driver_init+0x0/0x2c returned 0 after 49 usecs
+[   36.432354] calling  __boottime_of_fixed_clk_driver_init+0x0/0x2c @ 1
+[   36.438306] initcall __boottime_of_fixed_clk_driver_init+0x0/0x2c returned 0 after 45 usecs
+[   36.444020] calling  __boottime_gpio_clk_driver_init+0x0/0x2c @ 1
+[   36.449896] initcall __boottime_gpio_clk_driver_init+0x0/0x2c returned 0 after 53 usecs
+[   36.455392] calling  __boottime_pty_init+0x0/0x240 @ 1
+[   36.466870] initcall __boottime_pty_init+0x0/0x240 returned 0 after 245 usecs
+[   36.471978] calling  __boottime_sysrq_init+0x0/0xa0 @ 1
+[   36.479084] initcall __boottime_sysrq_init+0x0/0xa0 returned 0 after 107 usecs
+[   36.484197] calling  __boottime_nullcon_init+0x0/0x20 @ 1
+[   36.492725] ttynull: NULL console driver $Revision: 1.1.2.1 $
+[   36.499919] initcall __boottime_nullcon_init+0x0/0x20 returned 0 after 369 usecs
+[   36.505149] calling  __boottime_dmmap_init+0x0/0x4c @ 1
+[   36.512078] initcall __boottime_dmmap_init+0x0/0x4c returned 0 after 100 usecs
+[   36.517200] calling  __boottime_topology_sysfs_init+0x0/0xac @ 1
+[   36.522890] initcall __boottime_topology_sysfs_init+0x0/0xac returned 0 after 46 usecs
+[   36.528591] calling  __boottime_cacheinfo_sysfs_init+0x0/0xc8 @ 1
+[   36.540448] Unable to detect cache hierarchy for CPU 0
+[   36.546271] initcall __boottime_cacheinfo_sysfs_init+0x0/0xc8 returned -2 after 418 usecs
+[   36.551979] calling  __boottime_brd_init+0x0/0x1f8 @ 1
+[   41.942330] brd: module loaded
+[   41.945358] initcall __boottime_brd_init+0x0/0x1f8 returned 0 after 168426 usecs
+[   41.950598] calling  __boottime_loop_init+0x0/0x164 @ 1
+[   44.650526] loop: module loaded
+[   44.653767] initcall __boottime_loop_init+0x0/0x164 returned 0 after 84354 usecs
+[   44.658904] calling  __boottime_compswap_init+0x0/0x2e4 @ 1
+[   44.663943] CompSwap: num_devices not specified. Using default: 1
+[   44.668224] CompSwap: Creating 1 devices ...
+[   45.000144] initcall __boottime_compswap_init+0x0/0x2e4 returned 0 after 10540 usecs
+[   45.005807] calling  __boottime_compswap_lzo_init+0x0/0x2c @ 1
+[   45.009945] Register CompSwap LZO compressor/decompressor
+[   45.015099] initcall __boottime_compswap_lzo_init+0x0/0x2c returned 0 after 164 usecs
+[   45.020495] calling  __boottime___udif_init_udif_hwtimer+0x0/0x34 @ 1
+[   45.029683] hwtimer cpu0 OK
+[   45.046605] hwtimer cpu1 OK
+[   45.049225] hwtimer cpu2 OK
+[   45.051544] hwtimer cpu3 OK
+[   45.055672] hwtimer jitter 18
+[   45.059534] initcall __boottime___udif_init_udif_hwtimer+0x0/0x34 returned 0 after 1079 usecs
+[   45.065588] initcall __boottime___udif_init_udif_wdt blacklisted
+[   45.069936] calling  __boottime_dt_node_en_ctrl_init+0x0/0x60 @ 1
+[   45.078745] initcall __boottime_dt_node_en_ctrl_init+0x0/0x60 returned 0 after 143 usecs
+[   45.084348] calling  __boottime_pmon_init+0x0/0x130 @ 1
+[   45.088338] initcall __boottime_pmon_init+0x0/0x130 returned 0 after 12 usecs
+[   45.093312] calling  __boottime_spidev_init+0x0/0xd8 @ 1
+[   45.099371] initcall __boottime_spidev_init+0x0/0xd8 returned 0 after 75 usecs
+[   45.104330] calling  __boottime_net_olddevs_init+0x0/0x9c @ 1
+[   45.110345] initcall __boottime_net_olddevs_init+0x0/0x9c returned 0 after 64 usecs
+[   45.115589] calling  __boottime_tun_init+0x0/0xbc @ 1
+[   45.119220] tun: Universal TUN/TAP device driver, 1.6
+[   45.122805] tun: (C) 1999-2004 Max Krasnyansky <maxk@qualcomm.com>
+[   45.132952] initcall __boottime_tun_init+0x0/0xbc returned 0 after 432 usecs
+[   45.137940] calling  __boottime_uio_init+0x0/0x104 @ 1
+[   45.143530] initcall __boottime_uio_init+0x0/0x104 returned 0 after 63 usecs
+[   45.148451] calling  __boottime_uio_pdrv_genirq_init+0x0/0x2c @ 1
+[   45.154216] initcall __boottime_uio_pdrv_genirq_init+0x0/0x2c returned 0 after 42 usecs
+[   45.159751] initcall __boottime___udif_init_udif_fusb_otg blacklisted
+[   45.164244] calling  __boottime_dwc3_driver_init+0x0/0x2c @ 1
+[   45.170160] initcall __boottime_dwc3_driver_init+0x0/0x2c returned 0 after 59 usecs
+[   45.175473] calling  __boottime_dwc3_of_simple_driver_init+0x0/0x2c @ 1
+[   45.181642] initcall __boottime_dwc3_of_simple_driver_init+0x0/0x2c returned 0 after 49 usecs
+[   45.187643] calling  __boottime_evdev_init+0x0/0x28 @ 1
+[   45.191519] initcall __boottime_evdev_init+0x0/0x28 returned 0 after 7 usecs
+[   45.196401] calling  __boottime_i2c_dev_init+0x0/0xe4 @ 1
+[   45.200257] i2c /dev entries driver
+[   45.203866] initcall __boottime_i2c_dev_init+0x0/0xe4 returned 0 after 115 usecs
+[   45.209029] calling  __boottime_hid_init+0x0/0x6c @ 1
+[   45.214186] initcall __boottime_hid_init+0x0/0x6c returned 0 after 49 usecs
+[   45.219132] calling  __boottime_hid_generic_init+0x0/0x38 @ 1
+[   45.225004] initcall __boottime_hid_generic_init+0x0/0x38 returned 0 after 56 usecs
+[   45.230377] calling  __boottime_extcon_class_init+0x0/0x30 @ 1
+[   45.235590] initcall __boottime_extcon_class_init+0x0/0x30 returned 0 after 34 usecs
+[   45.241080] calling  __boottime_etm_perf_init+0x0/0xd8 @ 1
+[   45.250274] initcall __boottime_etm_perf_init+0x0/0xd8 returned 0 after 164 usecs
+[   45.255699] calling  __boottime_errind_init+0x0/0x1b4 @ 1
+[   45.261812] initcall __boottime_errind_init+0x0/0x1b4 returned 0 after 70 usecs
+[   45.266947] initcall __boottime___udif_init_udif_pcie blacklisted
+[   45.271208] initcall __boottime___udif_init_udif_ddrc blacklisted
+[   45.275498] calling  __boottime_sock_diag_init+0x0/0x58 @ 1
+[   45.281408] initcall __boottime_sock_diag_init+0x0/0x58 returned 0 after 58 usecs
+[   45.286629] calling  __boottime_xt_init+0x0/0x12c @ 1
+[   45.292125] initcall __boottime_xt_init+0x0/0x12c returned 0 after 60 usecs
+[   45.296988] calling  __boottime_tcpudp_mt_init+0x0/0x2c @ 1
+[   45.302401] initcall __boottime_tcpudp_mt_init+0x0/0x2c returned 0 after 46 usecs
+[   45.307651] calling  __boottime_hl_tg_init+0x0/0x2c @ 1
+[   45.312651] initcall __boottime_hl_tg_init+0x0/0x2c returned 0 after 36 usecs
+[   45.317647] calling  __boottime_idletimer_tg_init+0x0/0xbc @ 1
+[   45.324353] initcall __boottime_idletimer_tg_init+0x0/0xbc returned 0 after 81 usecs
+[   45.329783] calling  __boottime_addrtype_mt_init+0x0/0x2c @ 1
+[   45.334009] initcall __boottime_addrtype_mt_init+0x0/0x2c returned 0 after 6 usecs
+[   45.339389] calling  __boottime_ecn_mt_init+0x0/0x2c @ 1
+[   45.343297] initcall __boottime_ecn_mt_init+0x0/0x2c returned 0 after 5 usecs
+[   45.348274] calling  __boottime_hl_mt_init+0x0/0x2c @ 1
+[   45.352137] initcall __boottime_hl_mt_init+0x0/0x2c returned 0 after 5 usecs
+[   45.357046] calling  __boottime_policy_mt_init+0x0/0x2c @ 1
+[   45.361269] initcall __boottime_policy_mt_init+0x0/0x2c returned 0 after 6 usecs
+[   45.366396] calling  __boottime_gre_offload_init+0x0/0x2c @ 1
+[   45.370692] initcall __boottime_gre_offload_init+0x0/0x2c returned 0 after 6 usecs
+[   45.375929] calling  __boottime_sysctl_ipv4_init+0x0/0x68 @ 1
+[   45.382622] initcall __boottime_sysctl_ipv4_init+0x0/0x68 returned 0 after 83 usecs
+[   45.387999] calling  __boottime_ipip_init+0x0/0xb4 @ 1
+[   45.392010] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[   45.429421] initcall __boottime_ipip_init+0x0/0xb4 returned 0 after 1177 usecs
+[   45.434920] calling  __boottime_gre_init+0x0/0x54 @ 1
+[   45.438602] gre: GRE over IPv4 demultiplexor driver
+[   45.442241] initcall __boottime_gre_init+0x0/0x54 returned 0 after 117 usecs
+[   45.447154] calling  __boottime_ipgre_init+0x0/0x100 @ 1
+[   45.451039] ip_gre: GRE over IPv4 tunneling driver
+[   45.482126] initcall __boottime_ipgre_init+0x0/0x100 returned 0 after 974 usecs
+[   45.487427] calling  __boottime_ah4_init+0x0/0x94 @ 1
+[   45.493839] initcall __boottime_ah4_init+0x0/0x94 returned 0 after 88 usecs
+[   45.498831] calling  __boottime_esp4_init+0x0/0x90 @ 1
+[   45.503319] initcall __boottime_esp4_init+0x0/0x90 returned 0 after 27 usecs
+[   45.508192] calling  __boottime_ipcomp4_init+0x0/0x90 @ 1
+[   45.512562] initcall __boottime_ipcomp4_init+0x0/0x90 returned 0 after 19 usecs
+[   45.517621] calling  __boottime_ipip_init+0x0/0x88 @ 1
+[   45.521934] initcall __boottime_ipip_init+0x0/0x88 returned 0 after 22 usecs
+[   45.526900] calling  __boottime_xfrm4_beet_init+0x0/0x2c @ 1
+[   45.532075] initcall __boottime_xfrm4_beet_init+0x0/0x2c returned 0 after 38 usecs
+[   45.537313] calling  __boottime_tunnel4_init+0x0/0x50 @ 1
+[   45.541353] initcall __boottime_tunnel4_init+0x0/0x50 returned 0 after 8 usecs
+[   45.546350] calling  __boottime_xfrm4_transport_init+0x0/0x2c @ 1
+[   45.550774] initcall __boottime_xfrm4_transport_init+0x0/0x2c returned 0 after 6 usecs
+[   45.556237] calling  __boottime_xfrm4_mode_tunnel_init+0x0/0x2c @ 1
+[   45.565235] initcall __boottime_xfrm4_mode_tunnel_init+0x0/0x2c returned 0 after 8 usecs
+[   45.570913] calling  __boottime_ip_tables_init+0x0/0xd4 @ 1
+[   45.579066] ip_tables: (C) 2000-2006 Netfilter Core Team
+[   45.583033] initcall __boottime_ip_tables_init+0x0/0xd4 returned 0 after 257 usecs
+[   45.588290] calling  __boottime_iptable_filter_init+0x0/0x6c @ 1
+[   45.618504] initcall __boottime_iptable_filter_init+0x0/0x6c returned 0 after 802 usecs
+[   45.624548] calling  __boottime_iptable_mangle_init+0x0/0x94 @ 1
+[   45.632465] initcall __boottime_iptable_mangle_init+0x0/0x94 returned 0 after 113 usecs
+[   45.638163] calling  __boottime_iptable_raw_init+0x0/0x94 @ 1
+[   45.643593] initcall __boottime_iptable_raw_init+0x0/0x94 returned 0 after 44 usecs
+[   45.648881] calling  __boottime_ah_mt_init+0x0/0x28 @ 1
+[   45.652873] initcall __boottime_ah_mt_init+0x0/0x28 returned 0 after 6 usecs
+[   45.657859] calling  __boottime_rpfilter_mt_init+0x0/0x28 @ 1
+[   45.662036] initcall __boottime_rpfilter_mt_init+0x0/0x28 returned 0 after 6 usecs
+[   45.667240] calling  __boottime_ecn_tg_init+0x0/0x28 @ 1
+[   45.671106] initcall __boottime_ecn_tg_init+0x0/0x28 returned 0 after 5 usecs
+[   45.676029] calling  __boottime_reject_tg_init+0x0/0x28 @ 1
+[   45.680077] initcall __boottime_reject_tg_init+0x0/0x28 returned 0 after 5 usecs
+[   45.685290] calling  __boottime_cubictcp_register+0x0/0x6c @ 1
+[   45.690143] initcall __boottime_cubictcp_register+0x0/0x6c returned 0 after 24 usecs
+[   45.695459] calling  __boottime_xfrm_user_init+0x0/0x70 @ 1
+[   45.699477] Initializing XFRM netlink socket
+[   45.704108] initcall __boottime_xfrm_user_init+0x0/0x70 returned 0 after 149 usecs
+[   45.709375] calling  __boottime_packet_init+0x0/0xa8 @ 1
+[   45.713437] NET: Registered protocol family 17
+[   45.718679] initcall __boottime_packet_init+0x0/0xa8 returned 0 after 174 usecs
+[   45.723767] calling  __boottime_ipsec_pfkey_init+0x0/0xa4 @ 1
+[   45.728977] NET: Registered protocol family 15
+[   45.732355] initcall __boottime_ipsec_pfkey_init+0x0/0xa4 returned 0 after 140 usecs
+[   45.748154] calling  __boottime_fpsimd_init+0x0/0x8c @ 1
+[   45.752572] initcall __boottime_fpsimd_init+0x0/0x8c returned 0 after 21 usecs
+[   45.757578] calling  __boottime_init_oops_id+0x0/0x48 @ 1
+[   45.762267] initcall __boottime_init_oops_id+0x0/0x48 returned 0 after 28 usecs
+[   45.767362] calling  __boottime_pm_qos_power_init+0x0/0xd8 @ 1
+[   45.782441] initcall __boottime_pm_qos_power_init+0x0/0xd8 returned 0 after 341 usecs
+[   45.788079] calling  __boottime_pm_debugfs_init+0x0/0x40 @ 1
+[   45.792748] initcall __boottime_pm_debugfs_init+0x0/0x40 returned 0 after 22 usecs
+[   45.798003] calling  __boottime_create_warm_boot_proc+0x0/0x7c @ 1
+[   45.803257] initcall __boottime_create_warm_boot_proc+0x0/0x7c returned 0 after 30 usecs
+[   45.808948] calling  __boottime_printk_late_init+0x0/0x98 @ 1
+[   45.813637] initcall __boottime_printk_late_init+0x0/0x98 returned 0 after 22 usecs
+[   45.818929] calling  __boottime_tk_debug_sleep_time_init+0x0/0x58 @ 1
+[   45.823799] initcall __boottime_tk_debug_sleep_time_init+0x0/0x58 returned 0 after 12 usecs
+[   45.829592] calling  __boottime_fault_around_debugfs+0x0/0x50 @ 1
+[   45.834162] initcall __boottime_fault_around_debugfs+0x0/0x50 returned 0 after 11 usecs
+[   45.839821] calling  __boottime_max_swapfiles_check+0x0/0x20 @ 1
+[   45.844128] initcall __boottime_max_swapfiles_check+0x0/0x20 returned 0 after 4 usecs
+[   45.849526] calling  __boottime_check_early_ioremap_leak+0x0/0x64 @ 1
+[   45.854610] initcall __boottime_check_early_ioremap_leak+0x0/0x64 returned 0 after 20 usecs
+[   45.860351] calling  __boottime_kstack_init+0x0/0x40 @ 1
+[   45.864420] initcall __boottime_kstack_init+0x0/0x40 returned 0 after 11 usecs
+[   45.869485] calling  __boottime_irqstack_init+0x0/0x40 @ 1
+[   45.876810] initcall __boottime_irqstack_init+0x0/0x40 returned 0 after 14 usecs
+[   45.882041] calling  __boottime_init_root_keyring+0x0/0x20 @ 1
+[   45.908304] initcall __boottime_init_root_keyring+0x0/0x20 returned 0 after 691 usecs
+[   45.914034] calling  __boottime_prandom_init_late+0x0/0x50 @ 1
+[   45.919114] initcall __boottime_prandom_init_late+0x0/0x50 returned 0 after 30 usecs
+[   45.924639] calling  __boottime_boot_time_proc_init+0x0/0x44 @ 1
+[   45.929300] initcall __boottime_boot_time_proc_init+0x0/0x44 returned 0 after 12 usecs
+[   45.935077] calling  __boottime_debug_heap_proc_profile+0x0/0xac @ 1
+[   45.939924] initcall __boottime_debug_heap_proc_profile+0x0/0xac returned 0 after 11 usecs
+[   45.945748] calling  __boottime_pci_resource_alignment_sysfs_init+0x0/0x34 @ 1
+[   45.951258] initcall __boottime_pci_resource_alignment_sysfs_init+0x0/0x34 returned 0 after 13 usecs
+[   45.957675] calling  __boottime_pci_sysfs_init+0x0/0x6c @ 1
+[   45.962078] initcall __boottime_pci_sysfs_init+0x0/0x6c returned 0 after 14 usecs
+[   45.967409] calling  __boottime_clk_debug_init+0x0/0x15c @ 1
+[   45.976219] initcall __boottime_clk_debug_init+0x0/0x15c returned 0 after 149 usecs
+[   45.981669] calling  __boottime_cxd_clk_debugfs_register+0x0/0x80 @ 1
+[   45.986819] initcall __boottime_cxd_clk_debugfs_register+0x0/0x80 returned 0 after 19 usecs
+[   45.992707] calling  __boottime_deferred_probe_initcall+0x0/0x40 @ 1
+[   46.002613] initcall __boottime_deferred_probe_initcall+0x0/0x40 returned 0 after 164 usecs
+[   46.008463] initcall __boottime___udif_init_pcidma blacklisted
+[   46.012520] initcall __boottime_sony_usb_init blacklisted
+[   46.016322] calling  __boottime_of_fdt_raw_init+0x0/0x88 @ 1
+[   46.021564] initcall __boottime_of_fdt_raw_init+0x0/0x88 returned 0 after 39 usecs
+[   46.026976] calling  __boottime_cxd90057_pm_init+0x0/0x1c4 @ 1
+[   46.031340] resume vector: not defined
+[   46.034139] sus_error address: not defined
+[   46.039470] initcall __boottime_cxd90057_pm_init+0x0/0x1c4 returned 0 after 262 usecs
+[   46.045121] calling  __boottime_register_sk_filter_ops+0x0/0x20 @ 1
+[   46.049842] initcall __boottime_register_sk_filter_ops+0x0/0x20 returned 0 after 5 usecs
+[   46.055522] calling  __boottime_tcp_congestion_default+0x0/0x28 @ 1
+[   46.061183] initcall __boottime_tcp_congestion_default+0x0/0x28 returned 0 after 35 usecs
+[   46.066973] calling  __boottime_ip_auto_config+0x0/0xeb4 @ 1
+[   46.148299] IP-Config: Failed to open gretap0
+[   46.152228] IP-Config: No network devices available
+[   46.155981] initcall __boottime_ip_auto_config+0x0/0xeb4 returned -19 after 2653 usecs
+[   46.161528] calling  __boottime_clk_disable_unused+0x0/0x120 @ 1
+[   46.167742] initcall __boottime_clk_disable_unused+0x0/0x120 returned 0 after 62 usecs
+[   46.411592] Freeing unused kernel memory: 320K
+open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+[   62.549512] ****** uipc_stat_user.txt Created.open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+[   65.666081] ****** uipc_stat_user.txt Created.
+open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+[   68.796860] ****** uipc_stat_user.txt Created.open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+[   71.693009] ****** uipc_stat_user.txt Created.
+open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+[   75.033936] ****** uipc_stat_user.txt Created.open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+[   78.153429] ****** uipc_stat_user.txt Created.
+open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+[   81.289057] ****** uipc_stat_user.txt Created.open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+[   84.432030] ****** uipc_stat_user.txt Created.
+FX30_GUEST_READY
+open /dev/uipc error: : No such file or directory
+[   87.766516] ****** uipc_stat_user.txt Created.
+
+BusyBox v1.34.1 (2024-07-17 18:09:30 JST) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+/bin/sh: can't access tty; job control turned off
+/ # insmod /kmod/devno.ko; echo MOD_OK devno=$?; rc=$?; echo; echo FX30_DONE_baa
+084786d58b0d4:$rc
+open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+[  102.611728] ****** uipc_stat_user.txt Created.
+[  102.639600] devno: loading out-of-tree module taints kernel.
+[  102.645328] devno: module license 'unspecified' taints kernel.
+[  102.649818] Disabling lock debugging due to kernel taint
+MOD_OK devno=0
+
+FX30_DONE_baa084786d58b0d4:0
+/ # insmod /kmod/dma330.ko phy_inst_area=0x4102E4000; echo MOD_OK dma330=$?; rc=
+$?; echo; echo FX30_DONE_7fcee667a0cb8de8:$rc
+open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+[  107.185321] ****** uipc_stat_user.txt Created.[  107.385806] calling  init_module+0x0/0x1000 [dma330] @ 127
+[  107.416084] W: 129/129/0: dma330_probe(3410):	Controller 0 prepare
+[  107.483012] W: 129/129/0: dma330_probe(3410):	Controller 1 prepare
+[  107.504174] W: 129/129/0: dma330_probe(3403):	ch=16 is for abort
+[  107.510225] W: 129/129/0: dma330_probe(3403):	ch=17 is for abort
+[  107.517108] initcall init_module+0x0/0x1000 [dma330] returned 0 after 3944 usecs
+MOD_OK dma330=0
+
+FX30_DONE_7fcee667a0cb8de8:0
+/ # insmod /usr/kmod/osal_utm.ko; echo MOD_OK osal_utm=$?; rc=$?; echo; echo FX3
+0_DONE_044c4956fd4fc53a:$rc
+open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+[  111.903030] ****** uipc_stat_user.txt Created.[  111.924271] calling  init_module+0x0/0xff8 [osal_utm] @ 148
+[  111.934557] initcall init_module+0x0/0xff8 [osal_utm] returned 0 after 182 usecs
+MOD_OK osal_utm=0
+
+FX30_DONE_044c4956fd4fc53a:0
+/ # insmod /usr/kmod/osal_uipc.ko; echo MOD_OK osal_uipc=$?; rc=$?; echo; echo F
+X30_DONE_0a80ecfe9fb1fec9:$rc
+open /dev/uipc error: : No such file or directory
+open /dev/uipc error: : No such file or directory
+[  116.848917] ****** uipc_stat_user.txt Created.[  116.877620] calling  init_module+0x0/0xf00 [osal_uipc] @ 151
+[  116.925576] initcall init_module+0x0/0xf00 [osal_uipc] returned 0 after 1343 usecs
+MOD_OK osal_uipc=0
+
+FX30_DONE_0a80ecfe9fb1fec9:0
+/ # insmod /usr/kmod/ldec.ko; echo MOD_OK ldec=$?; rc=$?; echo; echo FX30_DONE_1
+c5ca1f44408e2ab:$rc
+[  121.470566] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.480248] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.484836] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.489347] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.493908] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.501111] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.505697] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.510253] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.514796] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.519338] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.523913] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.528909] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.533501] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.538091] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.542691] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.547293] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.551896] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.556523] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.561478] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.566053] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.570637] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.575202] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.579779] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.584383] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.589060] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  121.616419] calling  init_module+0x0/0x1000 [ldec] @ 155
+[  121.637069] initcall init_module+0x0/0x1000 [ldec] returned 0 after 495 usecs
+[  121.648184] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK ldec=0
+
+FX30_DONE_1c5ca1f44408e2ab:0
+/ # insmod /usr/kmod/utimer.ko; echo MOD_OK utimer=$?; rc=$?; echo; echo FX30_DO
+NE_ffa978d8067c97f7:$rc
+[  126.186091] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.191378] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.195907] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.200372] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.204844] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.209311] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.213967] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.218639] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.223109] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.227574] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.232022] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.236473] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.240976] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.245629] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.250135] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.254654] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.259157] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.263864] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.268380] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.272970] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.277865] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.282448] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.287039] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.291629] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.296207] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  126.318468] calling  init_module+0x0/0xeb0 [utimer] @ 159
+[  126.363108] initcall init_module+0x0/0xeb0 [utimer] returned 0 after 1251 usecs
+[  126.373245] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK utimer=0
+
+FX30_DONE_ffa978d8067c97f7:0
+/ # insmod /usr/kmod/backup.ko Backup_load=1 Backup_save=0; echo MOD_OK backup=$
+?; rc=$?; echo; echo FX30_DONE_1503b13fe2db46d3:$rc
+[  130.808450] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.813767] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.818311] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.822811] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.827252] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.831694] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.836133] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.840872] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.845313] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.849756] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.854203] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.858659] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.863101] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.867607] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.874279] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.878848] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.883378] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.887926] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.892462] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.897025] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.901913] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.906539] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.911160] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.915787] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.920413] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  130.998992] calling  init_module+0x0/0xd88 [backup] @ 166
+[  131.072310] backup.ko: ** NO SAVE MODE **
+[  131.078696] initcall init_module+0x0/0xd88 [backup] returned 0 after 2332 usecs
+[  131.088450] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK backup=0
+
+FX30_DONE_1503b13fe2db46d3:0
+/ # insmod /usr/kmod/osal_ulogio.ko ulogio_initfile=/setting/ulogio.bin; echo MO
+D_OK osal_ulogio=$?; rc=$?; echo; echo FX30_DONE_99124f0ab1b82dd1:$rc
+[  135.593461] calling  init_module+0x0/0xef8 [osal_ulogio] @ 170
+[  135.653777] osal_set_cpuset_cpus open(/dev/cgroup/cpu0_1_2_3rt/tasks) err=30
+[  135.664502] ------------[ cut here ]------------
+[  135.665604] WARNING: CPU: 0 PID: 172 at /home/jp10239/git-work/build/git_root/BuildWorkSpace/Etools-OSAL-UTM_191H/driver/utm.c:290 osal_set_cpuset_cpus+0x144/0x1c8 [osal_utm]
+[  135.668954] Modules linked in: osal_ulogio(PO+) backup(PO) utimer(PO) ldec(PO) osal_uipc(PO) osal_utm(PO) dma330(PO) devno(PO)
+[  135.669391] 
+[  135.672724] CPU: 0 PID: 172 Comm: udm_ulogio Tainted: P           O    4.9.337-scel+ #1
+[  135.672923] Hardware name: linux,dummy-virt (DT)
+[  135.673783] task: ffffffc114fcc6c0 task.stack: ffffff8008b50000
+[  135.674253] PC is at osal_set_cpuset_cpus+0x144/0x1c8 [osal_utm]
+[  135.674490] LR is at osal_set_cpuset_cpus+0x144/0x1c8 [osal_utm]
+[  135.674647] pc : [<ffffff800054f4ac>] lr : [<ffffff800054f4ac>] pstate: 60000145
+[  135.674738] sp : ffffff8008b53c40
+[  135.675354] x29: ffffff8008b53c40 x28: 0000000000000000 
+[  135.675610] x27: 0000000000000000 x26: 0000000000000000 
+[  135.675701] x25: 0000000000000000 x24: 0000000000000000 
+[  135.675793] x23: ffffff800839a098 x22: ffffff80005500c0 
+[  135.675885] x21: 00000000000000ad x20: 000000000000001e 
+[  135.675976] x19: fffffffffffffffe x18: 0000000000000010 
+[  135.676067] x17: 0000000000000001 x16: 0000000000000001 
+[  135.676159] x15: 0000000000000006 x14: ffffff80886e48f7 
+[  135.676250] x13: ffffff80086e4905 x12: 0000000000000008 
+[  135.676342] x11: 00000000000003a8 x10: 00000000000003a9 
+[  135.676677] x9 : ffffff8008b539c0 x8 : 72652029736b7361 
+[  135.676765] x7 : 742f7472335f325f x6 : ffffff80086e4947 
+[  135.676854] x5 : 000000000000000a x4 : 0000000000000000 
+[  135.676942] x3 : 0000000000000000 x2 : 0000000000001183 
+[  135.677029] x1 : ffffffc114fcc6c0 x0 : 0000000000000040 
+[  135.677105] 
+[  135.677600] ---[ end trace f7945efece5fb092 ]---
+[  135.679190] Call trace:
+[  135.681337] Exception stack(0xffffff8008b53b00 to 0xffffff8008b53c40)
+[  135.682930] 3b00: 0000000000000040 ffffffc114fcc6c0 0000000000001183 0000000000000000
+[  135.683335] 3b20: 0000000000000000 000000000000000a ffffff80086e4947 742f7472335f325f
+[  135.683440] 3b40: 72652029736b7361 ffffff8008b539c0 00000000000003a9 00000000000003a8
+[  135.683528] 3b60: 0000000000000008 ffffff80086e4905 ffffff80886e48f7 0000000000000006
+[  135.683613] 3b80: 0000000000000001 0000000000000001 0000000000000010 fffffffffffffffe
+[  135.683699] 3ba0: 000000000000001e 00000000000000ad ffffff80005500c0 ffffff800839a098
+[  135.683783] 3bc0: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[  135.683869] 3be0: 0000000000000000 ffffff8008b53c40 ffffff800054f4ac ffffff8008b53c40
+[  135.683956] 3c00: ffffff800054f4ac 0000000060000145 ffffff8008b53c88 000000000000001e
+[  135.684042] 3c20: ffffffffffffffff 0000000000000000 ffffff8008b53c40 ffffff800054f4ac
+[  135.684528] [<ffffff800054f4ac>] osal_set_cpuset_cpus+0x144/0x1c8 [osal_utm]
+[  135.684918] [<ffffff800054f5d4>] osal_set_cpu+0xa4/0xd8 [osal_utm]
+[  135.685696] [<ffffff80005b11ec>] ulogio_reg_listener+0x2c/0xd0 [osal_ulogio]
+[  135.686142] [<ffffff80005b0ce8>] ulogio_init+0xa0/0x138 [osal_ulogio]
+[  135.686587] [<ffffff80005be0b0>] osalhandle+0x57d0/0x5828 [osal_ulogio]
+[  135.686959] [<ffffff8008399fd0>] __udif_driver_init+0x68/0x130
+[  135.687086] [<ffffff800839a168>] udif_thread+0xd0/0x1b8
+[  135.687209] [<ffffff80080bd09c>] kthread+0xdc/0xf0
+[  135.687810] [<ffffff8008082700>] ret_from_fork+0x10/0x50
+[  135.700424] osal_set_cpuset_cpus open(/dev/cgroup/cpu0_1_2_3rt/tasks) err=30
+[  135.919541] ------------[ cut here ]------------
+[  135.919787] WARNING: CPU: 0 PID: 172 at /home/jp10239/git-work/build/git_root/BuildWorkSpace/Etools-OSAL-UTM_191H/driver/utm.c:290 osal_set_cpuset_cpus+0x144/0x1c8 [osal_utm]
+[  135.920067] Modules linked in: osal_ulogio(PO+) backup(PO) utimer(PO) ldec(PO) osal_uipc(PO) osal_utm(PO) dma330(PO) devno(PO)
+[  135.920099] 
+[  135.920227] CPU: 0 PID: 172 Comm: udm_ulogio Tainted: P        W  O    4.9.337-scel+ #1
+[  135.920268] Hardware name: linux,dummy-virt (DT)
+[  135.920327] task: ffffffc114fcc6c0 task.stack: ffffff8008b50000
+[  135.920448] PC is at osal_set_cpuset_cpus+0x144/0x1c8 [osal_utm]
+[  135.920552] LR is at osal_set_cpuset_cpus+0x144/0x1c8 [osal_utm]
+[  135.920617] pc : [<ffffff800054f4ac>] lr : [<ffffff800054f4ac>] pstate: 60000145
+[  135.920651] sp : ffffff8008b53c40
+[  135.920772] x29: ffffff8008b53c40 x28: 0000000000000000 
+[  135.920870] x27: 0000000000000000 x26: 0000000000000000 
+[  135.920961] x25: 0000000000000000 x24: 0000000000000000 
+[  135.921054] x23: ffffff800839a098 x22: ffffff80005500c0 
+[  135.921147] x21: 00000000000000ae x20: 000000000000001e 
+[  135.921239] x19: fffffffffffffffe x18: 0000000000000010 
+[  135.921330] x17: 0000000000000002 x16: 0000000000000001 
+[  135.921421] x15: 0000000000000006 x14: ffffff80886e48f7 
+[  135.921513] x13: ffffff80086e4905 x12: 0000000000000008 
+[  135.921605] x11: 00000000000003da x10: 00000000000003db 
+[  135.921696] x9 : ffffff8008b539c0 x8 : 72652029736b7361 
+[  135.921785] x7 : 742f7472335f325f x6 : ffffff80086e4947 
+[  135.921872] x5 : 000000000000000a x4 : 0000000000000000 
+[  135.921960] x3 : 0000000000000000 x2 : 0000000000001211 
+[  135.922048] x1 : ffffffc114fcc6c0 x0 : 0000000000000040 
+[  135.922069] 
+[  135.922112] ---[ end trace f7945efece5fb093 ]---
+[  135.922149] Call trace:
+[  135.922223] Exception stack(0xffffff8008b53b00 to 0xffffff8008b53c40)
+[  135.922335] 3b00: 0000000000000040 ffffffc114fcc6c0 0000000000001211 0000000000000000
+[  135.922425] 3b20: 0000000000000000 000000000000000a ffffff80086e4947 742f7472335f325f
+[  135.922512] 3b40: 72652029736b7361 ffffff8008b539c0 00000000000003db 00000000000003da
+[  135.922597] 3b60: 0000000000000008 ffffff80086e4905 ffffff80886e48f7 0000000000000006
+[  135.922681] 3b80: 0000000000000001 0000000000000002 0000000000000010 fffffffffffffffe
+[  135.922765] 3ba0: 000000000000001e 00000000000000ae ffffff80005500c0 ffffff800839a098
+[  135.922849] 3bc0: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[  135.922950] 3be0: 0000000000000000 ffffff8008b53c40 ffffff800054f4ac ffffff8008b53c40
+[  135.923042] 3c00: ffffff800054f4ac 0000000060000145 ffffff8008b53c88 000000000000001e
+[  135.923127] 3c20: ffffffffffffffff 0000000000000000 ffffff8008b53c40 ffffff800054f4ac
+[  135.923254] [<ffffff800054f4ac>] osal_set_cpuset_cpus+0x144/0x1c8 [osal_utm]
+[  135.923378] [<ffffff800054f5d4>] osal_set_cpu+0xa4/0xd8 [osal_utm]
+[  135.923827] [<ffffff80005b1204>] ulogio_reg_listener+0x44/0xd0 [osal_ulogio]
+[  135.924258] [<ffffff80005b0ce8>] ulogio_init+0xa0/0x138 [osal_ulogio]
+[  135.924695] [<ffffff80005be0b0>] osalhandle+0x57d0/0x5828 [osal_ulogio]
+[  135.924788] [<ffffff8008399fd0>] __udif_driver_init+0x68/0x130
+[  135.924861] [<ffffff800839a168>] udif_thread+0xd0/0x1b8
+[  135.924931] [<ffffff80080bd09c>] kthread+0xdc/0xf0
+[  135.925009] [<ffffff8008082700>] ret_from_fork+0x10/0x50
+[  135.929160] osal_set_cpuset_cpus open(/dev/cgroup/cpu1/tasks) err=22
+[  136.146046] ------------[ cut here ]------------
+[  136.146252] WARNING: CPU: 0 PID: 172 at /home/jp10239/git-work/build/git_root/BuildWorkSpace/Etools-OSAL-UTM_191H/driver/utm.c:290 osal_set_cpuset_cpus+0x144/0x1c8 [osal_utm]
+[  136.146502] Modules linked in: osal_ulogio(PO+) backup(PO) utimer(PO) ldec(PO) osal_uipc(PO) osal_utm(PO) dma330(PO) devno(PO)
+[  136.146529] 
+[  136.146634] CPU: 0 PID: 172 Comm: udm_ulogio Tainted: P        W  O    4.9.337-scel+ #1
+[  136.146671] Hardware name: linux,dummy-virt (DT)
+[  136.146723] task: ffffffc114fcc6c0 task.stack: ffffff8008b50000
+[  136.146835] PC is at osal_set_cpuset_cpus+0x144/0x1c8 [osal_utm]
+[  136.146939] LR is at osal_set_cpuset_cpus+0x144/0x1c8 [osal_utm]
+[  136.146997] pc : [<ffffff800054f4ac>] lr : [<ffffff800054f4ac>] pstate: 60000145
+[  136.147031] sp : ffffff8008b53c40
+[  136.147137] x29: ffffff8008b53c40 x28: 0000000000000000 
+[  136.147233] x27: 0000000000000000 x26: 0000000000000000 
+[  136.147323] x25: 0000000000000000 x24: 0000000000000000 
+[  136.147416] x23: ffffff800839a098 x22: ffffff80005500c0 
+[  136.147508] x21: 00000000000000af x20: 0000000000000016 
+[  136.147599] x19: fffffffffffffffe x18: 0000000000000010 
+[  136.147690] x17: 0000000000000002 x16: 0000000000000001 
+[  136.147782] x15: 0000000000000006 x14: ffffff80886e48f7 
+[  136.147873] x13: ffffff80086e4905 x12: 0000000000000008 
+[  136.147964] x11: 000000000000040c x10: 000000000000040d 
+[  136.148054] x9 : ffffff8008b539c0 x8 : 742f317570632f70 
+[  136.148143] x7 : 756f7267632f7665 x6 : ffffff80086e493f 
+[  136.148231] x5 : 000000000000000a x4 : 0000000000000000 
+[  136.148320] x3 : 0000000000000000 x2 : 000000000000129f 
+[  136.148408] x1 : ffffffc114fcc6c0 x0 : 0000000000000038 
+[  136.148427] 
+[  136.148468] ---[ end trace f7945efece5fb094 ]---
+[  136.148498] Call trace:
+[  136.148568] Exception stack(0xffffff8008b53b00 to 0xffffff8008b53c40)
+[  136.148669] 3b00: 0000000000000038 ffffffc114fcc6c0 000000000000129f 0000000000000000
+[  136.148758] 3b20: 0000000000000000 000000000000000a ffffff80086e493f 756f7267632f7665
+[  136.148847] 3b40: 742f317570632f70 ffffff8008b539c0 000000000000040d 000000000000040c
+[  136.148934] 3b60: 0000000000000008 ffffff80086e4905 ffffff80886e48f7 0000000000000006
+[  136.149019] 3b80: 0000000000000001 0000000000000002 0000000000000010 fffffffffffffffe
+[  136.149106] 3ba0: 0000000000000016 00000000000000af ffffff80005500c0 ffffff800839a098
+[  136.149190] 3bc0: 0000000000000000 0000000000000000 0000000000000000 0000000000000000
+[  136.149277] 3be0: 0000000000000000 ffffff8008b53c40 ffffff800054f4ac ffffff8008b53c40
+[  136.149365] 3c00: ffffff800054f4ac 0000000060000145 ffffff8008b53c88 0000000000000016
+[  136.149451] 3c20: ffffffffffffffff 0000000000000000 ffffff8008b53c40 ffffff800054f4ac
+[  136.149571] [<ffffff800054f4ac>] osal_set_cpuset_cpus+0x144/0x1c8 [osal_utm]
+[  136.149692] [<ffffff800054f5d4>] osal_set_cpu+0xa4/0xd8 [osal_utm]
+[  136.150133] [<ffffff80005b121c>] ulogio_reg_listener+0x5c/0xd0 [osal_ulogio]
+[  136.150579] [<ffffff80005b0ce8>] ulogio_init+0xa0/0x138 [osal_ulogio]
+[  136.151013] [<ffffff80005be0b0>] osalhandle+0x57d0/0x5828 [osal_ulogio]
+[  136.151099] [<ffffff8008399fd0>] __udif_driver_init+0x68/0x130
+[  136.151182] [<ffffff800839a168>] udif_thread+0xd0/0x1b8
+[  136.151252] [<ffffff80080bd09c>] kthread+0xdc/0xf0
+[  136.151328] [<ffffff8008082700>] ret_from_fork+0x10/0x50
+[  136.155733] initcall init_module+0x0/0xef8 [osal_ulogio] returned 0 after 17408 usecs
+[  136.376538] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK osal_ulogio=0
+
+FX30_DONE_99124f0ab1b82dd1:0
+/ # insmod /usr/kmod/input.ko; echo MOD_OK input=$?; rc=$?; echo; echo FX30_DONE
+_84962acb7ccb8846:$rc
+[  140.398272] calling  init_module+0x0/0x3b8 [input] @ 176
+[  140.432877] initcall init_module+0x0/0x3b8 [input] returned 0 after 914 usecs
+[  140.442080] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK input=0
+
+FX30_DONE_84962acb7ccb8846:0
+/ # insmod /usr/kmod/ioexp.ko; echo MOD_OK ioexp=$?; rc=$?; echo; echo FX30_DONE
+_99d62b6424927005:$rc
+[  145.043464] calling  init_module+0x0/0xfc0 [ioexp] @ 179
+[  145.060275] initcall init_module+0x0/0xfc0 [ioexp] returned 0 after 381 usecs
+[  145.069000] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK ioexp=0
+
+FX30_DONE_99d62b6424927005:0
+/ # insmod /usr/kmod/indctr.ko; echo MOD_OK indctr=$?; rc=$?; echo; echo FX30_DO
+NE_93a222a0bb33a756:$rc
+[  149.815924] calling  init_module+0x0/0xfb0 [indctr] @ 182
+[  149.833006] initcall init_module+0x0/0xfb0 [indctr] returned 0 after 388 usecs
+[  149.842097] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK indctr=0
+
+FX30_DONE_93a222a0bb33a756:0
+/ # insmod /usr/kmod/udate.ko; echo MOD_OK udate=$?; rc=$?; echo; echo FX30_DONE
+_b5a6cb75647ede38:$rc
+[  154.453165] calling  init_module+0x0/0xed0 [udate] @ 185
+[  154.476863] initcall init_module+0x0/0xed0 [udate] returned 0 after 595 usecs
+[  154.485971] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK udate=0
+
+FX30_DONE_b5a6cb75647ede38:0
+/ # insmod /usr/kmod/stream.ko; echo MOD_OK stream=$?; rc=$?; echo; echo FX30_DO
+NE_fcbcd14d75f509e0:$rc
+[  159.288318] calling  init_module+0x0/0xfe0 [stream] @ 189
+[  159.312290] initcall init_module+0x0/0xfe0 [stream] returned 0 after 572 usecs
+[  159.323791] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK stream=0
+
+FX30_DONE_fcbcd14d75f509e0:0
+/ # insmod /usr/kmod/stream2.ko; echo MOD_OK stream2=$?; rc=$?; echo; echo FX30_
+DONE_dab0e855e350c29a:$rc
+[  164.298637] calling  init_module+0x0/0xfe0 [stream2] @ 192
+[  164.320567] initcall init_module+0x0/0xfe0 [stream2] returned 0 after 504 usecs
+[  164.332042] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK stream2=0
+
+FX30_DONE_dab0e855e350c29a:0
+/ # insmod /usr/kmod/dmm.ko DmmConfig=/setting/DmmCfg.bin; echo MOD_OK dmm=$?; r
+c=$?; echo; echo FX30_DONE_e934863081d6c9af:$rc
+[  169.013548] calling  init_module+0x0/0x1000 [dmm] @ 195
+[  169.112638] initcall init_module+0x0/0x1000 [dmm] returned 0 after 2889 usecs
+[  169.131453] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK dmm=0
+
+FX30_DONE_e934863081d6c9af:0
+/ # insmod /usr/kmod/icdt.ko; echo MOD_OK icdt=$?; rc=$?; echo; echo FX30_DONE_2
+46070f770fa55d3:$rc
+[  173.517186] calling  init_module+0x0/0xf28 [icdt] @ 199
+[  173.539535] initcall init_module+0x0/0xf28 [icdt] returned 0 after 518 usecs
+[  173.554870] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK icdt=0
+
+FX30_DONE_246070f770fa55d3:0
+/ # insmod /usr/kmod/kikilog.ko; echo MOD_OK kikilog=$?; rc=$?; echo; echo FX30_
+DONE_3f5f2305492a5884:$rc
+[  178.152216] calling  init_module+0x0/0xf68 [kikilog] @ 203
+[  178.181536] initcall init_module+0x0/0xf68 [kikilog] returned 0 after 727 usecs
+[  178.193489] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK kikilog=0
+
+FX30_DONE_3f5f2305492a5884:0
+/ # insmod /usr/kmod/upm.ko; echo MOD_OK upm=$?; rc=$?; echo; echo FX30_DONE_d9f
+e0fcff623e1a8:$rc
+[  183.116552] calling  init_module+0x0/0xd00 [upm] @ 206
+[  183.237741] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x8fc
+[  183.260048] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f
+[  183.335717] initcall init_module+0x0/0xd00 [upm] returned 0 after 6593 usecs
+[  183.348416] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK upm=0
+
+FX30_DONE_d9fe0fcff623e1a8:0
+/ # [  183.622716] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x8f7
+[  183.667360] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x8fc
+[  183.677621] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f
+[  183.693565] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f
+[  183.702037] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f
+[  183.709089] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f
+[  183.717388] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f
+[  183.727699] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f
+[  183.734091] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f
+[  183.740390] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f
+insmod /usr/kmod/grm_ma.ko; echo MOD_OK grm_ma=$?; rc=$?; echo; echo FX30_DO
+NE_c1030f42769e99a2:$rc
+[  187.683283] calling  init_module+0x0/0x1000 [grm_ma] @ 227
+[  187.701453] initcall init_module+0x0/0x1000 [grm_ma] returned 0 after 384 usecs
+[  187.712735] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK grm_ma=0
+
+FX30_DONE_c1030f42769e99a2:0
+/ # insmod /usr/kmod/codec_drv.ko; echo MOD_OK codec_drv=$?; rc=$?; echo; echo F
+X30_DONE_d73349492a924b7b:$rc
+[  192.303123] calling  init_module+0x0/0x1000 [codec_drv] @ 230
+[  192.323458] initcall init_module+0x0/0x1000 [codec_drv] returned 0 after 442 usecs
+[  192.335574] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+MOD_OK codec_drv=0
+
+FX30_DONE_d73349492a924b7b:0
+/ # ls -l /dev/uipc /dev/ldec /dev/grm 2>&1; rc=$?; echo; echo FX30_DONE_4fb014b
+8c948960b:$rc
+ls: /dev/grm: No such file or directory
+crw-------    1 root     0         251, 205 Jan  1 00:00 /dev/ldec
+crw-------    1 root     0         251, 207 Jan  1 00:00 /dev/uipc
+[  197.040358] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+
+FX30_DONE_4fb014b8c948960b:1
+/ # /usr/bin/bootin.elf 'target=qemu ' dmode=3 2>&1 &
+/ # [  205.103241] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  205.440341] open /tmp/kikilog.dat failed, start create mode.
+ FixedAreaTop  : 10268000
+ FixedAreaSize : 0007C000
+ Physical Addr : 102BB400
+ Logical  Addr : 0x7fb073b400
+ Mon Buf Size  : 00008000
+
+[  205.977418] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+[  205.985066] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1024
+[  206.490347] liro: Unknown symbol pciatu_unmap (err 0)
+[  206.503805] liro: Unknown symbol pciatu_map (err 0)
+[  206.575124] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f
+[  206.582302] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f
+[  206.590456] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f
+[  206.595890] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f
+[  206.662598] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+[  206.668821] UDIF: cdev_ioctl() Line 100: uipc: warning ret = -1020
+CGL-VERSION: "20180404MCA"
+[  339.536545] [K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x8fc
+qemu-system-aarch64: terminating on signal 15 from pid 1440803 (python3)

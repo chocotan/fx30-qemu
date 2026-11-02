@@ -1,0 +1,22 @@
+# 源码来源
+
+| 内容 | 来源 | 说明 |
+| --- | --- | --- |
+| `runtime/analysis/vendor/fwtool-sdk/` | Sony-PMCA-RE（MIT）里的 fwtool `sony/dat.py`、`sony/fdat.py` 与 `io`/`util` | 解析 `BODYDATA.DAT` 容器与 FDAT；本包未改动其逻辑 |
+| `runtime/analysis/vendor/fwtool/` | 同上，仅 `archive/fat.py` | 读 FAT12 分区（避免依赖 mtools） |
+| `runtime/analysis/vendor/host-python/` | PyCryptodomex（Apache-2.0/BSD） | FDAT 解密需要 AES/SHA |
+| `source/qemu-sony-native.patch`、`qemu-sony-usb.patch`、`qemu-directory-sd.patch` | 本项目 A7C2 运行时（`final/a7c2-qemu`） | 板级 UART/GIC 别名、`sony-ui-input` 窗口按键、目录卡 vvfat 补丁 |
+| `runtime/analysis/native_smp.py` | 本项目 A7C2 运行时 | 单 CPU DTB → 双 CPU DTB 的 PSCI/PPI 改造，FX30 复用时未改 |
+| `runtime/analysis/qemu-virt-board/virt-packed.dtb` | 由 QEMU `-machine virt,dumpdtb=` 生成后用于固定地址装配 | 不是相机 DTB；相机 DTB（`cxd90057.dtb`）在更新包 `0800_appli/setting/` 内，未被使用 |
+| 内核平台事实（内存图、`cxd90057-memmap.dtsi`、`qemu.dts`、驱动清单） | Sony 开源发布 `ILME-FX30 Ver.6.00` 的 `linux-kernel.tar.gz`（https://oss.sony.net/Products/Linux/B2B/ILME-FX30_Ver600.html） | 仅用于核对事实与写文档；**不随包分发**，构建也不需要它 |
+| 官方更新包 `BODYDATA.DAT` | 用户自备（Sony） | 仓库不提供固件，解包结果在 `.gitignore` 内 |
+
+## `runtime/sources/` 里的预编译产物
+
+`runtime/sources/qemu-11.1.2/build-sony-ui/qemu-system-aarch64`、`qemu-tools/usr/lib/libfdt.so.1`
+和 `qemu-tools/usr/bin/dtc` 是用 `source/` 下的补丁、按本仓库 `./build-qemu.sh` 的步骤构建的
+（与 `final/a7c2-qemu` 的板级补丁完全相同，未加入任何 FX30 专属 QEMU 代码）。
+`source/build-programs.sha256` 记录随包二进制的实际摘要；重新构建后该文件应随之更新。
+`runtime/sources/` 不入库（`.gitignore`），需要时用 `./build-qemu.sh` 生成。
+
+第三方许可摘要见 [THIRD-PARTY.md](THIRD-PARTY.md)。

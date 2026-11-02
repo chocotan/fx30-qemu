@@ -1,0 +1,143 @@
+# FX30 启动链事实清单（2026-11-02）
+
+本文件只记录**实际核对过**的事实：来源是官方更新包内容、Sony 开源内核源码（6.00 版本
+`linux-kernel.tar.gz`，见 [SOURCES](../../SOURCES.md)）以及本包的实机（QEMU）运行。
+未验证的推断一律标注"未验证"。
+
+## 1. 更新包与分区
+
+| 项 | 值 |
+| --- | --- |
+| 容器 | Sony `BODYDATA.DAT`（magic `\x89UFU\r\n\x1a\n`），FDAT crypter `CXD90057_k8` |
+| 身份 | `model=0x11030082`、`version=6.01`、`region=0`（ALLLANG）、非 accessory |
+| 包 SHA-256 | `33f287f322990b20796cafcd968d130fac04228f5b620b823f407b09a02428f9` |
+| 更新包内分区 | `nflasha3` 31,688,704 B（FAT12, /system）· `nflasha7` 5,222,400 B（ext2, rootfs）· `nflasha8` 24,031,232 B（FAT12, /cp）· `nflasha15` 599,682,048 B（ext2, /usr） |
+| 备份区 | `0110_backup/SYSIPSX-DSLR/LAX/CX96701_ALLLANG.bin` 2,253,564 B（同目录还有 10 个地区变体，`CX96700_*` 与 `CX96701_*` 只差 39 B） |
+
+分区表来自包内 `0300_partconf/partinf.conf` 与 `0100_config/mount.conf`：`/setting`=nflasha2、
+`/system`=nflasha3、`/cp`=nflasha8、`/tmp`=nflasha10（12 MiB）、`/usr`=nflasha15（ro ext2）、
+`/rootfs`=nflasha7、`/log`=nflasha11、`/cert`=nflasha12、`/lens`=nflasha18。
+
+**关键差异（相对 A7C II）**：FX30 的 `/etc` 与 `/var` 都挂在 **nflasha10**（`rootfs/sbin/initrc/fstab.ext`），
+而 nflasha10 不在更新包里。所以从更新包组出来的根文件系统 `/etc` 是**空目录**，
+`/tmp` 也不是持久分区。设备上这两个目录里的内容由更新器在刷写时写入
+（包内 `0800_appli/tmp/` 就是这批文件：`toprc`、`nsswitch.conf`、`passwd`、`pam.d/`、
+`ssh/`、`regroot.pem`、`images/`（两个中文字体 `.ltt` + `Sony_DI_Icons.ttf`）、`mtab→../proc/mounts`）。
+本运行时在组根文件系统时把它们分别种到 `/tmp-seed` 和 `/etc`，并在 init 里把 `/tmp` 挂 tmpfs 后拷入。
+
+## 2. 内核与启动参数
+
+| 项 | 值 |
+| --- | --- |
+| 内核版本 | `4.9.337-scel+ #1 SMP PREEMPT Thu Dec 25 02:47:45 JST 2025`（aarch64） |
+| 来源 | `/system/vmlinux.bin`（6,610,952 B，FAT 的 `nflasha3` 内） |
+| initrd | `/system/initrd.img`（5,218,304 B，ext2，内容与 `nflasha7` 同） |
+| 启动参数来源 | `0800_appli/setting/kemco.txt`（设备 bootloader 的真实参数表） |
+
+内核不是位置无关的：DRAM 基址必须是 `0x400000000`（`arch/arm64/boot/dts/cxd/cxd90057-memmap.dtsi`：
+`memory@400000000` / `reg = <0x4 0 0x2 0>`），工作区保留区来自 `kemco.txt` 的 `memrsv=`。
+本运行时的装配（`fx30_qemu.py`）：
+
+```
+内存 -m 24576（覆盖 0x400000000 起的 5 GiB DDR）
+DTB   → 0x400002000（libfdt 改写：bootargs、initrd 区间、内存节点 0x400000000/0x140000000、
+                     memrsv 三个工作区、六个 Sony iomap 节点）
+kernel→ 0x400080000
+initrd→ 0x440000000
+```
+
+必须从 `initcall_blacklist` 里去掉的启动期驱动（否则在缺硬件的板子上挂死或崩溃）：
+
+```
+__udif_init_udif_wdt, __udif_init_udif_fusb_otg, __udif_init_udif_pcie,
+__udif_init_udif_ddrc, __udif_init_pcidma, sony_usb_init
+```
+
+`__boottime___udif_init_udif_hwtimer` **不**在黑名单里：QEMU 侧用 `QEMU_SONY_TIMERS=1`
+提供 `sony-hwtimer`（0xf1042000，IRQ 232..235）后，`utimer.ko` 才能初始化；否则
+`udm_utimer` 内核线程在 `0x0` 上取指（DABT），实测崩溃。
+
+## 3. Guest 侧：相机自己的 init
+
+`nflasha7:/sbin/init` → `init2`。设备顺序：
+
+1. `insmod_drv1`：`devno`、`dma330 phy_inst_area=0x4102E4000`、`crypt-emmc`、`emmc`
+2. `mount -a -T fstab`（/setting /system /cp /log /cert /lens /tmp /usr）
+3. `fstab.ext`（nflasha10 → /etc、/var）
+4. `insmod_drv2`：39 个模块（pciedma、pci_ep_cp、pci_ep_zq、pcieatu、ldec、osal_utm、
+   osal_uipc、pcie-if、utimer、backup、osal_ulogio、input、ioexp、indctr、udate、stream、
+   stream2、dmm、icdt、usb_portMonitor、usbg_sen、usb_extcmd、kikilog、upm、nfc、grm_ma、
+   grm_gles、accel、mag、compass、emg、mcmn_drv、nvme-core、nvme、ms_drv、mmc_drv、
+   sata_drv、msen_drv、codec_drv）
+5. `/usr/bin/bootin.elf &`（`/setting/mode/dmode` 决定模式；缺省 3）
+
+本包按这个顺序加载，能加载的 20 个模块全部 `rc=0`。不能加载的在
+`fx30_session.py::OMITTED` 里逐条写明原因，其中：
+
+| 模块 | 实测现象 |
+| --- | --- |
+| `usb_portMonitor.ko` | 内核线程 `udm_usbprtm` 在 `0x0` 取指 → kernel DABT，整机停在异常监视器 |
+| `usb_current.ko` | 内核线程 `udm_usbcur` 同样空指针崩溃 |
+| `usb_buspwr.ko` | 缺 `usb_buspw_ic_start_watching_chg_state` 等符号（USB IC 驱动），insmod 返回 2 |
+| `crypt-emmc.ko` / `emmc.ko` | 需要 CXD90057 eMMC 控制器；guest 根文件系统来自 initramfs，不需要它 |
+| `pciedma` / `pci_ep_cp` / `pci_ep_zq` / `pcieatu` / `pcie-if` | CP 侧 PCIe 链路不存在；`liro.ko` 因此报 `Unknown symbol pciatu_map/unmap` |
+| `nfc` / `grm_gles` / `accel` / `mag` / `emg` / `sata_drv` / `msen_drv` | 更新包里**没有**这些 `.ko`（设备上可能也不存在该硬件配置） |
+
+## 4. `libIMDB.so`：FX30 与 A7C2 的表不同（否定结论）
+
+A7C2 运行时通过清掉 `libIMDB.so` 服务表 `mask` 的低 3 位来禁用硬件服务。**这个做法在 FX30 上不成立**：
+
+- FX30 的 `libIMDB.so` 是 75,632 B（与 A7C2 同尺寸但不同内容，SHA-256 `dd425502…`）。
+- 用动态符号 `imdb_raw`（`0x1dbd0`）定位后，`IMDB_find_entry` 的遍历基址是 `imdb_raw+0x100`、
+  步长 `0x48`、终止符 dword `0x28`；而 A7C2 代码假设的"`+8`=mask、`+16`=服务名指针"在这张表上
+  并不对齐（`+0x10` 处是 `IMDB:default`/`IMDB:qemu` 这类 target 名，`+8` 是 `0xd025` 之类的桩指针）。
+- 实测：按 A7C2 的做法清位后，`im.elf` 仍然加载并进入了 `UsbBusPower` 的初始化（线程名
+  `UsbBusPower`），随后在 `0x0` 上崩溃。
+
+结论：**本包不做 mask 改写**，改为把 `libUsbBusPower.so` 从根文件系统移除（`libIMDB` 的
+`dlopen` 失败后应用继续走）。`libInfraUsbCmn.so` / `libUsbControl.so` 不能删：`libObj.so`
+的 `DT_NEEDED` 直接依赖它们。
+
+## 5. 动态链接：`/etc/ld.so.preload` 是必需的
+
+FX30 的 `libgpe.so` 有未定义符号 `GetLogicalAddress`（`libObj.so` 提供），`libObj.so` 又需要
+`libMWF.so` 的类型信息；两者都不是 `im.elf` 的 `DT_NEEDED`。设备上这些库由 nflasha10 的
+`/etc` 配置/预加载进入全局命名空间（未验证具体文件，因为 nflasha10 不在更新包里）。
+本包写入：
+
+```
+/etc/ld.so.preload
+  /usr/lib/libMWF.so
+  /usr/lib/libObj.so
+```
+
+顺序不能反：先 `libMWF`，否则 `libObj` 的 `_ZTIN3MWF13ObjActiveBaseE` 解析失败。
+
+## 6. 应用前沿（当前阻塞）
+
+`app` 子命令的实跑（提交包内的副本：`validation/evidence/app-console.log`）：
+
+```
+[udif] uipc: warning ret = -1020             ← 端点无接收方
+open /tmp/kikilog.dat failed, start create mode.
+FixedAreaTop : 10268000 / FixedAreaSize : 0007C000 / Physical Addr : 102BB400
+liro: Unknown symbol pciatu_unmap / pciatu_map
+[K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x83f  (×4)
+CGL-VERSION: "20180404MCA"                    ← GLES 上下文已建
+[K]**UIPC ERROR** osal_snd_msg: No snd_msg registered. Skip snd to 0x8fc
+（此后 60 秒无新输出）
+```
+
+即：**原厂应用确实跑起来了，图形栈也初始化了，但它在等 `uipc` 端点 `0x83f`/`0x8fc` 的
+应答方**。这和 A7C2 当年的阻塞同类（他们用 `menu-observe.c` 在 `LD_PRELOAD` 里实现缺失服务）。
+没有这一步，`view::create_screen` 不会被调用，界面不可能出现。因此本阶段**没有**拍摄页面/菜单。
+
+## 7. 单/双 vCPU
+
+- `--smp 1`：串口交互正常；应用启动后会长期占用 CPU（`MPGRM_GPE0` 一类线程），shell 基本不可用。
+- `--smp 2`：内核能启动两个 CPU、定时器中断在两个 CPU 上都有计数，但 **PL011 收不到输入**
+  （`uart-pl011` 计数恒 0，`dd if=/dev/ttyAMA0` 也读不到字节）。根因未定位；这不是 DTB 的问题
+  （用 QEMU `-machine dumpdtb` 重新生成的 2-CPU DTB 也一样）。
+
+未验证：Sony SDK 的 IRQ 助手在 2-CPU 下是否把 SPI 目标改到了未使能的 CPU 上。继续排查应从
+`sony-gic-alias`（0xf13a1000）读写的 GICD 目标寄存器入手。

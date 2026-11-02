@@ -1,0 +1,98 @@
+{
+  "blocking_frontier": {
+    "next_step": "LD_PRELOAD service responder for the FX30 uipc endpoints, then software GPE/OSD export",
+    "observed": [
+      "osal_snd_msg: No snd_msg registered. Skip snd to 0x83f (x4)",
+      "osal_snd_msg: No snd_msg registered. Skip snd to 0x8fc",
+      "liro: Unknown symbol pciatu_map / pciatu_unmap (no PCIe ATU / CP link)",
+      "udif cdev_ioctl: uipc warning ret = -1020 / -1021 / -1024"
+    ],
+    "summary": "original app waits for uipc service replies that have no receiver in this VM"
+  },
+  "date": "2026-11-02",
+  "goal": "reach the original shooting screen and menu, no CMOS requirement",
+  "goal_met": false,
+  "identity": {
+    "crypter": "CXD90057_k8",
+    "kernel": "4.9.337-scel+ #1 SMP PREEMPT Thu Dec 25 02:47:45 JST 2025",
+    "model": "0x11030082",
+    "package_sha256": "33f287f322990b20796cafcd968d130fac04228f5b620b823f407b09a02428f9",
+    "region": 0,
+    "region_name": "ALLLANG",
+    "version": "6.01"
+  },
+  "limitations": {
+    "etch_and_tmp_seed": "device /etc and /tmp live on nflasha10, which the update package does not ship; seeded from 0800_appli/tmp (inferred from updater behaviour, not read from a device)",
+    "single_vcpu_only": "app occupies the only CPU after start; app profile observes the console from the host only"
+  },
+  "negative_results": {
+    "bootin_target_sim": "target=sim behaves like target=qemu: stalls at the same uipc endpoint (0x8fc)",
+    "lib_removal_without_keep_list": "removing libInfraUsbCmn.so/libUsbControl.so breaks libObj.so DT_NEEDED",
+    "libimdb_mask_patch": "A7C2 mask-bit patch has no effect on FX30: table layout differs and UsbBusPower still loaded",
+    "two_vcpu_serial_input": "PL011 RX never arrives at -smp 2 (uart-pl011 IRQ count stays 0; not a DTB issue)",
+    "usb_kernel_modules": "usb_portMonitor.ko and usb_current.ko fault the kernel (NULL call in udm_usbprtm/udm_usbcur)"
+  },
+  "not_verified": {
+    "cmos_or_capture": false,
+    "display_pixels": false,
+    "input_injection": false,
+    "menu": false,
+    "screen_creation_call": false,
+    "settings_persistence": false,
+    "shooting_screen": false,
+    "virtual_sd": false
+  },
+  "package": "fx30-qemu",
+  "runtime": {
+    "cpio_bytes": 605024256,
+    "cpio_sha256_note": "raw newc cpio embeds file mtimes, so the digest changes on every rebuild; native-assets.json records the digest of the run it describes",
+    "dtb": "fixed-address: DTB 0x400002000, kernel 0x400080000, initrd 0x440000000",
+    "initcall_blacklist": [
+      "__boottime___udif_init_udif_wdt",
+      "__boottime___udif_init_udif_fusb_otg",
+      "__boottime___udif_init_udif_pcie",
+      "__boottime___udif_init_udif_ddrc",
+      "__boottime___udif_init_pcidma",
+      "__boottime_sony_usb_init"
+    ],
+    "machine": "virt,secure=off,gic-version=2 -cpu cortex-a35 -smp 1 -m 24576",
+    "qemu": "11.1.2 patched (A7C2 board/input patches, no camera-model code)",
+    "rootfs_files": 4353,
+    "sony_timers": true
+  },
+  "schema": 1,
+  "scope": "ILME-FX30 6.01 ALLLANG, local isolated QEMU only",
+  "verified": {
+    "app_graphics_context": "CGL-VERSION: \"20180404MCA\" (GLES context created)",
+    "app_process_started": true,
+    "camera_init_module_chain": {
+      "evidence": "menu-runs/app-*/evidence.json",
+      "failed": 0,
+      "loaded": 20
+    },
+    "console_facts_app_run": {
+      "bytes": 1205,
+      "cgl_gles_context": true,
+      "crash_dump": false,
+      "grm_area_printed": true,
+      "uipc_endpoints_without_receiver": [
+        "0x83f",
+        "0x8fc"
+      ]
+    },
+    "guest_serial_transactions": true,
+    "kernel_boots_to_shell": true,
+    "package_decrypt_and_identity": true,
+    "partition_extract": [
+      "nflasha3 FAT12 /system",
+      "nflasha7 ext2 rootfs",
+      "nflasha8 FAT12 /cp",
+      "nflasha15 ext2 /usr"
+    ],
+    "unit_tests": {
+      "cases": 12,
+      "files": 3,
+      "result": "12 passed"
+    }
+  }
+}

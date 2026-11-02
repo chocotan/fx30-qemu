@@ -1,0 +1,21 @@
+# 用户提供的固件与所有解包产物
+/BODYDATA.DAT
+/incoming/
+/runtime/bodydata-cache/
+/runtime/tmp/
+/runtime/sources/
+/source/vendor/*.tar.*
+/source/build/
+/source/build-programs.sha256
+/source/*.log
+/runtime/analysis/menu-root/
+/runtime/analysis/menu-root.cpio
+/runtime/analysis/menu-runs/
+/runtime/analysis/native-assets.json
+/runtime/analysis/*.cpio
+/runtime/analysis/*.log
+/validation/*.log
+__pycache__/
+.pytest_cache/
+*.pyc
+*.core
