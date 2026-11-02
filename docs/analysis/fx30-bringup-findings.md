@@ -250,7 +250,9 @@ I/stella(   251): Replaced log-hook: ...
 3. 我们在 tap 里补注册（`osal_reg_msg_queue_cb` 与 `u_osal_reg_msg_queue_cb`、
    全 id 与低 16 位各一次，全部 rc=0）**同样不能让投递成功**。
 
-因此问题不在"没人注册"，而在**内核侧的投递/查找条件**：注册成功却查不到。
+加上 pid 后可以确认：注册与发送**是同一个进程**（pid 0xfb = 251 的 im.elf 线程），
+注册返回 0 且拿到内核 handle `0xffffffc1146efb40`，紧接着同一进程的 `osal_snd_msg` 仍被丢弃。
+所以问题不在"没人注册"，而在**内核侧的投递/查找条件**：注册成功却查不到。
 可能与 uipc 的进程组（`u_osal_init` 时的 group/session）或发送方进程身份有关 ——
 发送方未必是注册方本身（tap 被预载进每个进程，日志只按事件类型排序，不区分 pid）。
 这一步需要反推 `libosal_uipc.so` 的注册 ioctl 结构（`osal_uipc.ko` 侧）与发送方进程，

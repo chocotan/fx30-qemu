@@ -64,9 +64,11 @@ static char *put_bytes(char *p, const unsigned char *data, int count)
 /* Print in one write(2) so concurrent threads cannot interleave a line. */
 static void emit(const char *tag, unsigned int id, void *message, int dump)
 {
-    char buffer[128];
+    char buffer[160];
     char *p = buffer;
     *p++ = tag[0]; *p++ = ' ';
+    p = put_hex(p, (unsigned long)(uintptr_t)getpid());
+    *p++ = ' ';
     p = put_hex(p, id);
     if (message) {
         *p++ = ' ';
@@ -154,6 +156,8 @@ int osal_reg_msg_queue_cb(unsigned int id, void **handle, void *callback, unsign
     char buffer[96];
     char *p = buffer;
     *p++ = 'R'; *p++ = ' ';
+    p = put_hex(p, (unsigned long)(uintptr_t)getpid());
+    *p++ = ' ';
     p = put_hex(p, id);
     *p++ = ' ';
     p = put_hex(p, (unsigned long)rc);
@@ -171,6 +175,8 @@ int u_osal_reg_msg_queue_cb(unsigned int id, void **handle, void *callback, unsi
     char buffer[96];
     char *p = buffer;
     *p++ = 'U'; *p++ = ' ';
+    p = put_hex(p, (unsigned long)(uintptr_t)getpid());
+    *p++ = ' ';
     p = put_hex(p, id);
     *p++ = ' ';
     p = put_hex(p, (unsigned long)rc);

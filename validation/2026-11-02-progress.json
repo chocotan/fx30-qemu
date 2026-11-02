@@ -5,6 +5,7 @@
       "u_osal_reg_msg_queue_cb(0x92b4086f, ...) -> 0 with kernel handle 0xffffffc1146ec5c0",
       "osal_snd_msg(0x92b4086f, 1504B) payload starts 04 23 00 00 (request 0x2304)",
       "[K] No snd_msg registered. Skip snd to 0x86f (about 1/s)",
+      "registrant and sender are the same pid (0xfb), so it is not a cross-process lookup issue",
       "extra registrations from the tap (full id and low 16 bits, both APIs) do not make delivery succeed"
     ],
     "summary": "UI engine runs and the app registers endpoint 0x92b4086f itself (rc=0, kernel handle), yet the kernel still drops its 1504-byte request and the app retries about once per second; no screen is created"
