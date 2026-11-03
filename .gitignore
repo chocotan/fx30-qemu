@@ -13,6 +13,7 @@
 /runtime/analysis/menu-runs/
 /runtime/analysis/native-assets.json
 /runtime/analysis/ui-assets.json
+/runtime/analysis/appfw-burst/
 /runtime/analysis/ui-originals/
 /runtime/analysis/ui/
 /runtime/analysis/menu-root.rootfs/

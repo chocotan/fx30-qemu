@@ -17,14 +17,20 @@ p.add_argument('--name',default='ui')
 p.add_argument('--key',action='append',default=[],choices=['MENU','ENTER','UP','DOWN','LEFT','RIGHT','SHUTTER','SHUTTER_HALF'])
 p.add_argument('--hold-ms',type=int,default=1000)
 p.add_argument('--burst-config',action='store_true',help='use the explicitly staged virtual BK4 burst configuration')
+p.add_argument('--appfw-burst',action='store_true',help='use the derived appFw native burst-menu profile')
 a=p.parse_args()
+if a.burst_config and a.appfw_burst: p.error('--burst-config and --appfw-burst are mutually exclusive')
 if not 50 <= a.hold_ms <= 5000: p.error('--hold-ms must be 50..5000')
 assets=json.loads((KIT/'ui-assets.json').read_text())
 staged=assets.get('burst_config',{}).get('enabled',False)
 if staged != a.burst_config:
     p.error('staging/run profile mismatch; run FX30_BURST_CONFIG=%d tools/stage-ui.py first' % a.burst_config)
+appfw_staged=assets.get('appfw_burst',{}).get('enabled',False)
+if appfw_staged != a.appfw_burst:
+    p.error('staging/run appFw profile mismatch; run FX30_APPFW_BURST=%d tools/stage-ui.py first' % a.appfw_burst)
 run=KIT/'menu-runs'/(time.strftime('%Y%m%d-%H%M%S-')+a.name)
 with Guest(run, KIT/'ui.cpio', smp=a.smp,extra_cmdline='fx30.run=1 memrsv=0x00020000@0x41d000000:uc fullsystem.sound-owner=1 memrsv=0x00500000@0x41e100000:uc memrsv=0x00160000@0x41c000000:uc fullsystem.pin-control-memory=1 memrsv=0x00002000@0x500000000:uc') as vm:
+    (run/'ui-assets.json').write_text(json.dumps(assets,indent=2,sort_keys=True)+'\n')
     vm.wait_ready(180)
     print('GUEST_READY',run,flush=True)
     fault=False
@@ -36,6 +42,7 @@ with Guest(run, KIT/'ui.cpio', smp=a.smp,extra_cmdline='fx30.run=1 memrsv=0x0002
             fault=True
             break
         time.sleep(1)
+    input_failure=False
     for index,key in enumerate(a.key if not fault else []):
         vm.screendump(run/('before-%02d.ppm'%index))
         ppm_to_png(run/('before-%02d.ppm'%index),run/('before-%02d.png'%index))
@@ -43,21 +50,35 @@ with Guest(run, KIT/'ui.cpio', smp=a.smp,extra_cmdline='fx30.run=1 memrsv=0x0002
         for status in (1,0):
             command=("echo '%s %d' > /tmp/fx30-key.request.new; "
                      "mv /tmp/fx30-key.request.new /tmp/fx30-key.request; "
-                     "sleep %s; test ! -e /tmp/fx30-key.request"%(codes[key],status,a.hold_ms/1000))
+                     "sleep %s; tries=0; "
+                     "while test -e /tmp/fx30-key.request && test $tries -lt 50; do "
+                     "sleep 0.1; tries=$((tries + 1)); done; "
+                     "test ! -e /tmp/fx30-key.request"%(codes[key],status,a.hold_ms/1000))
             out,rc=vm.run(command,timeout=15)
             print('KEY',key,status,'consumed_rc',rc,flush=True)
-            if rc: raise RuntimeError('Original input mailbox not consumed')
+            if rc:
+                input_failure=True
+                print('INPUT_MAILBOX_NOT_CONSUMED',key,status,flush=True)
+                break
         time.sleep(2)
         vm.screendump(run/('after-%02d.ppm'%index))
         ppm_to_png(run/('after-%02d.ppm'%index),run/('after-%02d.png'%index))
+        if input_failure: break
+    diagnostic_failure=False
     try:
         if fault: raise RuntimeError('Firmware exception; original console retained')
-        out,rc=vm.run('echo FINAL_DIAG; cat /tmp/menu-load.log; cat /tmp/im.log; cat /tmp/ramfb.log; cat /tmp/ramfb-viewer.status; cat /tmp/ramfb-viewer.log; ls -l /tmp/headless*',timeout=15)
+        out,rc=vm.run('echo FINAL_DIAG; cat /tmp/menu-load.log; cat /tmp/im.log; cat /tmp/ramfb.log; cat /tmp/ramfb-viewer.status; cat /tmp/ramfb-viewer.log; P=$(pidof im.elf); echo FX30_PRODUCT_COLUMN; /simulation/menu-readmem /proc/$P/mem 0x47d20b0 4 appFw.so; echo FX30_PENDING_INPUT; cat /tmp/fx30-key.request; echo FX30_FINAL_THREAD_WAITS; for t in /proc/$P/task/*; do read N < $t/comm; read W < $t/wchan; echo $t $N $W; done; ls -l /tmp/headless*',timeout=15)
         (run/'ui-log.txt').write_bytes(out)
         print('FINAL_DIAG_RC',rc,flush=True)
+        diagnostic_failure=rc != 0
     except Exception as exc:
+        diagnostic_failure=True
         print('FINAL_DIAG_FAILED',str(exc),flush=True)
     vm.screendump(run/'screen.ppm')
     ppm_to_png(run/'screen.ppm',run/'screen.png')
+    text=vm.console.read_text(errors='replace')
+    if not fault and ('Exception>' in text or 'Kernel panic' in text):
+        fault=True
+        print('FIRMWARE_FAULT',flush=True)
     print('FRAME',run/'screen.png',flush=True)
-if fault: raise SystemExit(1)
+if fault or input_failure or diagnostic_failure: raise SystemExit(1)

@@ -1,8 +1,22 @@
-# FX30 6.01 原生连拍状态与 MENU 验证
+# FX30 6.01 原生连拍菜单与状态验证
 
-日期：2026-11-03；`flavor=null`。[实施方案](implementation.md) · [范围与授权](scope.md) · [机器可读证据](evidence.json)。
+日期：2026-11-03；`flavor=null`。[派生 appFw.so 方案](appfw-selection.md) · [早期 BK4 方案](implementation.md) · [范围与授权](scope.md) · [机器可读证据](evidence.json)。
 
-## 结论
+## 最新结果：派生 appFw.so 支持原列表选择连拍
+
+原 Drive Mode 列表中的“連続撮影”已能高亮并通过 ENTER 提交；原加锁 getter 从 Drive=0 变为 1，拍摄页随后显示 HI+。该路线不注入派生 BK4，也不强制 Drive setter。菜单原有效性回调、禁止计数和运行时排除引擎保持完整。最终补丁只改 2 字节，单轮单张→连拍→单张及退出重进通过（原 getter 0→1→0、40 个输入全部消费）。较长多轮切换的 `vpool_alloc` 阻塞尚未解决，整轮扩展测试仍记为失败。
+
+| 原连拍候选列表 | ENTER 提交后的原菜单 |
+|---|---|
+| ![原連続撮影可选择项](selectable-list.png) | ![原菜单显示已选連続撮影](selected-menu.png) |
+
+![原菜单提交后拍摄页显示 HI+](selected-shooting.png)
+
+[派生 ELF 报告](appfw-selection.md) 给出实际产品排除表、字节白名单、失败记录与复现命令。只验证本机 QEMU；固定连拍速度保持 0（HI+），四档速度选择、CMOS、编码和实际成片不在本次完成范围。
+
+以下保留早期 BK4+原 setter 的状态图标里程碑；其中“未证明可选择”的结论仅针对该旧 profile，不能替代上述新路线的验收。
+
+## 早期 BK4 对照结论
 
 **本次“对接系统底层连拍并在原厂 MENU 显示”的目标已完成。** 在同一台隔离 QEMU、同一次原 AP 运行中：
 

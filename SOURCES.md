@@ -14,6 +14,8 @@
 | 官方更新包 `BODYDATA.DAT` | 用户自备（Sony） | 仓库不提供固件，解包结果在 `.gitignore` 内 |
 | FX30 隐藏连拍 BK4 方法 | [lincan19540/fx30-firmware-research](https://github.com/lincan19540/fx30-firmware-research)，核对的提交 `aa5507039e1bf93a109c7ee1d4b92ba5e3a5c850`，CC BY-NC-SA 4.0 | 仅采用两个属性/偏移、成对更新和校验和方法；`tools/fx30-burst-config.py` 为独立的离线虚拟镜像实现，不引入其 USB/真机写入路径，实机结论须由本QEMU另行验证 |
 
+`tools/patch-appfw-burst.py` 的候选表、产品列及 Drive 逐值产品支持来自对 FX30 6.01 原 `appFw.so` 的独立 ELF/重定位/消费者分析，与上述 BK4 配置路线分开。仅交付补丁工具与证据；派生 Sony 库由读者用自己的原件在本地生成。补丁校验固定原件身份并限制为两个数据字节，保留原菜单提交与运行时排除逻辑。
+
 ## `runtime/sources/` 里的预编译产物
 
 `runtime/sources/qemu-11.1.2/build-sony-ui/qemu-system-aarch64`、`qemu-tools/usr/lib/libfdt.so.1`

@@ -19,6 +19,40 @@ burst_module=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(burst_module)
 burst_enabled=os.environ.get('FX30_BURST_CONFIG') == '1'
 burst_audit={'enabled':burst_enabled}
+appfw_enabled=os.environ.get('FX30_APPFW_BURST') == '1'
+if burst_enabled and appfw_enabled:
+    raise ValueError('FX30_BURST_CONFIG and FX30_APPFW_BURST are mutually exclusive')
+spec=importlib.util.spec_from_file_location('patch_appfw_burst', ROOT/'tools/patch-appfw-burst.py')
+appfw_module=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(appfw_module)
+appfw_audit={'enabled':appfw_enabled}
+appfw_target=root/'usr/lib/appFw.so'
+original_appfw=KIT/'ui-originals/appFw.so'
+if not original_appfw.exists():
+    if sha256_file(appfw_target) != appfw_module.APPFW_SHA256:
+        raise ValueError('no pristine appFw.so in ui-originals')
+    shutil.copy2(appfw_target,original_appfw)
+derived_appfw=KIT/'appfw-burst/appFw.so'
+if sha256_file(original_appfw) != appfw_module.APPFW_SHA256:
+    raise ValueError('pristine appFw.so identity mismatch')
+for output_path in (derived_appfw, appfw_target):
+    if output_path.is_symlink() or output_path.resolve() == original_appfw.resolve():
+        raise ValueError('refusing appFw output alias: %s' % output_path)
+    if output_path.exists() and output_path.samefile(original_appfw):
+        raise ValueError('refusing appFw hardlink output: %s' % output_path)
+if appfw_enabled:
+    patched,appfw_audit=appfw_module.patch_bytes(original_appfw.read_bytes())
+    derived_appfw.parent.mkdir(exist_ok=True)
+    derived_appfw.write_bytes(patched)
+    if derived_appfw.read_bytes() != patched:
+        raise ValueError('derived appFw.so readback mismatch')
+    appfw_audit['enabled']=True
+appfw_source=derived_appfw if appfw_enabled else original_appfw
+appfw_target.chmod(0o755)
+shutil.copy2(appfw_source,appfw_target)
+appfw_target.chmod(0o555)
+if sha256_file(appfw_target) != sha256_file(appfw_source):
+    raise ValueError('staged appFw.so readback mismatch')
 for source in (KIT/'ui').iterdir():
     if source.is_file():
         shutil.copy2(source, root/'simulation'/source.name)
@@ -110,6 +144,8 @@ if os.environ.get('FX30_CAPTURE_INPUT_PROBE') == '1':
 if burst_enabled:
     settings=settings.replace('export LD_PRELOAD=', 'export FX30_BURST_CONFIG=1\nexport LD_PRELOAD=', 1)
     settings += '(sleep 8; /simulation/backup-dump 0x02cf013b 1; /simulation/backup-dump 0x02cf02ae 1) &\n'
+if appfw_enabled:
+    settings=settings.replace('export LD_PRELOAD=', 'export FX30_NATIVE_STILL=1\nexport LD_PRELOAD=', 1)
 # OSAL module threads use the camera cpuset names while they are created.
 cpuset=settings[settings.index('mount -t cgroup'):settings.index('/simulation/seed-date-clock')]
 settings=settings.replace(cpuset,'')
@@ -134,11 +170,14 @@ manifest={'schema':1,'model':'0x11030082','version':'6.01',
           'source_libimdb_sha256':audit['input_sha256'],'libimdb_sha256':audit['output_sha256'],
           'services_masked':audit['services'],'restored_libs':['libUsbBusPower.so'],
           'burst_config':burst_audit,
+          'appfw_burst':appfw_audit,
           'cpio':{'path':output.name,'size':size,'sha256':sha256_file(output)},
           'guest_files':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
                          for p in [root/'cp/SysSound.bin',target,usb_target,*sorted((root/'simulation').glob('*.so')),
                                    *[root/'simulation'/n for n in ('system-sound-owner','ramfb-viewer','session.sh')]]}}
 if burst_enabled:
     manifest['guest_files']['simulation/Backup-burst.bin']=sha256_file(burst_image)
+if appfw_enabled:
+    manifest['guest_files']['usr/lib/appFw.so']=sha256_file(appfw_target)
 (KIT/'ui-assets.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
 print('UI_CPIO',size)

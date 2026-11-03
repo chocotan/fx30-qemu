@@ -198,7 +198,8 @@ int fx30_input_submit(uint32_t code, uint32_t status) {
     extern void fx30_log_drive_state(void);
     extern int fx30_drive_mode_request_still(void);
     const char *burst = getenv("FX30_BURST_CONFIG");
-    if (burst && !strcmp(burst, "1")) {
+    const char *native_still = getenv("FX30_NATIVE_STILL");
+    if ((burst && !strcmp(burst, "1")) || (native_still && !strcmp(native_still, "1"))) {
         fx30_log_drive_state();
         if (code == 0x1ab && status == 1) (void)fx30_drive_mode_request_still();
     }

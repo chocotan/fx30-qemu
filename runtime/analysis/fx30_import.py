@@ -364,7 +364,7 @@ def build_rootfs(fw, dest, identity):
     # Keep pinned originals outside the mutable guest tree for the derived UI profile.
     originals = dest.parent / 'ui-originals'
     originals.mkdir(exist_ok=True)
-    for name in ('libIMDB.so', 'libUsbBusPower.so'):
+    for name in ('appFw.so', 'libIMDB.so', 'libUsbBusPower.so'):
         shutil.copy2(dest / 'usr/lib' / name, originals / name)
     # 4. Remove libraries whose hardware service cannot initialise in this VM.
     # libIMDB's mask table layout differs from the A7C2 generation, so no mask edit

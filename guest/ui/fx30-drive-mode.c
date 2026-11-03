@@ -13,6 +13,11 @@ static unsigned long model_receiver;
 static uint32_t original_args[5];
 static unsigned int capture_count;
 
+static int env_one(const char *name) {
+    const char *value = getenv(name);
+    return value && value[0] == '1' && !value[1];
+}
+
 struct mode_request {
     unsigned long receiver;
     uint32_t args[5];
@@ -52,19 +57,26 @@ int fx30_drive_mode_request_still(void) {
         fprintf(stderr, "FX30_STILL_REQUEST_REJECTED receiver=%#lx captured=%u\n", receiver, capture_count);
         return -1;
     }
-    fprintf(stderr, "FX30_STILL_REQUEST_CALL receiver=%#lx force=1 mode=STILL dial=%u remote=%u priority=%u\n",
-            receiver, request.args[2], request.args[3], request.args[4]);
-    typedef void (*change_mode)(unsigned long, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
-    ((change_mode)(image_base + 0x2859e50UL))(request.receiver,
-        request.args[0], request.args[1], request.args[2], request.args[3], request.args[4]);
-    fprintf(stderr, "FX30_STILL_REQUEST_RETURNED completion=requires-original-getter-and-ui\n");
     typedef unsigned long (*get_pointer)(void);
     unsigned long mode_address = ((get_pointer)(image_base + 0x293c9e4UL))();
     unsigned int general = *(volatile unsigned int *)mode_address;
-    if (general == 0) {
+    if (general != 0) {
+        fprintf(stderr, "FX30_STILL_REQUEST_CALL receiver=%#lx force=1 mode=STILL dial=%u remote=%u priority=%u\n",
+                receiver, request.args[2], request.args[3], request.args[4]);
+        typedef void (*change_mode)(unsigned long, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
+        ((change_mode)(image_base + 0x2859e50UL))(request.receiver,
+            request.args[0], request.args[1], request.args[2], request.args[3], request.args[4]);
+        fprintf(stderr, "FX30_STILL_REQUEST_RETURNED completion=requires-original-getter-and-ui\n");
+        general = *(volatile unsigned int *)mode_address;
+    } else {
+        fprintf(stderr, "FX30_STILL_REQUEST_SKIPPED general=0 reason=already-still\n");
+    }
+    if (general == 0 && env_one("FX30_BURST_CONFIG")) {
         typedef void (*set_drive)(unsigned int);
         ((set_drive)(image_base + 0x1e36a9cUL))(1);
         fprintf(stderr, "FX30_DRIVE_PUBLISH_RETURNED value=CONT_SHOOTING original=setter+Backup+notify completion=requires-getter\n");
+    } else if (general == 0) {
+        fprintf(stderr, "FX30_DRIVE_PUBLISH_SKIPPED general=0 reason=native-menu-must-submit\n");
     } else {
         fprintf(stderr, "FX30_DRIVE_PUBLISH_SKIPPED general=%u reason=not-still\n", general);
     }
@@ -112,7 +124,6 @@ __asm__(
 " br x16\n");
 extern void fx30_boot_mode_trampoline(void);
 static void *fx30_boot_mode_continue __attribute__((used));
-
 static int patch_entry(unsigned long base, unsigned long offset, void *trampoline, void **continuation) {
     uint32_t *code = (uint32_t *)(base + offset);
     *continuation = (void *)(base + offset + 16);
@@ -130,8 +141,7 @@ static int patch_entry(unsigned long base, unsigned long offset, void *trampolin
 }
 
 int fx30_drive_mode_install(unsigned long base) {
-    const char *enabled = getenv("FX30_BURST_CONFIG");
-    if (!enabled || *enabled != '1' || enabled[1]) return 0;
+    if (!env_one("FX30_BURST_CONFIG") && !env_one("FX30_NATIVE_STILL")) return 0;
     if (image_base) return -1;
     static const uint32_t change_expected[4] = {0xa9b17bfd, 0x910003fd, 0xa90153f3, 0x910343b3};
     static const uint32_t boot_expected[4] = {0xa9ac7bfd, 0x71001c5f, 0x910003fd, 0xa9046bf9};

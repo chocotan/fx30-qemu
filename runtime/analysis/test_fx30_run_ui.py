@@ -1,0 +1,72 @@
+"""Exercise the runner's exit status and evidence retention without starting QEMU."""
+import json
+import runpy
+import sys
+import time
+import types
+from pathlib import Path
+
+import pytest
+
+
+@pytest.mark.parametrize("failure", [None, "Exception>", "Kernel panic", "diag-timeout", "diag-rc", "mailbox"])
+def test_runner_retains_evidence_and_reports_failures(tmp_path, monkeypatch, failure):
+    script = Path(__file__).resolve().parents[2] / "tools/run-ui.py"
+    copied = tmp_path / "tools/run-ui.py"
+    copied.parent.mkdir()
+    copied.write_bytes(script.read_bytes())
+    kit = tmp_path / "runtime/analysis"
+    kit.mkdir(parents=True)
+    (kit / "ui-assets.json").write_text(json.dumps({"appfw_burst": {"enabled": False}}))
+    closed = []
+
+    class Guest:
+        def __init__(self, run, *args, **kwargs):
+            self.dir = run
+            run.mkdir(parents=True)
+            self.console = run / "console.log"
+            self.console.write_text("guest ready\n")
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            closed.append(True)
+
+        def wait_ready(self, timeout):
+            pass
+
+        def run(self, command, timeout):
+            if command.startswith("echo FINAL_DIAG"):
+                if failure == "diag-timeout":
+                    raise TimeoutError("diagnostic timed out")
+                return b"retained diagnostic\n", int(failure == "diag-rc")
+            if failure == "mailbox":
+                return b"request still pending\n", 1
+            return b"request consumed\n", 0
+
+        def screendump(self, path):
+            path.write_bytes(b"test frame")
+            if path.name == "screen.ppm" and failure in ("Exception>", "Kernel panic"):
+                with self.console.open("a") as stream:
+                    stream.write(failure + "\n")
+
+    def convert(source, destination):
+        destination.write_bytes(source.read_bytes())
+
+    monkeypatch.setitem(sys.modules, "fx30_qemu", types.SimpleNamespace(Guest=Guest, ppm_to_png=convert))
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    monkeypatch.setattr(sys, "argv", [str(copied), "--seconds", "0", "--key", "ENTER", "--name", "exit-test"])
+    monkeypatch.setattr(time, "sleep", lambda seconds: None)
+    if failure is None:
+        runpy.run_path(str(copied), run_name="__main__")
+    else:
+        with pytest.raises(SystemExit) as error:
+            runpy.run_path(str(copied), run_name="__main__")
+        assert error.value.code == 1
+    assert closed == [True]
+    run = next((kit / "menu-runs").iterdir())
+    assert (run / "screen.png").read_bytes() == b"test frame"
+    assert (run / "ui-assets.json").is_file()
+    if failure != "diag-timeout":
+        assert (run / "ui-log.txt").read_bytes() == b"retained diagnostic\n"

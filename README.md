@@ -1,8 +1,8 @@
 # FX30 QEMU 运行时（ILME-FX30 6.01）
 
-在 Linux 电脑的隔离 QEMU 中启动 Sony FX30 6.01 原厂系统，显示原厂拍摄页面，并通过原输入回调进入 MENU。
+在 Linux 电脑的隔离 QEMU 中启动 Sony FX30 6.01 原厂系统，显示原厂拍摄页面，并通过原输入回调操作 MENU。可选的两字节 `appFw.so` 补丁已支持在原 Drive Mode 列表选择连拍。
 
-**2026-11-02 已验收：拍摄页面、MENU 菜单、确认键、原 UI 像素经软件 GPE/OSD 到 QEMU ramfb 的截图。** 本次不要求 CMOS；取景区域保持黑色，没有验证拍照、录像或成片。
+**最新验收（2026-11-03）：原菜单单张→连拍→单张，原 getter 读回 Drive=0→1→0，拍摄页同步显示或移除 HI+。** 拍摄页面、MENU 和原输入链已于 2026-11-02 通过验收。取景区域保持黑色，CMOS、拍照、录像和成片尚未验证；较长多轮菜单切换仍存在消息池等待。
 
 | 原厂拍摄页面 | 按 MENU 后的原厂菜单 |
 |---|---|
@@ -10,21 +10,56 @@
 
 两图来自同一次原固件运行的 QMP `screendump`。原 AP 绘制字体、图片和控件；菜单不是主机重新绘制的替代界面。截图摘要与输入/ramfb 消费记录见 [验收证据](validation/evidence/ui-acceptance.json)，原因与实现见 [技术报告](report/2026-11-02-fx30-qemu-bringup/README.md)。
 
-## 原厂连拍状态与 MENU（2026-11-03）
+## 原厂列表选择连拍（2026-11-03）
 
-显式实验配置已通过原 `model_api` still 事务、原 Drive setter/Backup/通知和原加锁当前值 getter，读到 `drive=1 / speed=0 / general=still(0)`；原厂 MENU 同步显示 **HI+ 连拍状态**，退出 MENU 后的拍摄页左上区域也显示该图标。不是独立覆盖菜单，也没有修改截图。
+派生 `appFw.so` 在原 Drive Mode 列表显示 **連続撮影**，ENTER 后由原菜单提交，原加锁当前值 getter 读到 `drive=1 / speed=0 / general=still(0)`，退出菜单后的拍摄页显示 **HI+**。再次进入列表选择 **1枚撮影**，菜单和 getter 均回到单张，HI+ 随之移除。完整单轮共 40 个按下/释放事件全部消费，工具返回 0。
 
-| 原厂拍摄页：左上区域的 HI+ | 原厂 MENU：HI+ 连拍状态 |
+补丁仅改 **2 字节**，保留原图标、文字、提交命令、有效性回调和运行时排除引擎：
+
+| `appFw.so` 文件偏移 | 修改 | 用途 |
+|---|---|---|
+| `0x37a963c` | `00 → 01` | 允许 Drive=1 的产品能力检查 |
+| `0x4315e4a` | `00 → 01` | 显示 FX30 产品列 7 的原固定连拍项 |
+
+| 原 Drive Mode 列表：连拍可选择 | 原菜单确认后的拍摄页 |
 |---|---|
-| ![FX30 原厂拍摄页中的 HI+ 连拍图标](report/2026-11-03-fx30-native-burst-menu/burst-shooting.png) | ![FX30 原厂 MENU 中的 HI+ 连拍状态](report/2026-11-03-fx30-native-burst-menu/burst-menu.png) |
+| ![FX30 原列表中的連続撮影](report/2026-11-03-fx30-native-burst-menu/selectable-list.png) | ![原菜单选择后拍摄页显示 HI+](report/2026-11-03-fx30-native-burst-menu/selected-shooting.png) |
+
+按下文先准备官方资产，再从本目录复现已通过的完整单轮：
 
 ```bash
 bash tools/build-ui.sh
-FX30_CAPTURE_INPUT_PROBE=1 FX30_BURST_CONFIG=1 python3 tools/stage-ui.py
-python3 tools/run-ui.py --burst-config --seconds 25 --key ENTER --key MENU --name fx30-native-burst-menu
+FX30_APPFW_BURST=1 python3 tools/stage-ui.py
+python3 tools/run-ui.py --appfw-burst --seconds 25 --hold-ms 300 \
+  --key ENTER --key MENU --key LEFT --key DOWN --key RIGHT \
+  --key LEFT --key DOWN --key DOWN --key DOWN --key DOWN \
+  --key RIGHT --key ENTER --key DOWN --key ENTER --key MENU \
+  --key MENU --key ENTER --key UP --key ENTER --key MENU \
+  --name fx30-appfw-two-byte-single-roundtrip
 ```
 
-默认 UI profile 不变。该结果不是原选项列表新增项；发布后未观测到 `4008`，CMOS、实际连续拍摄、编码和成片仍未验收。[实施方案](report/2026-11-03-fx30-native-burst-menu/implementation.md) · [完整证据与失败记录](report/2026-11-03-fx30-native-burst-menu/README.md)
+该序列从默认日语种子状态开始：取消首设提示→进入 Drive Mode→选择連続撮影→退出并重进→选择1枚撮影。每步保存截图；`after-12.png` 为连拍候选，`after-13.png` 为确认后的菜单，`after-14.png` 为 HI+ 拍摄页，`after-18.png` 为切回单张后的菜单。
+
+本 profile 不注入派生 BK4，不强制 Drive setter；QEMU 的原 still 模式事务桥用于进入 still，已在 still 时跳过重复事务。原件保持只读，派生库位于 `runtime/analysis/appfw-burst/appFw.so`，大小为 79,032,104 B，SHA-256：
+
+```text
+e352e4c5fcf3d76dfcadc82b7568782d550b549f0562e493be3edda25fe8d2e3
+```
+
+只生成派生库与补丁审计清单时执行：
+
+```bash
+python3 tools/patch-appfw-burst.py \
+  --input runtime/analysis/ui-originals/appFw.so \
+  --output runtime/analysis/appfw-burst/appFw.so \
+  --manifest runtime/analysis/appfw-burst/manifest.json --force
+```
+
+工具校验原件完整 SHA 和布局，拒绝原地覆盖及指向原件的输出别名，并读回校验派生文件。恢复默认 UI 时重新执行 `python3 tools/stage-ui.py`，运行时不带 `--appfw-burst`；实验 staging 与运行开关不匹配会被拒绝。
+
+**已知限制：** 较长多轮切换仍可在 `vpool_alloc` 处阻塞，扩展稳定性未通过，原因尚未闭合，见[消息池问题记录](docs/analysis/menu-vpool-wait.md)。固定连拍使用原当前速度值 0（HI+），没有启用四档速度子列表；跨启动设置持久化、CMOS、实际连续拍摄、编码和成片未验收，`capture_verified=false`。本成果不包含可刷写的签名升级包。
+
+[派生 ELF 方案与复现证据](report/2026-11-03-fx30-native-burst-menu/appfw-selection.md) · [机器可读验收](report/2026-11-03-fx30-native-burst-menu/evidence.json) · [早期 BK4 对照与失败记录](report/2026-11-03-fx30-native-burst-menu/README.md)
 
 ## 复现拍摄页面和菜单
 
@@ -47,8 +82,9 @@ python3 tools/run-ui.py --seconds 25 --key ENTER --key MENU --name shooting-and-
 - `after-01.png`：MENU 菜单。
 - `screen.png`：最终 QEMU 显示内容。
 - `console.log`、`ui-log.txt`：原控制台、输入、资源和 ramfb 消费记录。
+- `ui-assets.json`：本次运行使用的 profile、派生文件与镜像摘要。
 
-`run-ui.py` 支持重复 `--key MENU/ENTER/UP/DOWN/LEFT/RIGHT`。每个按键都提交按下和释放，检查 guest 邮箱已被取走，并保存前后截图。固件异常会保留截图和控制台，并返回非零。
+`run-ui.py` 支持重复 `--key MENU/ENTER/UP/DOWN/LEFT/RIGHT`。每个按键都提交按下和释放，检查 guest 邮箱已被取走，并保存前后截图。邮箱消费不等于原 UI 已接受操作，需同时核对画面与原 getter。固件异常（含最后一次按键后发生的异常）、邮箱未消费或收尾诊断失败会保留失败证据，并返回非零。
 
 首次 `prepare` 保存原始库到 `runtime/analysis/ui-originals/`；`stage-ui.py` 使用这些原库生成派生 UI 环境，无需研究用 `scratch/` 目录。`native-assets.json` 描述基线镜像，`ui-assets.json` 描述派生 UI 镜像及其 guest 文件摘要。UI 工具修改的都是生成树，原更新包保持只读。
 
@@ -61,6 +97,8 @@ python3 tools/run-ui.py --seconds 25 --key ENTER --key MENU --name shooting-and-
 | 原 AP/UI | `bootin.elf → im.elf → Application_System_Init → uxengine_init2` |
 | 拍摄页面 | 原 HD 50p、AF-C、曝光补偿、AWB 等叠加可见 |
 | MENU | 原帧率、ISO、AWB、PP11、XAVC S 等项目可见 |
+| 原列表选择连拍 | 两字节派生 `appFw.so`；单张→连拍→单张、退出重进及原 getter 0→1→0 已通过 |
+| 多轮菜单稳定性 | 未通过；较长操作后 AppFw 可等待 `vpool_alloc`，已保留失败记录 |
 | 输入 | 原 InfraInput callback → 原 AP `0x005503e0` 队列；确认和 MENU 实际改变画面 |
 | 显示 | 原 GPE 请求实际写像素，OSD 在原 bitmap 锁保护下读当前像素，ramfb 消费后 QMP 截图 |
 | 虚拟卡 | 独立 128 MiB FAT 文件；原 Fsys 挂载 RM3，并创建原数据库/媒体目录 |
@@ -77,7 +115,7 @@ bash tools/test-ui.sh
 python3 -m pytest runtime/analysis/test_*.py -q
 ```
 
-当前结果：6 项 ASan/UBSan 内容自检通过，Python 回归 **17 passed**；guest 注入库及辅助程序仅依赖至 `GLIBC_2.17`，可在原 glibc 2.25 中加载。
+当前结果：6 项 ASan/UBSan 内容自检通过，Python 回归 **29 passed**；guest 注入库及辅助程序仅依赖至 `GLIBC_2.17`，可在原 glibc 2.25 中加载。
 
 `./start.sh shell --command 'uname -a'` 和 `./start.sh app --tap` 保留为内核/基线应用诊断入口；上面的 UI 工具启用本次已验收的完整 UI 服务与显示配置。需要自行编译 QEMU 时使用 [build-qemu.sh](build-qemu.sh)。
 
