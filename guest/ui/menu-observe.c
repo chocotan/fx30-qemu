@@ -223,6 +223,22 @@ void fx30_log_drive_state(void) {
              drive, speed, general, default_drive, default_speed);
     record("FX30_DRIVE_STATE ", text);
 }
+void fx30_log_video_state(void) {
+    if (!appfw_base) return;
+    typedef unsigned int (*get_u32)(void);
+    typedef unsigned long (*get_pointer)(void);
+    unsigned int format = ((get_u32)(appfw_base + 0x1de69f4UL))();
+    unsigned int rate = ((get_u32)(appfw_base + 0x1de727cUL))();
+    unsigned int quality60 = ((get_u32)(appfw_base + 0x1de763cUL))();
+    unsigned int quality24 = ((get_u32)(appfw_base + 0x1de76b4UL))();
+    unsigned int standard = *(volatile unsigned int *)((get_pointer)(appfw_base + 0x293dc78UL))();
+    unsigned int general = *(volatile unsigned int *)((get_pointer)(appfw_base + 0x293c9e4UL))();
+    unsigned int quality_gate = ((get_u32)(appfw_base + 0x1de4fe4UL))();
+    char text[224];
+    snprintf(text, sizeof text, "format=%u hs_rate=%u hs_quality60=%u hs_quality24=%u standard=%u general=%u quality_gate=%u source=original-current-getters",
+             format, rate, quality60, quality24, standard, general, quality_gate);
+    record("FX30_VIDEO_STATE ", text);
+}
 /* appFw calls iCrypt_HasPublicKey from sequence_boot::run but neither im.elf nor appFw lists
    libInfraCrypt.so in DT_NEEDED, so the dynamic linker fails the lazy lookup and kills the process
    ("symbol lookup error: ... undefined symbol: iCrypt_HasPublicKey"). The library ships in this

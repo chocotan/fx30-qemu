@@ -14,6 +14,7 @@
 /runtime/analysis/native-assets.json
 /runtime/analysis/ui-assets.json
 /runtime/analysis/appfw-burst/
+/runtime/analysis/appfw-hevc30/
 /runtime/analysis/ui-originals/
 /runtime/analysis/ui/
 /runtime/analysis/menu-root.rootfs/

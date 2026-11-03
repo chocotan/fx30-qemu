@@ -1,0 +1,26 @@
+{
+  "v2-ntsc-29-97-confirmed.png": {
+    "run": "20261104-031014-fx30-hevc30-v2-query-select",
+    "source": "after-15.png",
+    "sha256": "7c4d811e8f26a0d9fe141efb867bd505dccd75454fdf70b0e14cabda7f6abe7a",
+    "profile": "fx30-hevc30-menu-model-v2-query",
+    "output_sha256": "9c7ccc0e1484f7ce5de89ddd1dff8905c7934ceab97f0054ed8a5fdb5dd7b679",
+    "native_pixels_unmodified": true
+  },
+  "v2-ntsc-shooting.png": {
+    "run": "20261104-031408-fx30-hevc-v2-roundtrip",
+    "source": "after-23.png",
+    "sha256": "1ab5b65878c20c95be2115b2a5f4602b6b5038ad4cd7641a4e9e91c9a289acea",
+    "profile": "fx30-hevc30-menu-model-v2-query",
+    "output_sha256": "9c7ccc0e1484f7ce5de89ddd1dff8905c7934ceab97f0054ed8a5fdb5dd7b679",
+    "native_pixels_unmodified": true
+  },
+  "v2-ntsc-format-reentry.png": {
+    "run": "20261104-031408-fx30-hevc-v2-format-reentry",
+    "source": "after-28.png",
+    "sha256": "9a5356d075d2064a24bd1ee52e49888df77a583af5efc5ae60eafbda5cda9c59",
+    "profile": "fx30-hevc30-menu-model-v2-query",
+    "output_sha256": "9c7ccc0e1484f7ce5de89ddd1dff8905c7934ceab97f0054ed8a5fdb5dd7b679",
+    "native_pixels_unmodified": true
+  }
+}

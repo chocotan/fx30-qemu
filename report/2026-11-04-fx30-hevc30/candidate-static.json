@@ -1,0 +1,188 @@
+{
+  "profile": "fx30-hevc30-menu-model-v3-quality-route",
+  "source_sha256": "72d9136ff0ace1a10220f3da354fb61b1b8aa61236b62f5a42d5cbe4afb24883",
+  "output_sha256": "8f3960ef9d1171ca5f2bb5354db59dea6f8f76d807ea5b26598757f67509e50b",
+  "input_size": 79032104,
+  "output_size": 101963344,
+  "semantic_edit_count": 93,
+  "static_checks": {
+    "consumers": {
+      "component": "FX30 ordinary HS30/25 consumers",
+      "producer_count": 11,
+      "producers": [
+        "sequence_mode_transition",
+        "sequence_set_double_slot_settings",
+        "sequence_set_movie_format",
+        "sequence_set_proxy_setting",
+        "sequence_boot",
+        "sequence_set_movie_rec_param",
+        "sequence_set_audio_recording",
+        "sequence_set_external_mic_audio_format",
+        "sequence_set_embedded_lut",
+        "sequence_set_movie_rec_param_meta",
+        "sequence_set_eframing"
+      ],
+      "quality_outputs": {
+        "14": [
+          15,
+          1
+        ],
+        "17": [
+          13,
+          0
+        ],
+        "24": [
+          8,
+          0
+        ],
+        "27": [
+          5,
+          0
+        ]
+      },
+      "recording_verified": false,
+      "remote_new_hs_ids": {
+        "2": 4168,
+        "3": 4169
+      },
+      "remote_owner": 33,
+      "remote_stack_bytes": 112,
+      "runtime": "not started",
+      "status": "PASS",
+      "system_frequency": "unlocated; not patched",
+      "uncovered": [
+        "system-frequency callback",
+        "other producer shapes",
+        "shared query/encoder parameter matching",
+        "VM and recorded output"
+      ]
+    },
+    "exclusion": {
+      "inhibition_not_cleared": true,
+      "metadata_and_domains_unchanged": true,
+      "new_quality_normalization_islands": 1,
+      "quality_24_mapping": {
+        "14": 16
+      },
+      "quality_30_mapping": {
+        "16": 14,
+        "23": 24
+      },
+      "standard_normalization_rules_added": 4,
+      "status": "PASS"
+    },
+    "matching": {
+      "component": "FX30 ordinary HS30/25 shared query",
+      "encoder_matching_verified": false,
+      "old_rates": "original SUB, guards and tables retained",
+      "query_outputs": {
+        "14": [
+          140,
+          7,
+          37
+        ],
+        "17": [
+          100,
+          5,
+          12
+        ],
+        "24": [
+          50,
+          5,
+          14
+        ],
+        "27": [
+          30,
+          5,
+          41
+        ]
+      },
+      "query_patch_verified": true,
+      "rate_register": "original W22 preserved",
+      "recording_verified": false,
+      "runtime": "not started",
+      "status": "PASS"
+    },
+    "menu": {
+      "active_pointers_checked": 4198,
+      "capture_verified": false,
+      "exclusion_pid": 194,
+      "extra_ids": [
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        4170
+      ],
+      "inhibition_decl_offsets": [
+        11,
+        12
+      ],
+      "menu_rows": 8,
+      "menu_runtime_verified": false,
+      "model_pid": 924,
+      "new_ids": [
+        4168,
+        4169
+      ],
+      "old_rows_preserved": 6,
+      "owner": 33,
+      "primary_cache_bytes": 100104,
+      "quality_followup": 31808644,
+      "registry_capacity": 4171,
+      "reserved_ids": [
+        4166,
+        4167
+      ],
+      "status": "PASS"
+    },
+    "quality": {
+      "enter_parent_new_rates": 42,
+      "enter_parent_table": "0x3086a20",
+      "new_row_id": "0x104a",
+      "old_rate4_qualities": [
+        16,
+        17,
+        23,
+        24,
+        27
+      ],
+      "ordinary_new_qualities": [
+        14,
+        17,
+        24,
+        27
+      ],
+      "ordinary_new_rates": [
+        2,
+        3
+      ],
+      "producer_verification": "separate component",
+      "quality_models": [
+        14,
+        16,
+        17,
+        23,
+        24,
+        27,
+        30
+      ],
+      "registration_rows": {
+        "0x104a": 165678624,
+        "0xae": 165678776,
+        "0xaf": 165678928,
+        "0xb0": 165679080,
+        "0xb1": 165679232,
+        "0xb2": 165679384,
+        "0xb3": 165679536
+      },
+      "registry_verification": "parent-owned; not claimed here",
+      "runtime": "not started",
+      "status": "PASS"
+    }
+  },
+  "runtime_verified": false,
+  "recording_verified": false
+}

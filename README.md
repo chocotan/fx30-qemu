@@ -1,14 +1,58 @@
 # FX30 QEMU 运行时（ILME-FX30 6.01）
 
-在 Linux 电脑的隔离 QEMU 中启动 Sony FX30 6.01 原厂系统，显示原厂拍摄页面，并通过原输入回调操作 MENU。可选的七字节 `appFw.so` 补丁已支持在原 Drive Mode 列表选择连拍并设置四档速度。
+在 Linux 电脑的隔离 QEMU 中启动 Sony FX30 6.01 原厂系统，显示原厂拍摄页面，并通过原输入回调操作 MENU。实验 profile 已支持 **XAVC HS 4K 29.97p／25p**，也保留原 Drive Mode 的四档连拍速度设置。
 
-**最新验收（2026-11-04）：原 UI 可设置 Hi+、Hi、Mid、Lo，原 getter 分别读回 speed=0/1/2/3，拍摄页图标对应变化，退出重进保持本次会话的选择。** 拍摄页面、MENU 和原输入链已于 2026-11-02 通过验收。取景区域保持黑色，CMOS、拍照、录像和成片尚未验证；较长多轮菜单切换仍存在消息池等待。
+**最新验收（2026-11-04）：原 HS4K 菜单可确认29.97p／25p，帧率往返、格式重入与四档记录画质通过；原连拍菜单的Hi+、Hi、Mid、Lo也已验证。** 拍摄页面、MENU 和原输入链已于 2026-11-02 通过验收。取景区域保持黑色，CMOS、拍照、录像和成片尚未验证；较长多轮菜单切换仍存在消息池等待。
 
 | 原厂拍摄页面 | 按 MENU 后的原厂菜单 |
 |---|---|
 | ![FX30 拍摄页面](docs/images/fx30-shooting.png) | ![FX30 MENU](docs/images/fx30-menu.png) |
 
 两图来自同一次原固件运行的 QMP `screendump`。原 AP 绘制字体、图片和控件；菜单不是主机重新绘制的替代界面。截图摘要与输入/ramfb 消费记录见 [验收证据](validation/evidence/ui-acceptance.json)，原因与实现见 [技术报告](report/2026-11-02-fx30-qemu-bringup/README.md)。
+
+## XAVC HS 4K 30p／25p（2026-11-04）
+
+已补齐原HS4K菜单、画质、限制规则和下游参数转换。NTSC原界面显示 **29.97p（30000/1001）**，不是30.00p；PAL对应25p。同一派生库的8组原QEMU验收共426个按下/释放事件，原getter、原图和退出状态分别核对。
+
+| 原NTSC确认29.97p | 原画质列表 |
+|---|---|
+| ![FX30原HS29.97p确认](report/2026-11-04-fx30-hevc30/ntsc-29-97-confirmed.png) | ![FX30原HS30画质选项](report/2026-11-04-fx30-hevc30/ntsc-quality-list.png) |
+
+已通过29.97p→59.94p→29.97p、切走／重入HS4K、返回拍摄页和重新打开列表；新率可选 **140M 4:2:2 10bit、100M／50M／30M 4:2:0 10bit**。与旧23.98p切换时，原规则正确将140M转换为100M422，再切回恢复140M。PAL25p往返和140M也已通过。
+
+从自己的FX30 6.01官方资产准备环境后，从本目录执行：
+
+```bash
+bash tools/build-ui.sh
+FX30_HEVC30=1 FX30_NTSC=1 python3 tools/stage-ui.py
+python3 report/2026-11-04-fx30-hevc30/reproduce.py ntsc-roundtrip
+```
+
+原菜单路径：**MENU → 拍摄 → 画质/记录 → 记录方式 → XAVC HS 4K → 视频设置 → 记录帧速率 → 29.97p**。4:2:2 10bit的原播放兼容提示保留，按ENTER确认。PAL配套测试用`FX30_HEVC30=1 python3 tools/stage-ui.py`后运行`reproduce.py pal-roundtrip`。
+
+独立生成及完整逐字节验证派生应用：
+
+```bash
+python3 tools/patch-appfw-hevc30.py \
+  --input runtime/analysis/ui-originals/appFw.so \
+  --output runtime/analysis/appfw-hevc30/appFw.so \
+  --manifest runtime/analysis/appfw-hevc30/manifest.json --force
+python3 tools/patch-appfw-hevc30.py \
+  --input runtime/analysis/ui-originals/appFw.so \
+  --verify runtime/analysis/appfw-hevc30/appFw.so
+```
+
+原件保持不变；完整候选为101,963,344 B、93项语义修改，SHA-256：
+
+```text
+8f3960ef9d1171ca5f2bb5354db59dea6f8f76d807ea5b26598757f67509e50b
+```
+
+构建器检查固定原SHA、原字节/LOAD/BSS保护、新重定位与五组组件，原guard和动态禁止保留。复用A7C2的构建方法，FX30菜单身份、模型编号和地址独立核对。HEVC与连拍profile分别运行，不叠加到旧派生固件；恢复默认时重新执行不带实验开关的`tools/stage-ui.py`。
+
+**实际HEVC编码、持续帧率、音画同步和MP4成片未验收，`recording_verified=false`。** 已发现的冷启动kernel slab/shmem故障及较长多轮消息池等待保留为未解决环境问题，菜单通过不代表长期稳定或真机兼容。本成果不含固件、签名更新包或真机安装流程。
+
+[完整HEVC报告与全部证据](report/2026-11-04-fx30-hevc30/README.md) · [机器可读验收](report/2026-11-04-fx30-hevc30/evidence.json) · [实现](report/2026-11-04-fx30-hevc30/implementation.md) · [原失败与修复](report/2026-11-04-fx30-hevc30/problems.md)
 
 ## 原 UI 选择连拍速度（2026-11-04）
 
@@ -86,7 +130,7 @@ python3 tools/run-ui.py --seconds 25 --key ENTER --key MENU --name shooting-and-
 - `console.log`、`ui-log.txt`：原控制台、输入、资源和 ramfb 消费记录。
 - `ui-assets.json`：本次运行使用的 profile、派生文件与镜像摘要。
 
-`run-ui.py` 支持重复 `--key MENU/ENTER/UP/DOWN/LEFT/RIGHT`。每个按键都提交按下和释放，检查 guest 邮箱已被取走，并保存前后截图。邮箱消费不等于原 UI 已接受操作，需同时核对画面与原 getter。固件异常（含最后一次按键后发生的异常）、邮箱未消费或收尾诊断失败会保留失败证据，并返回非零。
+`run-ui.py` 支持重复 `--key MENU/ENTER/UP/DOWN/LEFT/RIGHT`。每个按键都提交按下和释放，检查 guest 邮箱已被取走，并保存前后截图。邮箱消费不等于原 UI 已接受操作，需同时核对画面与原 getter。运行前校验实际CPIO大小与SHA，拒绝与资源清单错配的镜像。固件异常（含最后一次按键后发生的异常）、邮箱未消费或收尾诊断失败会保留失败证据，并返回非零。
 
 首次 `prepare` 保存原始库到 `runtime/analysis/ui-originals/`；`stage-ui.py` 使用这些原库生成派生 UI 环境，无需研究用 `scratch/` 目录。`native-assets.json` 描述基线镜像，`ui-assets.json` 描述派生 UI 镜像及其 guest 文件摘要。UI 工具修改的都是生成树，原更新包保持只读。
 
@@ -99,6 +143,7 @@ python3 tools/run-ui.py --seconds 25 --key ENTER --key MENU --name shooting-and-
 | 原 AP/UI | `bootin.elf → im.elf → Application_System_Init → uxengine_init2` |
 | 拍摄页面 | 原 HD 50p、AF-C、曝光补偿、AWB 等叠加可见 |
 | MENU | 原帧率、ISO、AWB、PP11、XAVC S 等项目可见 |
+| HEVC30/25原菜单与参数 | HS4K29.97/25确认、帧率往返、格式重入和四档合法画质；实际编码/MP4未验收 |
 | 原列表选择连拍 | 原连拍菜单与提交可用；此前固定连拍版本已通过单张→连拍→单张 |
 | 四档连拍速度 | 七字节派生 `appFw.so`；Hi+/Hi/Mid/Lo 分别读回 speed=0/1/2/3，原图标、退出重进与同会话改速通过 |
 | 多轮菜单稳定性 | 未通过；较长操作后 AppFw 可等待 `vpool_alloc`，已保留失败记录 |
@@ -118,7 +163,7 @@ bash tools/test-ui.sh
 python3 -m pytest runtime/analysis/test_*.py -q
 ```
 
-当前结果：6 项 ASan/UBSan 内容自检通过，Python 回归 **29 passed**；guest 注入库及辅助程序仅依赖至 `GLIBC_2.17`，可在原 glibc 2.25 中加载。
+当前结果：6 项 ASan/UBSan 内容自检通过，Python 回归 **142 passed**（本机提供固定原件，无skip）；guest 注入库及辅助程序仅依赖至 `GLIBC_2.17`，可在原 glibc 2.25 中加载。公开checkout没有原固件时，相关私有原件集成测试会skip；可显式设置 `FX30_APPFW=/path/to/original/appFw.so APPFW_ORIGINAL=/path/to/original/appFw.so` 再运行完整回归。
 
 `./start.sh shell --command 'uname -a'` 和 `./start.sh app --tap` 保留为内核/基线应用诊断入口；上面的 UI 工具启用本次已验收的完整 UI 服务与显示配置。需要自行编译 QEMU 时使用 [build-qemu.sh](build-qemu.sh)。
 

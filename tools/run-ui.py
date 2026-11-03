@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run one bounded original-firmware UI acceptance attempt; retain its console and frame."""
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -16,18 +17,34 @@ p.add_argument('--smp',type=int,default=1)
 p.add_argument('--name',default='ui')
 p.add_argument('--key',action='append',default=[],choices=['MENU','ENTER','UP','DOWN','LEFT','RIGHT','SHUTTER','SHUTTER_HALF'])
 p.add_argument('--hold-ms',type=int,default=1000)
+p.add_argument('--settle-ms',type=int,default=2000,help='bounded delay after each original key press/release pair')
 p.add_argument('--burst-config',action='store_true',help='use the explicitly staged virtual BK4 burst configuration')
 p.add_argument('--appfw-burst',action='store_true',help='use the derived appFw native burst-menu profile')
+p.add_argument('--ntsc',action='store_true',help='require the independently staged FX30 NTSC seed')
+p.add_argument('--hevc30',action='store_true',help='require the derived native HEVC30/25 appFw profile')
 a=p.parse_args()
-if a.burst_config and a.appfw_burst: p.error('--burst-config and --appfw-burst are mutually exclusive')
+if sum((a.burst_config,a.appfw_burst,a.hevc30)) > 1:
+    p.error('select one of --burst-config, --appfw-burst or --hevc30')
 if not 50 <= a.hold_ms <= 5000: p.error('--hold-ms must be 50..5000')
+if not 100 <= a.settle_ms <= 5000: p.error('--settle-ms must be 100..5000')
 assets=json.loads((KIT/'ui-assets.json').read_text())
 staged=assets.get('burst_config',{}).get('enabled',False)
 if staged != a.burst_config:
     p.error('staging/run profile mismatch; run FX30_BURST_CONFIG=%d tools/stage-ui.py first' % a.burst_config)
+if assets.get('ntsc_seed',{}).get('enabled',False) != a.ntsc:
+    p.error('staging/run NTSC mismatch; run FX30_NTSC=%d tools/stage-ui.py first' % a.ntsc)
 appfw_staged=assets.get('appfw_burst',{}).get('enabled',False)
 if appfw_staged != a.appfw_burst:
     p.error('staging/run appFw profile mismatch; run FX30_APPFW_BURST=%d tools/stage-ui.py first' % a.appfw_burst)
+if assets.get('appfw_hevc30',{}).get('enabled',False) != a.hevc30:
+    p.error('staging/run HEVC mismatch; run FX30_HEVC30=%d tools/stage-ui.py first' % a.hevc30)
+cpio=KIT/'ui.cpio'
+if cpio.stat().st_size != assets['cpio']['size']:
+    p.error('staged CPIO size differs from ui-assets.json; restage before running')
+with cpio.open('rb') as stream:
+    digest=hashlib.file_digest(stream,'sha256').hexdigest()
+if digest != assets['cpio']['sha256']:
+    p.error('staged CPIO SHA-256 differs from ui-assets.json; restage before running')
 run=KIT/'menu-runs'/(time.strftime('%Y%m%d-%H%M%S-')+a.name)
 with Guest(run, KIT/'ui.cpio', smp=a.smp,extra_cmdline='fx30.run=1 memrsv=0x00020000@0x41d000000:uc fullsystem.sound-owner=1 memrsv=0x00500000@0x41e100000:uc memrsv=0x00160000@0x41c000000:uc fullsystem.pin-control-memory=1 memrsv=0x00002000@0x500000000:uc') as vm:
     (run/'ui-assets.json').write_text(json.dumps(assets,indent=2,sort_keys=True)+'\n')
@@ -60,7 +77,7 @@ with Guest(run, KIT/'ui.cpio', smp=a.smp,extra_cmdline='fx30.run=1 memrsv=0x0002
                 input_failure=True
                 print('INPUT_MAILBOX_NOT_CONSUMED',key,status,flush=True)
                 break
-        time.sleep(2)
+        time.sleep(a.settle_ms/1000)
         vm.screendump(run/('after-%02d.ppm'%index))
         ppm_to_png(run/('after-%02d.ppm'%index),run/('after-%02d.png'%index))
         if input_failure: break

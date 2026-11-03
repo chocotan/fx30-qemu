@@ -16,6 +16,8 @@
 
 `tools/patch-appfw-burst.py` 的候选表、产品列及 Drive 逐值产品支持来自对 FX30 6.01 原 `appFw.so` 的独立 ELF/重定位/消费者分析，与上述 BK4 配置路线分开。仅交付补丁工具与证据；派生 Sony 库由读者用自己的原件在本地生成。补丁校验固定原件身份，并以精确字节白名单启用原连拍行、四档速度子项与产品支持，保留原菜单提交和运行时排除逻辑；具体偏移与派生身份见对应版本的报告。
 
+HEVC30/25 的 `tools/fx30_elf.py` 和 `tools/fx30_elf_edits.py` 复用并适配 [chocotan/a7c2-re](https://github.com/chocotan/a7c2-re) 中 `report/2026-11-01-hevc30-ntsc-retest/source/implementation/development/` 的通用 ELF 追加与语义接线工具，许可为同作者 MIT（见本仓库 LICENSE）。保留段映射、BSS、活动 RELA 和原字节保护，去掉 A7C2 专属发布入口；FX30 原 SHA、菜单身份、模型编号、帧率/画质与消费者均重新从 FX30 6.01 原件核对，不使用 A7C2 的固件地址。原 NTSC/PAL 设置使用 FX30 自身的 BK4 属性表和原 `backup_get_ntsc_pal` 消费链，未导入真机私有配置。
+
 ## `runtime/sources/` 里的预编译产物
 
 `runtime/sources/qemu-11.1.2/build-sony-ui/qemu-system-aarch64`、`qemu-tools/usr/lib/libfdt.so.1`

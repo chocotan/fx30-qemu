@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "runs": [
+    {
+      "directory": "runtime/analysis/menu-runs/20261104-030025-fx30-hevc30-first-select",
+      "finding": "startup-kernel-slab-bug",
+      "hevc30_selected": false,
+      "whole_attempt_passed": false,
+      "console_sha256": "31e310c2d082aa4ed412a0b066aa82d622e7f4743d9820634ad0410c22a8d90c",
+      "appfw_sha256": "ae2fa216491d12cbcb5d0568f2e801b579441ef20fd14638e6f45b6232150433"
+    },
+    {
+      "directory": "runtime/analysis/menu-runs/20261104-030258-fx30-hevc-layout-only",
+      "finding": "layout-control-shmem-exit-fault",
+      "hevc30_selected": false,
+      "whole_attempt_passed": false,
+      "console_sha256": "c3cc2138d1e295145c2c5f8e75ceb6b6a921fdd1005bde44ce7c1e741645bc24"
+    },
+    {
+      "directory": "runtime/analysis/menu-runs/20261104-030412-fx30-hevc30-native-select-retry",
+      "finding": "raw2-shared-query-assert-7972",
+      "hevc30_selected": false,
+      "whole_attempt_passed": false,
+      "console_sha256": "8fa7ea94c8e9bb75d463fa5a503d497734eedea90c862b994394af61a39bfcd9",
+      "ui_log_sha256": "a05eada17caefbb9bfcf03cedaa995a4e9c84d95935938fcd96ae035c0f9a40a",
+      "appfw_sha256": "ae2fa216491d12cbcb5d0568f2e801b579441ef20fd14638e6f45b6232150433"
+    },
+    {
+      "directory": "runtime/analysis/menu-runs/20261104-031408-fx30-hevc-v2-quality140",
+      "finding": "quality-parent-route-fallback",
+      "hevc30_selected": true,
+      "whole_attempt_passed": false,
+      "console_sha256": "0e0b5c19f56f7d645fda489a835a758f708541700091930f765b3e33ec57ac19",
+      "ui_log_sha256": "4f50e29f9274ad5994ab12ba31aab5c3425d2b817078ec931c7cec70f9bee3df",
+      "appfw_sha256": "9c7ccc0e1484f7ce5de89ddd1dff8905c7934ceab97f0054ed8a5fdb5dd7b679"
+    }
+  ],
+  "recording_verified": false
+}

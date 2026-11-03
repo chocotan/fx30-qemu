@@ -204,6 +204,13 @@ int fx30_input_submit(uint32_t code, uint32_t status) {
         if (code == 0x1ab && status == 1) (void)fx30_drive_mode_request_still();
     }
 #endif
+#ifndef FX30_INPUT_SELFTEST
+    const char *video = getenv("FX30_VIDEO_OBSERVE");
+    if (video && !strcmp(video, "1")) {
+        extern void fx30_log_video_state(void);
+        fx30_log_video_state();
+    }
+#endif
     fprintf(stderr, "FX30_INPUT_CALLBACK_RETURNED id=%d raw=%#x status=%u\n", id, code, status);
     return 0;
 }

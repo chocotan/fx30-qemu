@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT/'runtime/analysis'
 sys.path.insert(0, str(KIT))
 from fx30_import import build_cpio, sha256_file
+from fx30_session import setup_commands
+from fx30_ntsc import make_ntsc_backup
 
 root = KIT/'menu-root'
 spec=importlib.util.spec_from_file_location('fx30_burst_config', ROOT/'tools/fx30-burst-config.py')
@@ -19,20 +21,34 @@ burst_module=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(burst_module)
 burst_enabled=os.environ.get('FX30_BURST_CONFIG') == '1'
 burst_audit={'enabled':burst_enabled}
+ntsc_enabled=os.environ.get('FX30_NTSC') == '1'
+ntsc_audit={'enabled':ntsc_enabled}
+if burst_enabled and ntsc_enabled:
+    raise ValueError('FX30_BURST_CONFIG and FX30_NTSC seed overrides are mutually exclusive')
 appfw_enabled=os.environ.get('FX30_APPFW_BURST') == '1'
-if burst_enabled and appfw_enabled:
-    raise ValueError('FX30_BURST_CONFIG and FX30_APPFW_BURST are mutually exclusive')
+hevc_enabled=os.environ.get('FX30_HEVC30') == '1'
+if sum((burst_enabled, appfw_enabled, hevc_enabled)) > 1:
+    raise ValueError('select one of FX30_BURST_CONFIG, FX30_APPFW_BURST or FX30_HEVC30')
 spec=importlib.util.spec_from_file_location('patch_appfw_burst', ROOT/'tools/patch-appfw-burst.py')
 appfw_module=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(appfw_module)
 appfw_audit={'enabled':appfw_enabled}
+hevc_audit={'enabled':hevc_enabled}
 appfw_target=root/'usr/lib/appFw.so'
 original_appfw=KIT/'ui-originals/appFw.so'
 if not original_appfw.exists():
     if sha256_file(appfw_target) != appfw_module.APPFW_SHA256:
         raise ValueError('no pristine appFw.so in ui-originals')
     shutil.copy2(appfw_target,original_appfw)
-derived_appfw=KIT/'appfw-burst/appFw.so'
+derived_appfw=KIT/('appfw-hevc30' if hevc_enabled else 'appfw-burst')/'appFw.so'
+hevc_manifest=derived_appfw.parent/'manifest.json'
+if hevc_enabled:
+    if hevc_manifest.is_symlink():
+        raise ValueError('refusing a symlink HEVC manifest')
+    for protected in (original_appfw, derived_appfw, appfw_target):
+        if hevc_manifest.resolve() == protected.resolve() or (
+                hevc_manifest.exists() and protected.exists() and hevc_manifest.samefile(protected)):
+            raise ValueError('HEVC manifest aliases firmware')
 if sha256_file(original_appfw) != appfw_module.APPFW_SHA256:
     raise ValueError('pristine appFw.so identity mismatch')
 for output_path in (derived_appfw, appfw_target):
@@ -47,7 +63,18 @@ if appfw_enabled:
     if derived_appfw.read_bytes() != patched:
         raise ValueError('derived appFw.so readback mismatch')
     appfw_audit['enabled']=True
-appfw_source=derived_appfw if appfw_enabled else original_appfw
+if hevc_enabled:
+    spec=importlib.util.spec_from_file_location('patch_appfw_hevc30', ROOT/'tools/patch-appfw-hevc30.py')
+    hevc_module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hevc_module)
+    patched,hevc_audit=hevc_module.patch_bytes(original_appfw.read_bytes())
+    derived_appfw.parent.mkdir(exist_ok=True)
+    derived_appfw.write_bytes(patched)
+    if derived_appfw.read_bytes() != patched:
+        raise ValueError('derived HEVC appFw.so readback mismatch')
+    hevc_audit['enabled']=True
+    hevc_manifest.write_text(json.dumps(hevc_audit,indent=2,sort_keys=True)+'\n')
+appfw_source=derived_appfw if appfw_enabled or hevc_enabled else original_appfw
 appfw_target.chmod(0o755)
 shutil.copy2(appfw_source,appfw_target)
 appfw_target.chmod(0o555)
@@ -82,8 +109,7 @@ if not card.exists():
     subprocess.run(['mkfs.fat','-F','16','-s','4','-S','512','-i','F0300601',str(card)],check=True)
 subprocess.run(['fsck.fat','-n',str(card)],check=True,capture_output=True)
 
-prefix = (root/'simulation/session.sh').read_text().split('echo FX30_SESSION_MODULES_DONE')[0]
-prefix = prefix[prefix.index('#!/bin/busybox sh'):]
+prefix = '\n'.join(['#!/bin/busybox sh', 'echo FX30_SESSION_START', *setup_commands()]) + '\n'
 burst_image=root/'simulation/Backup-burst.bin'
 if burst_enabled:
     patched,burst_audit=burst_module.make_burst_backup(
@@ -96,6 +122,17 @@ if burst_enabled:
     assert prefix != before, 'original backup module load was not found'
 elif burst_image.exists():
     burst_image.unlink()
+ntsc_image=root/'simulation/Backup-ntsc.bin'
+if ntsc_enabled:
+    patched,ntsc_audit=make_ntsc_backup((root/'seed-setting/Backup.bin').read_bytes())
+    ntsc_image.write_bytes(patched)
+    if ntsc_image.read_bytes() != patched:
+        raise ValueError('NTSC seed readback mismatch')
+    ntsc_audit['enabled']=True
+    prefix=prefix.replace('insmod /usr/kmod/backup.ko',
+        'cp /simulation/Backup-ntsc.bin /setting/Backup.bin\necho FX30_VIRTUAL_NTSC_READY\ninsmod /usr/kmod/backup.ko',1)
+elif ntsc_image.exists():
+    ntsc_image.unlink()
 prefix = prefix.replace('LD_PRELOAD= /simulation/seed-power-on\n','')
 prefix = prefix.replace('insmod /usr/kmod/upm.ko', 'LD_PRELOAD= /simulation/seed-power-on\ninsmod /usr/kmod/upm.ko')
 # This file is generated; originals and BODYDATA remain read-only inputs.
@@ -146,6 +183,9 @@ if burst_enabled:
     settings += '(sleep 8; /simulation/backup-dump 0x02cf013b 1; /simulation/backup-dump 0x02cf02ae 1) &\n'
 if appfw_enabled:
     settings=settings.replace('export LD_PRELOAD=', 'export FX30_NATIVE_STILL=1\nexport LD_PRELOAD=', 1)
+if ntsc_enabled or hevc_enabled:
+    settings=settings.replace('export LD_PRELOAD=', 'export FX30_VIDEO_OBSERVE=1\nexport LD_PRELOAD=', 1)
+    settings += '(sleep 8; /simulation/backup-dump 0x010704fd 1) &\n'
 # OSAL module threads use the camera cpuset names while they are created.
 cpuset=settings[settings.index('mount -t cgroup'):settings.index('/simulation/seed-date-clock')]
 settings=settings.replace(cpuset,'')
@@ -170,14 +210,18 @@ manifest={'schema':1,'model':'0x11030082','version':'6.01',
           'source_libimdb_sha256':audit['input_sha256'],'libimdb_sha256':audit['output_sha256'],
           'services_masked':audit['services'],'restored_libs':['libUsbBusPower.so'],
           'burst_config':burst_audit,
+          'ntsc_seed':ntsc_audit,
           'appfw_burst':appfw_audit,
+          'appfw_hevc30':hevc_audit,
           'cpio':{'path':output.name,'size':size,'sha256':sha256_file(output)},
           'guest_files':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
                          for p in [root/'cp/SysSound.bin',target,usb_target,*sorted((root/'simulation').glob('*.so')),
                                    *[root/'simulation'/n for n in ('system-sound-owner','ramfb-viewer','session.sh')]]}}
 if burst_enabled:
     manifest['guest_files']['simulation/Backup-burst.bin']=sha256_file(burst_image)
-if appfw_enabled:
+if ntsc_enabled:
+    manifest['guest_files']['simulation/Backup-ntsc.bin']=sha256_file(ntsc_image)
+if appfw_enabled or hevc_enabled:
     manifest['guest_files']['usr/lib/appFw.so']=sha256_file(appfw_target)
 (KIT/'ui-assets.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
 print('UI_CPIO',size)
