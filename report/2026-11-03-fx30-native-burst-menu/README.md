@@ -1,5 +1,7 @@
 # FX30 6.01 原生连拍菜单与状态验证
 
+**后续成果（2026-11-04）：** 原 UI 已支持 Hi+/Hi/Mid/Lo 四档速度设置，见[四档速度报告与截图](../2026-11-04-fx30-burst-speed/README.md)。本文保留固定连拍 v4 和早期 BK4 对照证据，不把新版本结果倒填为旧版本通过。当前补丁工具生成七字节速度版本；复核本文旧两字节实现请使用提交 `0d09d9ca931076c18dada55833aba38d289c6328`。
+
 日期：2026-11-03；`flavor=null`。[派生 appFw.so 方案](appfw-selection.md) · [早期 BK4 方案](implementation.md) · [范围与授权](scope.md) · [机器可读证据](evidence.json)。
 
 ## 最新结果：派生 appFw.so 支持原列表选择连拍

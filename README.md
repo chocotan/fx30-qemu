@@ -1,8 +1,8 @@
 # FX30 QEMU 运行时（ILME-FX30 6.01）
 
-在 Linux 电脑的隔离 QEMU 中启动 Sony FX30 6.01 原厂系统，显示原厂拍摄页面，并通过原输入回调操作 MENU。可选的两字节 `appFw.so` 补丁已支持在原 Drive Mode 列表选择连拍。
+在 Linux 电脑的隔离 QEMU 中启动 Sony FX30 6.01 原厂系统，显示原厂拍摄页面，并通过原输入回调操作 MENU。可选的七字节 `appFw.so` 补丁已支持在原 Drive Mode 列表选择连拍并设置四档速度。
 
-**最新验收（2026-11-03）：原菜单单张→连拍→单张，原 getter 读回 Drive=0→1→0，拍摄页同步显示或移除 HI+。** 拍摄页面、MENU 和原输入链已于 2026-11-02 通过验收。取景区域保持黑色，CMOS、拍照、录像和成片尚未验证；较长多轮菜单切换仍存在消息池等待。
+**最新验收（2026-11-04）：原 UI 可设置 Hi+、Hi、Mid、Lo，原 getter 分别读回 speed=0/1/2/3，拍摄页图标对应变化，退出重进保持本次会话的选择。** 拍摄页面、MENU 和原输入链已于 2026-11-02 通过验收。取景区域保持黑色，CMOS、拍照、录像和成片尚未验证；较长多轮菜单切换仍存在消息池等待。
 
 | 原厂拍摄页面 | 按 MENU 后的原厂菜单 |
 |---|---|
@@ -10,22 +10,24 @@
 
 两图来自同一次原固件运行的 QMP `screendump`。原 AP 绘制字体、图片和控件；菜单不是主机重新绘制的替代界面。截图摘要与输入/ramfb 消费记录见 [验收证据](validation/evidence/ui-acceptance.json)，原因与实现见 [技术报告](report/2026-11-02-fx30-qemu-bringup/README.md)。
 
-## 原厂列表选择连拍（2026-11-03）
+## 原 UI 选择连拍速度（2026-11-04）
 
-派生 `appFw.so` 在原 Drive Mode 列表显示 **連続撮影**，ENTER 后由原菜单提交，原加锁当前值 getter 读到 `drive=1 / speed=0 / general=still(0)`，退出菜单后的拍摄页显示 **HI+**。再次进入列表选择 **1枚撮影**，菜单和 getter 均回到单张，HI+ 随之移除。完整单轮共 40 个按下/释放事件全部消费，工具返回 0。
+进入原 **Drive Mode → 连拍**，用 **LEFT/RIGHT** 选择 **Hi+ / Hi / Mid / Lo**，按 **ENTER** 确认。四档的原加锁当前速度 getter 分别读到 **0 / 1 / 2 / 3**，Drive 保持 1，拍摄页显示对应 HI+/HI/MID/LO 图标。四个独立 QEMU 会话、共 **154 个按下/释放事件**通过；四档均验证退出重进，另验证了同会话 Hi+→Hi 修改。
 
-补丁仅改 **2 字节**，保留原图标、文字、提交命令、有效性回调和运行时排除引擎：
+补丁仅改 **7 个数据字节**，保留原图标、文字、提交命令、有效性回调和运行时排除引擎：
 
 | `appFw.so` 文件偏移 | 修改 | 用途 |
 |---|---|---|
 | `0x37a963c` | `00 → 01` | 允许 Drive=1 的产品能力检查 |
-| `0x4315e4a` | `00 → 01` | 显示 FX30 产品列 7 的原固定连拍项 |
+| `0x37e0cd4` | `00 → 01` | 允许原速度参数 `0x666` |
+| `0x4315db2` | `00 → 01` | 显示原带四档速度的连拍项 |
+| `0x4373295 / 0x43732e5 / 0x4373335 / 0x4373385` | 各 `00 → 01` | 显示四条速度子项的 FX30 产品列 |
 
-| 原 Drive Mode 列表：连拍可选择 | 原菜单确认后的拍摄页 |
+| 原速度菜单：选择 Mid，四档可见 | 原拍摄页显示 MID |
 |---|---|
-| ![FX30 原列表中的連続撮影](report/2026-11-03-fx30-native-burst-menu/selectable-list.png) | ![原菜单选择后拍摄页显示 HI+](report/2026-11-03-fx30-native-burst-menu/selected-shooting.png) |
+| ![原四档速度菜单选择Mid](report/2026-11-04-fx30-burst-speed/menu-mid.png) | ![原拍摄页显示MID](report/2026-11-04-fx30-burst-speed/shooting-mid.png) |
 
-按下文先准备官方资产，再从本目录复现已通过的完整单轮：
+按下文先准备官方资产，再从本目录选择 **Mid** 并退出重进：
 
 ```bash
 bash tools/build-ui.sh
@@ -33,17 +35,17 @@ FX30_APPFW_BURST=1 python3 tools/stage-ui.py
 python3 tools/run-ui.py --appfw-burst --seconds 25 --hold-ms 300 \
   --key ENTER --key MENU --key LEFT --key DOWN --key RIGHT \
   --key LEFT --key DOWN --key DOWN --key DOWN --key DOWN \
-  --key RIGHT --key ENTER --key DOWN --key ENTER --key MENU \
-  --key MENU --key ENTER --key UP --key ENTER --key MENU \
-  --name fx30-appfw-two-byte-single-roundtrip
+  --key RIGHT --key ENTER --key DOWN \
+  --key RIGHT --key RIGHT --key ENTER --key MENU --key MENU --key ENTER \
+  --name fx30-speed-mid
 ```
 
-该序列从默认日语种子状态开始：取消首设提示→进入 Drive Mode→选择連続撮影→退出并重进→选择1枚撮影。每步保存截图；`after-12.png` 为连拍候选，`after-13.png` 为确认后的菜单，`after-14.png` 为 HI+ 拍摄页，`after-18.png` 为切回单张后的菜单。
+该序列从默认日语种子状态开始：取消首设提示→进入 Drive Mode→高亮連続撮影→RIGHT 两次选择 Mid→ENTER→返回拍摄页→重进速度菜单。高亮连拍后的 RIGHT 次数为 0/1/2/3 时，分别选择 Hi+/Hi/Mid/Lo。每步保存截图；本例 `after-16.png` 为 MID 拍摄页，`after-18.png` 为重进后仍选中 Mid 的原菜单。
 
 本 profile 不注入派生 BK4，不强制 Drive setter；QEMU 的原 still 模式事务桥用于进入 still，已在 still 时跳过重复事务。原件保持只读，派生库位于 `runtime/analysis/appfw-burst/appFw.so`，大小为 79,032,104 B，SHA-256：
 
 ```text
-e352e4c5fcf3d76dfcadc82b7568782d550b549f0562e493be3edda25fe8d2e3
+ab0333be5f3b467ea80ed0b6eb1aa635b7103a10f5c18710941e5a2ff8b79886
 ```
 
 只生成派生库与补丁审计清单时执行：
@@ -57,9 +59,9 @@ python3 tools/patch-appfw-burst.py \
 
 工具校验原件完整 SHA 和布局，拒绝原地覆盖及指向原件的输出别名，并读回校验派生文件。恢复默认 UI 时重新执行 `python3 tools/stage-ui.py`，运行时不带 `--appfw-burst`；实验 staging 与运行开关不匹配会被拒绝。
 
-**已知限制：** 较长多轮切换仍可在 `vpool_alloc` 处阻塞，扩展稳定性未通过，原因尚未闭合，见[消息池问题记录](docs/analysis/menu-vpool-wait.md)。固定连拍使用原当前速度值 0（HI+），没有启用四档速度子列表；跨启动设置持久化、CMOS、实际连续拍摄、编码和成片未验收，`capture_verified=false`。本成果不包含可刷写的签名升级包。
+**已知限制：** 较长多轮切换仍可在 `vpool_alloc` 处阻塞，扩展稳定性未通过，原因尚未闭合，见[消息池问题记录](docs/analysis/menu-vpool-wait.md)。本次验收的是速度参数和原图标的实际设置；实际每秒张数、跨启动设置持久化、CMOS、连续拍摄、编码和成片未验收，`capture_verified=false`。本成果不包含可刷写的签名升级包。
 
-[派生 ELF 方案与复现证据](report/2026-11-03-fx30-native-burst-menu/appfw-selection.md) · [机器可读验收](report/2026-11-03-fx30-native-burst-menu/evidence.json) · [早期 BK4 对照与失败记录](report/2026-11-03-fx30-native-burst-menu/README.md)
+[四档速度报告与全部原图](report/2026-11-04-fx30-burst-speed/README.md) · [机器可读验收](report/2026-11-04-fx30-burst-speed/evidence.json) · [原速度表及支持规则](docs/analysis/native-burst-speed-binary.md) · [此前固定连拍与 BK4 对照](report/2026-11-03-fx30-native-burst-menu/README.md)
 
 ## 复现拍摄页面和菜单
 
@@ -97,7 +99,8 @@ python3 tools/run-ui.py --seconds 25 --key ENTER --key MENU --name shooting-and-
 | 原 AP/UI | `bootin.elf → im.elf → Application_System_Init → uxengine_init2` |
 | 拍摄页面 | 原 HD 50p、AF-C、曝光补偿、AWB 等叠加可见 |
 | MENU | 原帧率、ISO、AWB、PP11、XAVC S 等项目可见 |
-| 原列表选择连拍 | 两字节派生 `appFw.so`；单张→连拍→单张、退出重进及原 getter 0→1→0 已通过 |
+| 原列表选择连拍 | 原连拍菜单与提交可用；此前固定连拍版本已通过单张→连拍→单张 |
+| 四档连拍速度 | 七字节派生 `appFw.so`；Hi+/Hi/Mid/Lo 分别读回 speed=0/1/2/3，原图标、退出重进与同会话改速通过 |
 | 多轮菜单稳定性 | 未通过；较长操作后 AppFw 可等待 `vpool_alloc`，已保留失败记录 |
 | 输入 | 原 InfraInput callback → 原 AP `0x005503e0` 队列；确认和 MENU 实际改变画面 |
 | 显示 | 原 GPE 请求实际写像素，OSD 在原 bitmap 锁保护下读当前像素，ramfb 消费后 QMP 截图 |

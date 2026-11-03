@@ -1,0 +1,707 @@
+{
+  "schema": 1,
+  "date": "2026-11-04",
+  "model": "ILME-FX30",
+  "firmware_version": "6.01",
+  "profile": "appfw-native-burst-menu-v7-seven-byte-speed",
+  "source_sha256": "72d9136ff0ace1a10220f3da354fb61b1b8aa61236b62f5a42d5cbe4afb24883",
+  "output_sha256": "ab0333be5f3b467ea80ed0b6eb1aa635b7103a10f5c18710941e5a2ff8b79886",
+  "source_modified": false,
+  "file_size": 79032104,
+  "patches": [
+    {
+      "file_offset": "0x37a963c",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "file_offset": "0x37e0cd4",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "file_offset": "0x4315db2",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "file_offset": "0x4373295",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "file_offset": "0x43732e5",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "file_offset": "0x4373335",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "file_offset": "0x4373385",
+      "before": 0,
+      "after": 1
+    }
+  ],
+  "speed_values": {
+    "0": "Hi+",
+    "1": "Hi",
+    "2": "Mid",
+    "3": "Lo"
+  },
+  "original_getter_rva": "0x1e25684",
+  "runtime_exclusion_preserved": true,
+  "forced_drive_or_speed_setter": false,
+  "inhibition_clear_used": false,
+  "bk4_injection_enabled": false,
+  "goal": {
+    "native_four_speed_ui_verified": true,
+    "four_selections_and_getters_verified": true,
+    "four_shooting_icons_verified": true,
+    "same_session_reentry_verified": true,
+    "same_session_hi_plus_to_hi_verified": true,
+    "capture_verified": false,
+    "actual_capture_fps_verified": false,
+    "cross_boot_persistence_verified": false,
+    "extended_multi_round_stability_verified": false
+  },
+  "tests": {
+    "python_pytest": "29 passed",
+    "guest_source_changed": false,
+    "existing_asan_ubsan_selftests": "6 previously passed; guest unchanged",
+    "maximum_glibc_symbol_version": "2.17",
+    "qemu_runs_passed": 4,
+    "input_events_consumed": 154
+  },
+  "runs": [
+    {
+      "target_speed": 0,
+      "target_label": "Hi+",
+      "directory": "runtime/analysis/menu-runs/20261104-015321-fx30-speed-v7-value-0",
+      "exit_code": 0,
+      "keys": [
+        "ENTER",
+        "MENU",
+        "LEFT",
+        "DOWN",
+        "RIGHT",
+        "LEFT",
+        "DOWN",
+        "DOWN",
+        "DOWN",
+        "DOWN",
+        "RIGHT",
+        "ENTER",
+        "DOWN",
+        "ENTER",
+        "MENU",
+        "MENU",
+        "ENTER",
+        "RIGHT",
+        "ENTER",
+        "MENU"
+      ],
+      "input_events_consumed": 40,
+      "input_request_results": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current_getter_readbacks": 40,
+      "callback_label_occurrences": 39,
+      "drive_speed_general_transitions": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "final_drive_speed_general": [
+        1,
+        1,
+        0
+      ],
+      "target_drive_speed_general_observed": [
+        1,
+        0,
+        0
+      ],
+      "selection_verified": true,
+      "shooting_icon_verified": true,
+      "reentry_verified": true,
+      "same_session_hi_plus_to_hi_verified": true,
+      "ui_log_sha256": "434bb654422ac8292ec58c689b189fdbb330c7f6e460c63f6fd10e113162c396",
+      "console_sha256": "917a20f4f78664312fd00cbe5c012914b13b8ebca8ff71d48f0fb085efd8e60b",
+      "cpio": {
+        "path": "ui.cpio",
+        "sha256": "9da21593250ed265cbf5df536daeecd91f8bcff3208609e52af76d91c9641b9e",
+        "size": 743643648
+      },
+      "preload_sha256": "b83ea63210bd44002b6e87bcaac2257184e40cab8bb999c4227931340f5e9170",
+      "session_sha256": "c4034ebcdac2caab9121809c32f01395eabed0c9659c34ad10f1f6189f862185",
+      "images": {
+        "menu-hi-plus.png": {
+          "source": "after-16.png",
+          "width": 640,
+          "height": 480,
+          "rgb_colors": 95,
+          "sha256": "10da2db2b294c7d8a76945b1d1da17bf2199f743af86c8cde51f14f094dacc31",
+          "overlay_or_host_text_added": false
+        },
+        "shooting-hi-plus.png": {
+          "source": "after-14.png",
+          "width": 640,
+          "height": 480,
+          "rgb_colors": 100,
+          "sha256": "889e422638572589fb5dc72d510b5ca5d9cab797f9fe6b06028f1a165a38e850",
+          "overlay_or_host_text_added": false
+        },
+        "same-session-hi.png": {
+          "source": "after-19.png",
+          "width": 640,
+          "height": 480,
+          "rgb_colors": 100,
+          "sha256": "e9d6f189eb6fb1c85d184deea7b3c571ee4eeb1549f386711df620e94f2e600f",
+          "overlay_or_host_text_added": false
+        }
+      }
+    },
+    {
+      "target_speed": 1,
+      "target_label": "Hi",
+      "directory": "runtime/analysis/menu-runs/20261104-015321-fx30-speed-v7-value-1",
+      "exit_code": 0,
+      "keys": [
+        "ENTER",
+        "MENU",
+        "LEFT",
+        "DOWN",
+        "RIGHT",
+        "LEFT",
+        "DOWN",
+        "DOWN",
+        "DOWN",
+        "DOWN",
+        "RIGHT",
+        "ENTER",
+        "DOWN",
+        "RIGHT",
+        "ENTER",
+        "MENU",
+        "MENU",
+        "ENTER"
+      ],
+      "input_events_consumed": 36,
+      "input_request_results": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current_getter_readbacks": 36,
+      "callback_label_occurrences": 35,
+      "drive_speed_general_transitions": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "final_drive_speed_general": [
+        1,
+        1,
+        0
+      ],
+      "target_drive_speed_general_observed": [
+        1,
+        1,
+        0
+      ],
+      "selection_verified": true,
+      "shooting_icon_verified": true,
+      "reentry_verified": true,
+      "same_session_hi_plus_to_hi_verified": false,
+      "ui_log_sha256": "00b9a168b2e0993c8d2fce39c3d44c4faacb615ca0254eee1f12cfa236a39adb",
+      "console_sha256": "baecdbb671e1030eb7882fd013ee544533d8a4d37df6ae19ac8b598fa9d62261",
+      "cpio": {
+        "path": "ui.cpio",
+        "sha256": "9da21593250ed265cbf5df536daeecd91f8bcff3208609e52af76d91c9641b9e",
+        "size": 743643648
+      },
+      "preload_sha256": "b83ea63210bd44002b6e87bcaac2257184e40cab8bb999c4227931340f5e9170",
+      "session_sha256": "c4034ebcdac2caab9121809c32f01395eabed0c9659c34ad10f1f6189f862185",
+      "images": {
+        "menu-hi.png": {
+          "source": "after-17.png",
+          "width": 640,
+          "height": 480,
+          "rgb_colors": 107,
+          "sha256": "bc6b9d77754fa4d83daedc2e5d3cd585d29a609ff0d4c052da0688bdc6d74cb9",
+          "overlay_or_host_text_added": false
+        },
+        "shooting-hi.png": {
+          "source": "after-15.png",
+          "width": 640,
+          "height": 480,
+          "rgb_colors": 100,
+          "sha256": "e9d6f189eb6fb1c85d184deea7b3c571ee4eeb1549f386711df620e94f2e600f",
+          "overlay_or_host_text_added": false
+        }
+      }
+    },
+    {
+      "target_speed": 2,
+      "target_label": "Mid",
+      "directory": "runtime/analysis/menu-runs/20261104-015321-fx30-speed-v7-value-2",
+      "exit_code": 0,
+      "keys": [
+        "ENTER",
+        "MENU",
+        "LEFT",
+        "DOWN",
+        "RIGHT",
+        "LEFT",
+        "DOWN",
+        "DOWN",
+        "DOWN",
+        "DOWN",
+        "RIGHT",
+        "ENTER",
+        "DOWN",
+        "RIGHT",
+        "RIGHT",
+        "ENTER",
+        "MENU",
+        "MENU",
+        "ENTER"
+      ],
+      "input_events_consumed": 38,
+      "input_request_results": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current_getter_readbacks": 37,
+      "callback_label_occurrences": 38,
+      "drive_speed_general_transitions": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      "final_drive_speed_general": [
+        1,
+        2,
+        0
+      ],
+      "target_drive_speed_general_observed": [
+        1,
+        2,
+        0
+      ],
+      "selection_verified": true,
+      "shooting_icon_verified": true,
+      "reentry_verified": true,
+      "same_session_hi_plus_to_hi_verified": false,
+      "ui_log_sha256": "eb98f362414ecff2b43e4302098ec53b31a6d5796fdbdc608517cb74227e1b52",
+      "console_sha256": "44f91a652da438528bf48421d89b01b4516f0a4ce180353f6bf5cd46fb75fae9",
+      "cpio": {
+        "path": "ui.cpio",
+        "sha256": "9da21593250ed265cbf5df536daeecd91f8bcff3208609e52af76d91c9641b9e",
+        "size": 743643648
+      },
+      "preload_sha256": "b83ea63210bd44002b6e87bcaac2257184e40cab8bb999c4227931340f5e9170",
+      "session_sha256": "c4034ebcdac2caab9121809c32f01395eabed0c9659c34ad10f1f6189f862185",
+      "images": {
+        "menu-mid.png": {
+          "source": "after-18.png",
+          "width": 640,
+          "height": 480,
+          "rgb_colors": 137,
+          "sha256": "ba9b06ee5af6629f04fd18ccf3565321f9ea28df3e852e972291fcd72daef712",
+          "overlay_or_host_text_added": false
+        },
+        "shooting-mid.png": {
+          "source": "after-16.png",
+          "width": 640,
+          "height": 480,
+          "rgb_colors": 102,
+          "sha256": "1d13a597b52f49b8d1df561484ba6520ce186ed3b30bdd4aa49f191f83e32724",
+          "overlay_or_host_text_added": false
+        }
+      }
+    },
+    {
+      "target_speed": 3,
+      "target_label": "Lo",
+      "directory": "runtime/analysis/menu-runs/20261104-015321-fx30-speed-v7-value-3",
+      "exit_code": 0,
+      "keys": [
+        "ENTER",
+        "MENU",
+        "LEFT",
+        "DOWN",
+        "RIGHT",
+        "LEFT",
+        "DOWN",
+        "DOWN",
+        "DOWN",
+        "DOWN",
+        "RIGHT",
+        "ENTER",
+        "DOWN",
+        "RIGHT",
+        "RIGHT",
+        "RIGHT",
+        "ENTER",
+        "MENU",
+        "MENU",
+        "ENTER"
+      ],
+      "input_events_consumed": 40,
+      "input_request_results": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current_getter_readbacks": 40,
+      "callback_label_occurrences": 39,
+      "drive_speed_general_transitions": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ]
+      ],
+      "final_drive_speed_general": [
+        1,
+        3,
+        0
+      ],
+      "target_drive_speed_general_observed": [
+        1,
+        3,
+        0
+      ],
+      "selection_verified": true,
+      "shooting_icon_verified": true,
+      "reentry_verified": true,
+      "same_session_hi_plus_to_hi_verified": false,
+      "ui_log_sha256": "4b5745205cb94b5c62433e335935e41df7fd9b99b7ea3c4d04688cd0223134f0",
+      "console_sha256": "68431fcf230e9a6cd1e35ae000b9c9e568b038fbde46a897edac75f2e0f49d94",
+      "cpio": {
+        "path": "ui.cpio",
+        "sha256": "9da21593250ed265cbf5df536daeecd91f8bcff3208609e52af76d91c9641b9e",
+        "size": 743643648
+      },
+      "preload_sha256": "b83ea63210bd44002b6e87bcaac2257184e40cab8bb999c4227931340f5e9170",
+      "session_sha256": "c4034ebcdac2caab9121809c32f01395eabed0c9659c34ad10f1f6189f862185",
+      "images": {
+        "menu-lo.png": {
+          "source": "after-19.png",
+          "width": 640,
+          "height": 480,
+          "rgb_colors": 134,
+          "sha256": "be20788b9e103e129a1f167b1e1a4b0288672c912e5a0a6589d9cd38772eeb16",
+          "overlay_or_host_text_added": false
+        },
+        "shooting-lo.png": {
+          "source": "after-17.png",
+          "width": 640,
+          "height": 480,
+          "rgb_colors": 100,
+          "sha256": "33de607b3c70df14f16e07f0ff2d2502371b3721a39eee476f8fe18ab8afbd3f",
+          "overlay_or_host_text_added": false
+        }
+      }
+    }
+  ],
+  "negative_runs": [
+    {
+      "profile": "appfw-native-burst-menu-v5-four-speed",
+      "directory": "runtime/analysis/menu-runs/20261104-014601-fx30-speed-menu-open",
+      "output_sha256": "ca0b0717cd446b0e25e4e0adb44c70b91fc166d795e50d3cda7f09b65ad242d4",
+      "exit_code": 0,
+      "speed_selection_verified": false,
+      "finding": "continuous row visible; all speed rows hidden by their own product columns"
+    },
+    {
+      "profile": "appfw-native-burst-menu-v6-six-byte-speed",
+      "directory": "runtime/analysis/menu-runs/20261104-015004-fx30-speed-value-0",
+      "target_speed": 0,
+      "output_sha256": "3217e1333cdd3647b84d316fff54d8aa24395dce66cd08562abb18931f3ff6d2",
+      "exit_code": 0,
+      "preview_visible": true,
+      "speed_selection_verified": false,
+      "observed_speed_values": [
+        0
+      ],
+      "finding": "native speed rows visible but speed stays 0 and Drive returns to 0; whole-parameter 0x666 support remains false"
+    },
+    {
+      "profile": "appfw-native-burst-menu-v6-six-byte-speed",
+      "directory": "runtime/analysis/menu-runs/20261104-015004-fx30-speed-value-1",
+      "target_speed": 1,
+      "output_sha256": "3217e1333cdd3647b84d316fff54d8aa24395dce66cd08562abb18931f3ff6d2",
+      "exit_code": 0,
+      "preview_visible": true,
+      "speed_selection_verified": false,
+      "observed_speed_values": [
+        0
+      ],
+      "finding": "native speed rows visible but speed stays 0 and Drive returns to 0; whole-parameter 0x666 support remains false"
+    },
+    {
+      "profile": "appfw-native-burst-menu-v6-six-byte-speed",
+      "directory": "runtime/analysis/menu-runs/20261104-015004-fx30-speed-value-2",
+      "target_speed": 2,
+      "output_sha256": "3217e1333cdd3647b84d316fff54d8aa24395dce66cd08562abb18931f3ff6d2",
+      "exit_code": 0,
+      "preview_visible": true,
+      "speed_selection_verified": false,
+      "observed_speed_values": [
+        0
+      ],
+      "finding": "native speed rows visible but speed stays 0 and Drive returns to 0; whole-parameter 0x666 support remains false"
+    },
+    {
+      "profile": "appfw-native-burst-menu-v6-six-byte-speed",
+      "directory": "runtime/analysis/menu-runs/20261104-015004-fx30-speed-value-3",
+      "target_speed": 3,
+      "output_sha256": "3217e1333cdd3647b84d316fff54d8aa24395dce66cd08562abb18931f3ff6d2",
+      "exit_code": 0,
+      "preview_visible": true,
+      "speed_selection_verified": false,
+      "observed_speed_values": [
+        0
+      ],
+      "finding": "native speed rows visible but speed stays 0 and Drive returns to 0; whole-parameter 0x666 support remains false"
+    }
+  ],
+  "logging_note": "Terminal captures interleave live OBS output and file readback. Callback label occurrences may be fewer than complete input request records; successful request records are written after callback return. Input counts also match host consumed_rc=0 records. Do not add console and ui-log counts as unique transactions.",
+  "limits": [
+    "local isolated QEMU only; no real hardware or signed update",
+    "UI parameters and icons do not verify physical frame rates or capture",
+    "cross-boot setting persistence not accepted",
+    "previous long repeated-menu vpool_alloc wait remains unresolved"
+  ]
+}

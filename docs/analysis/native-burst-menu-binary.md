@@ -1,6 +1,8 @@
 # FX30 6.01 原生可选连拍菜单：真实 Drive 表与二进制补丁边界
 
-**最终状态：** FX30 运行时产品列已读回为 7；派生 `appFw.so` 只改 `0x37a963c` 和 `0x4315e4a` 两字节，原菜单单张→连拍→单张验收通过。较长多轮操作仍存在 `vpool_alloc` 等待。复现、截图和最终摘要见[交付报告](../../report/2026-11-03-fx30-native-burst-menu/appfw-selection.md)及[机器可读证据](../../report/2026-11-03-fx30-native-burst-menu/evidence.json)。
+**后续速度成果（2026-11-04）：** 原 item1 的 Hi+/Hi/Mid/Lo 已通过四档设置、getter、拍摄页图标与重进验收，见[七字节速度报告](../../report/2026-11-04-fx30-burst-speed/README.md)及[子项/支持规则分析](native-burst-speed-binary.md)。以下保留固定连拍 v4 的调查与原证据。
+
+**固定连拍 v4 状态：** FX30 运行时产品列已读回为 7；派生 `appFw.so` 只改 `0x37a963c` 和 `0x4315e4a` 两字节，原菜单单张→连拍→单张验收通过。较长多轮操作仍存在 `vpool_alloc` 等待。复现、截图和最终摘要见[交付报告](../../report/2026-11-03-fx30-native-burst-menu/appfw-selection.md)及[机器可读证据](../../report/2026-11-03-fx30-native-burst-menu/evidence.json)。
 
 本文按调查阶段保留静态发现与动态补充。前文关于 12 B 复制、ENTER 禁用及待定位规则的内容是早期对照；最终实现以文末追加结论和交付报告为准。`scratch/` 原件与 `runtime/analysis/menu-runs/` 大日志仅保留在研究工作区，不随 GitHub 分发。
 

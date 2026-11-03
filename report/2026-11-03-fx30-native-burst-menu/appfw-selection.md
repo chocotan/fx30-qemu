@@ -1,5 +1,7 @@
 # FX30 6.01 派生 appFw.so：原 Drive Mode 列表选择连拍
 
+**历史版本说明：** 本文对应固定速度 v4 两字节版本，源码与复现命令以提交 `0d09d9ca931076c18dada55833aba38d289c6328` 为准。当前 `tools/patch-appfw-burst.py` 已升级为七字节四档速度版本；最新设置方法与验收见[2026-11-04 四档速度成果](../2026-11-04-fx30-burst-speed/README.md)。旧运行摘要与截图保持原样。
+
 日期：2026-11-03；`flavor=null`。[范围](scope.md) · [菜单表静态调查](../../docs/analysis/native-burst-menu-binary.md) · [补丁工具](../../tools/patch-appfw-burst.py)。
 
 ## 已验证结果
