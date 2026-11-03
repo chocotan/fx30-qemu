@@ -12,6 +12,7 @@
 | `runtime/analysis/qemu-virt-board/virt-packed.dtb` | 由 QEMU `-machine virt,dumpdtb=` 生成后用于固定地址装配 | 不是相机 DTB；相机 DTB（`cxd90057.dtb`）在更新包 `0800_appli/setting/` 内，未被使用 |
 | 内核平台事实（内存图、`cxd90057-memmap.dtsi`、`qemu.dts`、驱动清单） | Sony 开源发布 `ILME-FX30 Ver.6.00` 的 `linux-kernel.tar.gz`（https://oss.sony.net/Products/Linux/B2B/ILME-FX30_Ver600.html） | 仅用于核对事实与写文档；**不随包分发**，构建也不需要它 |
 | 官方更新包 `BODYDATA.DAT` | 用户自备（Sony） | 仓库不提供固件，解包结果在 `.gitignore` 内 |
+| FX30 隐藏连拍 BK4 方法 | [lincan19540/fx30-firmware-research](https://github.com/lincan19540/fx30-firmware-research)，核对的提交 `aa5507039e1bf93a109c7ee1d4b92ba5e3a5c850`，CC BY-NC-SA 4.0 | 仅采用两个属性/偏移、成对更新和校验和方法；`tools/fx30-burst-config.py` 为独立的离线虚拟镜像实现，不引入其 USB/真机写入路径，实机结论须由本QEMU另行验证 |
 
 ## `runtime/sources/` 里的预编译产物
 

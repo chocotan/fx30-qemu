@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "date": "2026-11-03",
+  "model": "ILME-FX30",
+  "firmware_version": "6.01",
+  "profile": "virtual-burst-config-v1",
+  "goal": {
+    "native_model_drive_enabled": true,
+    "native_menu_displays_burst": true,
+    "new_selectable_list_item_verified": false,
+    "drive_4008_observed_after_publish": false,
+    "capture_verified": false
+  },
+  "reference": {
+    "url": "https://github.com/lincan19540/fx30-firmware-research",
+    "commit": "aa5507039e1bf93a109c7ee1d4b92ba5e3a5c850",
+    "license": "CC BY-NC-SA 4.0",
+    "hardware_result_reused_as_qemu_evidence": false
+  },
+  "backup": {
+    "source_sha256": "e92ace0c72d9720691c3a997d02bc12f25982bcddfd0813dbb5ff580826656a6",
+    "output_sha256": "4a9c6f33420f7c5bcf9012d242c654d43f0c209476ce08f41c1b70c0b0ba773d",
+    "properties": [
+      {"id": "0x02cf013b", "offset": "0x8ef80", "before": 0, "after": 1, "backup_read": 1},
+      {"id": "0x02cf02ae", "offset": "0x91690", "before": 0, "after": 1, "backup_read": 1}
+    ],
+    "bank0_checksum_before": "0x018b144b",
+    "bank0_checksum_after": "0x018b144d",
+    "original_modified": false
+  },
+  "run": {
+    "directory": "runtime/analysis/menu-runs/20261103-130022-fx30-native-burst-menu-acceptance",
+    "cpio_size": 745897472,
+    "cpio_sha256": "5717173427afeac92ec5887a9ebcb13b9dc0a6ce73c75b3e3d085a23e7497352",
+    "preload_sha256": "ed9f88b1b1f296664f513415d32f6b025657ef7ba3761ac4b57c0d355f65cb53",
+    "session_sha256": "e9d2fd8e46f52619fb510dbe451699ec4177191cd94fba1bb9f90ddc95c097ab",
+    "boot_receiver": "0x7f6a491490",
+    "original_still_request_returned": true,
+    "original_drive_setter_returned": true,
+    "current_values": {
+      "setting_menu_drive_mode": 1,
+      "setting_drive_mode_cont_shooting": 0,
+      "general_shooting_mode": 0,
+      "default_drive": 0,
+      "default_speed": 0,
+      "source": "original-current-getters"
+    },
+    "firmware_exception": false,
+    "post_publish_4008_count": 0
+  },
+  "menu_image": {
+    "path": "burst-menu.png",
+    "source": "after-01.png from the same QEMU run",
+    "width": 640,
+    "height": 480,
+    "rgb_colors": 106,
+    "sha256": "45459045886cbc762f819a844cbb311fd9e13e2064e888fdcc61a74b8b0b4e26",
+    "content": "original still MENU with native HI+ continuous-drive icon",
+    "overlay_or_host_text_added": false
+  },
+  "shooting_image": {
+    "path": "burst-shooting.png",
+    "run_directory": "runtime/analysis/menu-runs/20261103-131157-fx30-native-burst-shooting-screen",
+    "source": "after-02.png after leaving the original MENU",
+    "width": 640,
+    "height": 480,
+    "rgb_colors": 100,
+    "sha256": "889e422638572589fb5dc72d510b5ca5d9cab797f9fe6b06028f1a165a38e850",
+    "content": "original still shooting UI with native HI+ icon in the upper-left area below the green camera icon",
+    "setting_menu_drive_mode": 1,
+    "general_shooting_mode": 0,
+    "overlay_or_host_text_added": false
+  },
+  "negative_runs": [
+    {"directory": "20261103-123506-fx30-native-burst-config", "finding": "BK4 properties read as 1 but general=movie and current drive=0"},
+    {"directory": "20261103-124748-fx30-native-still-burst", "finding": "entry-byte whitelist rejected incorrect constant; no patch"},
+    {"directory": "20261103-124940-fx30-native-still-burst-hook", "finding": "entry-byte whitelist rejected second incorrect constant; no patch"},
+    {"directory": "20261103-125131-fx30-native-still-burst-verified-hook", "finding": "change_exposure_mode was not called during boot; no receiver captured"}
+  ],
+  "tests": {
+    "python_pytest": "17 passed",
+    "asan_ubsan_selftests": ["audio", "pin-connect", "dmm", "gpe", "osd", "drive-mode"],
+    "maximum_glibc_symbol_version": "2.17"
+  }
+}

@@ -94,6 +94,11 @@ static int app_callback(input_callback callback) {
 static unsigned key_mask(uint32_t code) {
     for (unsigned i = 0; i < sizeof nav_keys / sizeof nav_keys[0]; ++i)
         if (nav_keys[i] == code) return 1u << i;
+    /* Original FX30 subscription table has both raw keys; opt-in capture probe only. */
+    if (getenv("FX30_CAPTURE_INPUT_PROBE") && !strcmp(getenv("FX30_CAPTURE_INPUT_PROBE"), "1")) {
+        if (code == 0xa7) return 1u << 6;
+        if (code == 0x1f1) return 1u << 7;
+    }
     return 0;
 }
 static struct registration *find_registration(void *object, int id) {
@@ -139,7 +144,7 @@ int fx30_set_key_list(void *object, int id, struct fx30_key_list *list, int coun
                 mask |= key_mask(list[i].key);
     pthread_mutex_lock(&registration_lock);
     struct registration *slot = find_registration(object, id);
-    if (slot && result) slot->navigation = mask == NAV_MASK;
+    if (slot && result) slot->navigation = (mask & NAV_MASK) == NAV_MASK;
     int ready = slot && slot->navigation;
     pthread_mutex_unlock(&registration_lock);
     if (result && ready) {
@@ -189,6 +194,15 @@ int fx30_input_submit(uint32_t code, uint32_t status) {
         .previous_status = status ? 0 : 1, .from_type = 1 };
     callback(id, &event);
     pthread_mutex_unlock(&registration_lock);
+#ifndef FX30_INPUT_SELFTEST
+    extern void fx30_log_drive_state(void);
+    extern int fx30_drive_mode_request_still(void);
+    const char *burst = getenv("FX30_BURST_CONFIG");
+    if (burst && !strcmp(burst, "1")) {
+        fx30_log_drive_state();
+        if (code == 0x1ab && status == 1) (void)fx30_drive_mode_request_still();
+    }
+#endif
     fprintf(stderr, "FX30_INPUT_CALLBACK_RETURNED id=%d raw=%#x status=%u\n", id, code, status);
     return 0;
 }
@@ -297,6 +311,12 @@ int main(void) {
     assert(fx30_input_submit(0x1ab, 1) == -EAGAIN);
     assert(fx30_set_key_list(&object, id, list, 6) == 1);
     assert(worker_starts == 1);
+    assert(fx30_input_submit(0xa7, 1) == -EINVAL);
+    setenv("FX30_CAPTURE_INPUT_PROBE", "1", 1);
+    assert(fx30_input_submit(0xa7, 1) == 0 && seen_event.code == 0xa7);
+    assert(fx30_input_submit(0x1f1, 0) == 0 && seen_event.code == 0x1f1);
+    unsetenv("FX30_CAPTURE_INPUT_PROBE");
+    assert(fx30_input_submit(0xa7, 1) == -EINVAL);
     uint32_t code, status;
     char valid[] = "0x1ab 1\n";
     assert(parse_request(valid, &code, &status) && code == 0x1ab && status == 1);
@@ -311,12 +331,13 @@ int main(void) {
     snprintf(path, sizeof path, "%s/request", directory);
     FILE *request = fopen(path, "w"); assert(request);
     assert(fputs("1ac 1\n", request) >= 0 && !fclose(request));
-    assert(consume_request(path) == 1 && calls == 1 && seen_event.code == 0x1ac);
+    unsigned mailbox_before = calls;
+    assert(consume_request(path) == 1 && calls == mailbox_before + 1 && seen_event.code == 0x1ac);
     assert(access(path, F_OK) < 0 && errno == ENOENT);
-    assert(consume_request(path) == 0 && calls == 1);
+    assert(consume_request(path) == 0 && calls == mailbox_before + 1);
     request = fopen(path, "w"); assert(request);
     assert(fputs("6000f 1\n", request) >= 0 && !fclose(request));
-    assert(consume_request(path) == 1 && calls == 1);
+    assert(consume_request(path) == 1 && calls == mailbox_before + 1);
     assert(!rmdir(directory));
     for (unsigned i = 0; i < 6; ++i) {
         for (uint32_t down = 0; down <= 1; ++down) {

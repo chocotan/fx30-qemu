@@ -37,6 +37,7 @@ typedef unsigned long pthread_t;
 static int (*sd_ack_create)(pthread_t *,const void *,void *(*)(void *),void *);
 static int (*sd_ack_detach)(pthread_t);
 extern void *dlvsym(void *, const char *, const char *);
+extern int fx30_drive_mode_install(unsigned long);
 extern int open(const char *, int, ...);
 extern long write(int, const void *, size_t);
 extern long read(int, void *, size_t);
@@ -207,6 +208,21 @@ int software_blit_worker(int, int, unsigned int, unsigned int, const void *)
     __asm__("_ZN5mpgpe7BitBlitENS_3GpeENS_7IntCoreEjjRKNS_12BitBlitParamE");
 static int same_name(const char *, const char *);
 static void record(const char *, const char *);
+void fx30_log_drive_state(void) {
+    if (!appfw_base) { record("FX30_DRIVE_STATE ", "appFw unavailable"); return; }
+    typedef unsigned int (*get_u32)(void);
+    typedef unsigned long (*get_pointer)(void);
+    unsigned int drive = ((get_u32)(appfw_base + 0x1e231fcUL))();
+    unsigned int speed = ((get_u32)(appfw_base + 0x1e25684UL))();
+    unsigned int default_drive = ((get_u32)(appfw_base + 0x2884c10UL))();
+    unsigned int default_speed = ((get_u32)(appfw_base + 0x2895504UL))();
+    unsigned long mode_address = ((get_pointer)(appfw_base + 0x293c9e4UL))();
+    unsigned int general = *(volatile unsigned int *)mode_address;
+    char text[224];
+    snprintf(text, sizeof text, "setting_menu_drive_mode=%u setting_drive_mode_cont_shooting=%u general_shooting_mode=%u default_drive=%u default_speed=%u source=original-current-getters",
+             drive, speed, general, default_drive, default_speed);
+    record("FX30_DRIVE_STATE ", text);
+}
 /* appFw calls iCrypt_HasPublicKey from sequence_boot::run but neither im.elf nor appFw lists
    libInfraCrypt.so in DT_NEEDED, so the dynamic linker fails the lazy lookup and kills the process
    ("symbol lookup error: ... undefined symbol: iCrypt_HasPublicKey"). The library ships in this
@@ -883,7 +899,7 @@ static void *observe_uxengine_init2(void *argument) {
 }
 /* No libgcc __clear_cache/outline-atomics helpers in this guest root, so the
    instruction cache is maintained with the architectural maintenance ops. */
-static void clear_cache_range(void *start, size_t length) {
+void clear_cache_range(void *start, size_t length) {
     unsigned long ctr;
     unsigned long step;
     unsigned long address = (unsigned long)start & ~63UL;
@@ -6121,6 +6137,7 @@ void *dlsym(void *handle, const char *name) {
         if (getenv("MENU_OSD_OBSERVE")) install_osd_observers(0);
         start_headless_osd();
         appfw_base = (unsigned long)symbol - 0x16ef760UL;
+        fx30_drive_mode_install(appfw_base);
         install_frame_observers(appfw_base);
         if (getenv("MENU_BUSPOWER")) start_bus_power_module();
         if (getenv("MENU_INFRA_AVBBC")) start_avbbc_module();

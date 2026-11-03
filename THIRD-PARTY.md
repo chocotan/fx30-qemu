@@ -7,5 +7,6 @@
 | fwtool（Sony-PMCA-RE） | MIT | DAT/FDAT 解析与 FAT 读取 |
 | PyCryptodomex | Apache-2.0 / BSD-2-Clause | FDAT AES 解密 |
 | Sony ILME-FX30 开源内核源码 | GPL-2.0（Sony 发布） | **仅作事实核对与文档引用，不随包分发** |
+| lincan19540/fx30-firmware-research | CC BY-NC-SA 4.0 | 隐藏连拍 BK4 属性、成对位置与校验和方法；相关离线虚拟配置实现保留署名，不复制其真机/USB写入代码 |
 
 本包不包含任何 Sony 固件、字体、私有设置或虚拟磁盘镜像。

@@ -5,6 +5,8 @@ import shutil
 import hashlib
 import json
 import subprocess
+import importlib.util
+import os
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT/'runtime/analysis'
@@ -12,6 +14,11 @@ sys.path.insert(0, str(KIT))
 from fx30_import import build_cpio, sha256_file
 
 root = KIT/'menu-root'
+spec=importlib.util.spec_from_file_location('fx30_burst_config', ROOT/'tools/fx30-burst-config.py')
+burst_module=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(burst_module)
+burst_enabled=os.environ.get('FX30_BURST_CONFIG') == '1'
+burst_audit={'enabled':burst_enabled}
 for source in (KIT/'ui').iterdir():
     if source.is_file():
         shutil.copy2(source, root/'simulation'/source.name)
@@ -43,6 +50,18 @@ subprocess.run(['fsck.fat','-n',str(card)],check=True,capture_output=True)
 
 prefix = (root/'simulation/session.sh').read_text().split('echo FX30_SESSION_MODULES_DONE')[0]
 prefix = prefix[prefix.index('#!/bin/busybox sh'):]
+burst_image=root/'simulation/Backup-burst.bin'
+if burst_enabled:
+    patched,burst_audit=burst_module.make_burst_backup(
+        (root/'seed-setting/Backup.bin').read_bytes(), burst_module.OFFICIAL_BACKUP_SHA256)
+    burst_image.write_bytes(patched)
+    burst_audit['enabled']=True
+    before=prefix
+    prefix=prefix.replace('insmod /usr/kmod/backup.ko',
+        'cp /simulation/Backup-burst.bin /setting/Backup.bin\necho FX30_VIRTUAL_BURST_CONFIG_READY\ninsmod /usr/kmod/backup.ko',1)
+    assert prefix != before, 'original backup module load was not found'
+elif burst_image.exists():
+    burst_image.unlink()
 prefix = prefix.replace('LD_PRELOAD= /simulation/seed-power-on\n','')
 prefix = prefix.replace('insmod /usr/kmod/upm.ko', 'LD_PRELOAD= /simulation/seed-power-on\ninsmod /usr/kmod/upm.ko')
 # This file is generated; originals and BODYDATA remain read-only inputs.
@@ -86,6 +105,11 @@ LD_PRELOAD= /simulation/ramfb-viewer > /tmp/ramfb.log 2>&1 &
 (sleep 8; P=$(pidof im.elf); echo FX30_THREADS_BEGIN $P; for t in /proc/$P/task/*; do read N < $t/comm; read W < $t/wchan; read S < $t/syscall; echo $t $N $W $S; case $N in IMD-Default|IMD-RM) set -- $S; echo FX30_MEDIA_WAIT_OBJECT $N; /simulation/menu-readmem /proc/$P/mem $(( $2 - 1024 )) 2048;; esac; case $N in AppFw|SeqThreadPool0|SeqThreadPool1|SeqThreadPool2|SeqThreadPool3|SeqQueueCommon|IMD-Default|IMD-RM) set -- $S; echo FX30_STACK $N; /simulation/menu-readmem /proc/$P/mem "$8" 2048;; esac; done; echo FX30_THREADS_END; cat /proc/$P/maps) &
 (sleep 12; echo UI_LOG_BEGIN; cat /tmp/menu-load.log; cat /tmp/im.log; cat /tmp/ramfb.log; echo UI_LOG_END) &
 '''
+if os.environ.get('FX30_CAPTURE_INPUT_PROBE') == '1':
+    settings=settings.replace('export LD_PRELOAD=', 'export FX30_CAPTURE_INPUT_PROBE=1\nexport LD_PRELOAD=', 1)
+if burst_enabled:
+    settings=settings.replace('export LD_PRELOAD=', 'export FX30_BURST_CONFIG=1\nexport LD_PRELOAD=', 1)
+    settings += '(sleep 8; /simulation/backup-dump 0x02cf013b 1; /simulation/backup-dump 0x02cf02ae 1) &\n'
 # OSAL module threads use the camera cpuset names while they are created.
 cpuset=settings[settings.index('mount -t cgroup'):settings.index('/simulation/seed-date-clock')]
 settings=settings.replace(cpuset,'')
@@ -93,7 +117,6 @@ settings=settings.replace(cpuset,'')
 # Restrict the preload to the app/session; boot helpers must run without it.
 (root/'etc/ld.so.preload').write_text('')
 # Keep all libraries available; select services via the firmware's own IMDB table.
-import importlib.util
 spec=importlib.util.spec_from_file_location('port_baseline', ROOT/'tools/port-baseline.py')
 module=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
@@ -110,9 +133,12 @@ size=build_cpio(root,output)
 manifest={'schema':1,'model':'0x11030082','version':'6.01',
           'source_libimdb_sha256':audit['input_sha256'],'libimdb_sha256':audit['output_sha256'],
           'services_masked':audit['services'],'restored_libs':['libUsbBusPower.so'],
+          'burst_config':burst_audit,
           'cpio':{'path':output.name,'size':size,'sha256':sha256_file(output)},
           'guest_files':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
                          for p in [root/'cp/SysSound.bin',target,usb_target,*sorted((root/'simulation').glob('*.so')),
                                    *[root/'simulation'/n for n in ('system-sound-owner','ramfb-viewer','session.sh')]]}}
+if burst_enabled:
+    manifest['guest_files']['simulation/Backup-burst.bin']=sha256_file(burst_image)
 (KIT/'ui-assets.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
 print('UI_CPIO',size)

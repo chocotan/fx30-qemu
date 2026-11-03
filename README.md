@@ -10,6 +10,22 @@
 
 两图来自同一次原固件运行的 QMP `screendump`。原 AP 绘制字体、图片和控件；菜单不是主机重新绘制的替代界面。截图摘要与输入/ramfb 消费记录见 [验收证据](validation/evidence/ui-acceptance.json)，原因与实现见 [技术报告](report/2026-11-02-fx30-qemu-bringup/README.md)。
 
+## 原厂连拍状态与 MENU（2026-11-03）
+
+显式实验配置已通过原 `model_api` still 事务、原 Drive setter/Backup/通知和原加锁当前值 getter，读到 `drive=1 / speed=0 / general=still(0)`；原厂 MENU 同步显示 **HI+ 连拍状态**，退出 MENU 后的拍摄页左上区域也显示该图标。不是独立覆盖菜单，也没有修改截图。
+
+| 原厂拍摄页：左上区域的 HI+ | 原厂 MENU：HI+ 连拍状态 |
+|---|---|
+| ![FX30 原厂拍摄页中的 HI+ 连拍图标](report/2026-11-03-fx30-native-burst-menu/burst-shooting.png) | ![FX30 原厂 MENU 中的 HI+ 连拍状态](report/2026-11-03-fx30-native-burst-menu/burst-menu.png) |
+
+```bash
+bash tools/build-ui.sh
+FX30_CAPTURE_INPUT_PROBE=1 FX30_BURST_CONFIG=1 python3 tools/stage-ui.py
+python3 tools/run-ui.py --burst-config --seconds 25 --key ENTER --key MENU --name fx30-native-burst-menu
+```
+
+默认 UI profile 不变。该结果不是原选项列表新增项；发布后未观测到 `4008`，CMOS、实际连续拍摄、编码和成片仍未验收。[实施方案](report/2026-11-03-fx30-native-burst-menu/implementation.md) · [完整证据与失败记录](report/2026-11-03-fx30-native-burst-menu/README.md)
+
 ## 复现拍摄页面和菜单
 
 需要 Linux x86_64、Python 3.12+、Clang/LLD、AArch64 glibc 开发头、e2fsprogs、dosfstools、cpio、find，以及 PNG 转换所需的 Pillow。QEMU、libfdt 和 fwtool 的来源见 [SOURCES.md](SOURCES.md)；本仓库不提供 Sony 固件。
@@ -58,11 +74,10 @@ python3 tools/run-ui.py --seconds 25 --key ENTER --key MENU --name shooting-and-
 
 ```bash
 bash tools/test-ui.sh
-python3 -m pytest runtime/analysis/test_fx30_import.py \
-  runtime/analysis/test_fx30_qemu.py runtime/analysis/test_fx30_session.py -q
+python3 -m pytest runtime/analysis/test_*.py -q
 ```
 
-本次结果：5 项 ASan/UBSan 内容自检通过，Python 回归 **14 passed**；guest 注入库及辅助程序仅依赖至 `GLIBC_2.17`，可在原 glibc 2.25 中加载。
+当前结果：6 项 ASan/UBSan 内容自检通过，Python 回归 **17 passed**；guest 注入库及辅助程序仅依赖至 `GLIBC_2.17`，可在原 glibc 2.25 中加载。
 
 `./start.sh shell --command 'uname -a'` 和 `./start.sh app --tap` 保留为内核/基线应用诊断入口；上面的 UI 工具启用本次已验收的完整 UI 服务与显示配置。需要自行编译 QEMU 时使用 [build-qemu.sh](build-qemu.sh)。
 
