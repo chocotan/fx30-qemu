@@ -1,0 +1,121 @@
+{
+  "review_kind": "read-only production code review with targeted host counterexamples",
+  "baseline_head": "4325f9ce4c6099486484d3868f825dac05fce8cb",
+  "cp_postprocess_counterexample": {
+    "scope": "original mapper, original kind23 postprocessing function and final original lookup; not CP RTOS",
+    "cp_original_sha256": "2877ba56332e9157bfea7610b2ac8561e6edfbea9c26ff8bafa0531f8fe3a247",
+    "candidate_sha256": "b773ff43e75d34efcad1cb1a2ac031ef3d51a6c4420d398aa8bd08b5b11c2ab3",
+    "args": [
+      1,
+      2,
+      0,
+      0
+    ],
+    "rows": [
+      {
+        "image": "original",
+        "mapper_mode": "0x880",
+        "postprocessed_mode": "0x880",
+        "final_mode_index": 4,
+        "postprocess_instructions": 18
+      },
+      {
+        "image": "derived",
+        "mapper_mode": "0x5002",
+        "postprocessed_mode": "0x5004",
+        "final_mode_index": 255,
+        "postprocess_instructions": 20
+      }
+    ],
+    "derived_final_mode_missing": true
+  },
+  "cmos_native_c_counterexamples": {
+    "evidence": "unmodified C implementation, host-only local calls",
+    "checksum": [
+      {
+        "frame": 0,
+        "stored": "07caec58072f05a2",
+        "probe": "07caec58072f05a2",
+        "match": true
+      },
+      {
+        "frame": 1,
+        "stored": "6acbadaa45f606d3",
+        "probe": "950e167cd0b73e5e",
+        "match": false
+      },
+      {
+        "frame": 2,
+        "stored": "6649a65819feb88f",
+        "probe": "baaf86fb779c952d",
+        "match": false
+      }
+    ],
+    "size_overflow": [
+      {
+        "width": 2147483648,
+        "height": 1,
+        "bpp": 2,
+        "init_rc": 0,
+        "frame_bytes_rc": 0,
+        "frame_bytes": 0,
+        "fill_intentionally_not_called": true
+      },
+      {
+        "width": 65536,
+        "height": 65536,
+        "bpp": 1,
+        "init_rc": 0,
+        "frame_bytes_rc": 0,
+        "frame_bytes": 0,
+        "fill_intentionally_not_called": true
+      }
+    ]
+  },
+  "input_rejection_native_c": {
+    "raw": "0xa7",
+    "capture_probe_enabled": false,
+    "bridge_result": -22,
+    "consume_result": 1,
+    "mailbox_removed": true,
+    "app_callback_calls": 0
+  },
+  "release_reply_leak": {
+    "verification": "static source inspection, same send API nearby frees failed replies",
+    "function": "cp_release_service",
+    "allocate_line": 4675,
+    "send_line": 4685,
+    "failure_line": 4691,
+    "free_or_owned_reply_on_send_failure": false
+  },
+  "writer_missing_new_enum_support": {
+    "verification": "original AArch64 bytes independently decoded",
+    "helper_va": "0x115fec",
+    "new_index_default_format_va": "0x116084",
+    "new_index_default_picture_va": "0x1164d0",
+    "default_picture": [
+      1920,
+      1080
+    ],
+    "level_no_write_return_va": "0x115fe8",
+    "actual_file_generated": false
+  },
+  "production_sha256": {
+    "tools/patch-cp-opengate.py": "e0b985ba9a1f83429314c05423c227288b6428afbce9c7203b14a1c4c9bb2f3c",
+    "tools/fx30_cp_cpu.py": "87abc397b12546cebd231d161dfd1a8895730a96b55cd39369e414a4eb026afd",
+    "report/2026-11-04-fx30-opengate/verify-cp.py": "ec8307b685c817a6dd43ae676b16f0ef86bbf3712463f038fab04e4ba01f6c31",
+    "tools/run-ui.py": "2a2f2621e8994f5992c7a8006bb68edf6a31bc240f7e9271fbc8a2a997395566",
+    "tools/stage-ui.py": "f0e5717f18e3e78ec8c9a7c5ef2ec5c39867ec50ae164285e7b860748c893236",
+    "guest/ui/fx30-input.c": "ee15ff3179a515f6e8e1678180dba374324a66c61dba97110307f8e24ec9a265",
+    "guest/ui/menu-observe.c": "83c33ea6c20c414cde47efdf0199ccdb650bfdad797f695d7c67b6bc4b6d865f",
+    "guest/ui/device-models/cmos-source.c": "bec8e36cec283851f623370a46a50709a46a4f13c040a115ef48bb643eae99fc",
+    "guest/ui/device-models/cmos-source.h": "9849bafbb7732a1e47e11c56d00b9f63dac99153f24aa64acba6f5188de9c9a3"
+  },
+  "full_198_test_suite_repeated": false,
+  "guest_rebuilt": false,
+  "vm_started": false,
+  "physical_device_accessed": false,
+  "opengate_verified": false,
+  "capture_verified": false,
+  "recording_verified": false
+}

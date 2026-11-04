@@ -2,6 +2,8 @@
 
 当前功能成果：[HEVC29.97p／25p](../../report/2026-11-04-fx30-hevc30/README.md) · [四档连拍速度](../../report/2026-11-04-fx30-burst-speed/README.md)。下列静态调查不单独替代原VM验收，实际结果与失败见各成果目录。
 
+[Open Gate深入代码review](../../report/2026-11-04-fx30-opengate/review.md)：五项确证缺陷、原writer额外转换与端到端实施顺序；CP实验及录像功能尚未完成系统验收。
+
 | 文档 | 内容 |
 | --- | --- |
 | [hevc30-menu-binary.md](hevc30-menu-binary.md) | HS菜单、model/exclusion身份、原锁inhibition、统一登记和缓存 |
