@@ -6,6 +6,8 @@
 
 [Open Gate代码review（2026-11-04）](report/2026-11-04-fx30-opengate/review.md)：确认5项缺陷，并列出CP、AP、编码与保存链的后续工作。Open Gate录像尚未实现，CP实验不能直接接入完整系统；本次仅发布审查文档与脱敏证据。
 
+[真机连拍文件部署（2026-11-04）](report/2026-11-04-fx30-device-burst/README.md)：已清WBI旧头并读回512B全零，以原生pwrite只改7个数据字节；完整79032104B设备文件已读回，与QEMU v7候选逐字节一致（SHA `ab0333be…`）。`/usr`恢复只读，工具清理验证通过；完整断电后菜单及实际连拍尚待验收。HEVC和合并库未写入真机。
+
 | 原厂拍摄页面 | 按 MENU 后的原厂菜单 |
 |---|---|
 | ![FX30 拍摄页面](docs/images/fx30-shooting.png) | ![FX30 MENU](docs/images/fx30-menu.png) |

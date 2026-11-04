@@ -6,6 +6,7 @@
 
 | 文档 | 内容 |
 | --- | --- |
+| [真机连拍文件部署](../../report/2026-11-04-fx30-device-burst/README.md) | WBI真实清头、2KB原生pwrite、七字节差异、完整USB读回等于QEMU v7、只读恢复与清理；重启/拍摄待验 |
 | [hevc30-menu-binary.md](hevc30-menu-binary.md) | HS菜单、model/exclusion身份、原锁inhibition、统一登记和缓存 |
 | [hevc30-quality-binary.md](hevc30-quality-binary.md) | 30/25合法画质、原setter/提示/ENTER路由与原24p保护 |
 | [hevc30-consumers-binary.md](hevc30-consumers-binary.md) | 11处普通MPR生产者、原状态通知和远端列表 |

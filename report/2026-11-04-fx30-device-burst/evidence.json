@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "date": "2026-11-04",
+  "model": "ILME-FX30",
+  "firmware": "6.01",
+  "internal_version": "31182_15.2025122501",
+  "scope": "real device; owner-authorized WBI invalidation and fixed seven-byte burst-v7 appFw update",
+  "selected_profile": "appfw-native-burst-menu-v7-seven-byte-speed",
+  "root": {
+    "uid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "payload_sha256": "b1ab293b27d73d1e541e643312a01d3be951455c86380680e5272455116e658e"
+  },
+  "original_appfw": {
+    "bytes": 79032104,
+    "sha256": "72d9136ff0ace1a10220f3da354fb61b1b8aa61236b62f5a42d5cbe4afb24883",
+    "matches_local_original_byte_for_byte": true,
+    "device_appfw_written": false
+  },
+  "patched_appfw": {
+    "bytes": 79032104,
+    "sha256": "ab0333be5f3b467ea80ed0b6eb1aa635b7103a10f5c18710941e5a2ff8b79886",
+    "matches_qemu_v7_byte_for_byte": true,
+    "changed_file_offsets": [
+      "0x37a963c",
+      "0x37e0cd4",
+      "0x4315db2",
+      "0x4373295",
+      "0x43732e5",
+      "0x4373335",
+      "0x4373385"
+    ],
+    "changed_bytes": 7,
+    "before_values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "after_values": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "file_size_unchanged": true,
+    "device_appfw_write_verified": true,
+    "cold_boot_verified": false,
+    "capture_verified": false
+  },
+  "wbi": {
+    "firmware": "31182_15.2025122501",
+    "backend": "*wbi4",
+    "mode_before": 2,
+    "mode_after": 0,
+    "logical_header_before_magic": "WBI2",
+    "logical_header_512_bytes_zero_verified": true,
+    "raw_encrypted_view_changed": true,
+    "header_backups_saved": true,
+    "views": {
+      "cnflasha5": {
+        "bytes": 512,
+        "before_sha256": "99dd864e6176571de4ef81a789e0ff55d0ae878ba9e6936705273c34ba7861ad",
+        "after_sha256": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+        "all_zero": true,
+        "changed": true
+      },
+      "pnflasha5": {
+        "bytes": 512,
+        "before_sha256": "26fb99d704f6777de4d31339b43c908a87637a26614690b6d710f178a93e17d9",
+        "after_sha256": "c91826d12e1462e540e1f2df83d94621cc834cf9dc259deb445cb8a74ce3cc5e",
+        "all_zero": false,
+        "changed": true
+      }
+    }
+  },
+  "write_method": {
+    "fixed_offset_pwrite64": true,
+    "o_trunc_used": false,
+    "full_file_replacement": false,
+    "new_segments_or_relocations": false,
+    "usr_temporarily_remounted_rw": true,
+    "usr_restored_ro_readback_verified": true,
+    "native_helper_bytes": 2120,
+    "native_helper_sha256": "eab2baf539c0ba0bf535930c5f5cc3f7033d72e285b6fcfeef8caa24f43a4fdf"
+  },
+  "final_state": {
+    "appfw_sha256": "ab0333be5f3b467ea80ed0b6eb1aa635b7103a10f5c18710941e5a2ff8b79886",
+    "wbi_mode": 0,
+    "logical_wbi_header_still_zero": true,
+    "usr_readonly": true,
+    "apply_script_helper_and_work_dirs_absent": true,
+    "boot_id_baseline_sha256": "c0f3661312a3506b41d543f6839e503896f8b61130955711970afa598b27fcbc",
+    "cold_boot_verified": false,
+    "fresh_process_loading_verified": false,
+    "capture_verified": false,
+    "burst_fps_verified": false
+  },
+  "cleanup": {
+    "before": {
+      "/tmp/jiritsu/libJit.so": null,
+      "/log/a7c2-jiritsu.request": 1,
+      "/log/a7c2-jiritsu.start": 1,
+      "/log/a7c2-jiritsu.status": 1,
+      "/log/a7c2-jiritsu.out": 1
+    },
+    "remaining": []
+  },
+  "not_modified": {
+    "cp": true,
+    "boot_scripts": true,
+    "ld_so_preload": true,
+    "hevc": true,
+    "sd_partitioning_or_format": true,
+    "log_appfw_symlink": true
+  },
+  "tests": {
+    "native_and_transaction_host": "43 passed",
+    "libjit_target_mount_matching_host": "33 passed",
+    "unchanged_qemu_v7_repeated": false,
+    "qemu_reference": "report/2026-11-04-fx30-burst-speed/evidence.json"
+  },
+  "failures_preserved": [
+    {
+      "step": "initial script upload",
+      "outcome": "mass auth passed; 30s service wait timed out; service later appeared and retry succeeded; no file write occurred before this failure"
+    },
+    {
+      "step": "first dd-based transaction",
+      "exit_status": 20,
+      "reason": "DD_NOTRUNC capability guard rejected before appFw writes",
+      "usr_ro_restored": true
+    },
+    {
+      "step": "native host test fixture",
+      "outcome": "initial overly broad path assertion fixed; production helper unchanged; final 43 tests passed"
+    }
+  ],
+  "reference": {
+    "url": "https://github.com/QAQLeonard/a7c2-fl23-research",
+    "commit": "ef7db116e13e37be91e9af20360dc9bba8d64a9b",
+    "installer_executed": false,
+    "method_reviewed": "fixed-window inode-preserving openat O_RDWR/pwrite64/fsync/readback/rollback/remount ro"
+  },
+  "artifacts": {
+    "fx30-burst-pwrite.c": "5e1d535358fcf1b557c1e65d40254e7da1776930c98527a9187e8a3a464f4b5d",
+    "fx30-burst-pwrite": "eab2baf539c0ba0bf535930c5f5cc3f7033d72e285b6fcfeef8caa24f43a4fdf",
+    "apply-burst-v7.sh": "d66497237d8a78f1d8d31d33cccdff58835a08f899fd29045d88d37b7fc00b38",
+    "build-pwrite.sh": "491ecdd05bc6d4ce07deb4b531b59c3c91066f50f29eb3ffea8fef16935e1542",
+    "pwrite-test-bridge.h": "f75a0184759a11cbce245d3f6a11cda72d5fbf9c40112c0435a201791fb90679",
+    "test_apply_burst.py": "0ce3b51bad1dd069cda787abeb78dc127dad9e9ad44444f60c6fd8b1c191916a",
+    "BUILD.txt": "6791603b70fa01ea7c3ce82f6bf7e9f7b4230353b7e96c4100d9249f17461f8e",
+    "host-test-results.json": "453463550fd6d334503b589ab0e0e57b75fa7010fd3f57c1b4e0a06c9a97abb3"
+  },
+  "private_proof_files": {
+    "analysis/output/fx30-device-20261104/preflight/output.bin": "39a16ccc42f37246a6691a53e55118282cbf2093f160ee00fdae68be77e4f1d2",
+    "analysis/output/fx30-device-20261104/drop-wbi/output.bin": "5507fb0b1a9316044a2f18ba0ef3794ad3451d624d8b951b68033a733ffed882",
+    "analysis/output/fx30-device-20261104/apply-burst-v7/output.bin": "499edf9e5e3be30af807d9a40606cb4a33a0642baee243f4060618fcfa4c76eb",
+    "analysis/output/fx30-device-20261104/apply-burst-v7-native/output.bin": "7b55b264e2f4d49ea690209cbd5d0330ebb5d95328c04555e9f5db39d24cf57e",
+    "analysis/output/fx30-device-20261104/patched-appfw-readback/result.json": "dd0534eb2816428a0d30e447a2950d13ef17f58ad42549a7578b55d2dbcdd11f",
+    "analysis/output/fx30-device-20261104/final-state/output.bin": "51959bd847d69de6cbb14e75ddfd2424a16b2b496bb8fde6aa240549dc879d0a",
+    "analysis/output/fx30-device-20261104/final-cleanup-verified.json": "33468fb8d570d0709b68463a9d12cf563fdf5b0f52ea0ca768c00038bfebead1"
+  },
+  "commit_or_push_performed": false
+}

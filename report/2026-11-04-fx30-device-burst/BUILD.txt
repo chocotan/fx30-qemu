@@ -1,0 +1,5 @@
+artifact: fx30-burst-pwrite
+aarch64-linux-gnu-gcc (GCC) 16.1.0
+command: aarch64-linux-gnu-gcc -std=c11 -Os -Wall -Wextra -Werror -ffreestanding -fno-builtin -fno-stack-protector -fno-pie -fno-unwind-tables -fno-asynchronous-unwind-tables -nostdlib -nostartfiles -static -no-pie -s -Wl,-e,_start,--build-id=none,-z,max-page-size=4096 -o fx30-burst-pwrite fx30-burst-pwrite.c
+bytes: 2120
+eab2baf539c0ba0bf535930c5f5cc3f7033d72e285b6fcfeef8caa24f43a4fdf  fx30-burst-pwrite

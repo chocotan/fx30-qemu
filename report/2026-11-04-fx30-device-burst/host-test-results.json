@@ -1,0 +1,56 @@
+{
+  "scope": "host-only fixed seven-byte FX30 burst-v7 transaction repair",
+  "native_helper": {
+    "path": "fx30-burst-pwrite",
+    "bytes": 2120,
+    "sha256": "eab2baf539c0ba0bf535930c5f5cc3f7033d72e285b6fcfeef8caa24f43a4fdf",
+    "architecture": "AArch64 ELF64 little endian, ET_EXEC",
+    "entry": "0x4000b0",
+    "dynamic_loader": false,
+    "needed_libraries": [],
+    "undefined_symbols": [],
+    "target": "/usr/lib/appFw.so",
+    "target_bytes": 79032104,
+    "arguments": ["no arguments: apply", "--rollback"],
+    "open_flags": "O_RDWR | O_NOFOLLOW | O_CLOEXEC (no O_TRUNC)",
+    "offsets_hex": ["0x37a963c", "0x37e0cd4", "0x4315db2", "0x4373295", "0x43732e5", "0x4373335", "0x4373385"]
+  },
+  "transaction_script_sha256": "d66497237d8a78f1d8d31d33cccdff58835a08f899fd29045d88d37b7fc00b38",
+  "verification": {
+    "command": "python3 -m pytest final/fx30-qemu/report/2026-11-04-fx30-device-burst/test_apply_burst.py -q --tb=short --color=no -p no:cacheprovider",
+    "result": "43 passed in 13.23s",
+    "private_backup_sha256_after_tests": "72d9136ff0ace1a10220f3da354fb61b1b8aa61236b62f5a42d5cbe4afb24883",
+    "private_backup_unchanged": true,
+    "canonical_patched_sha256": "ab0333be5f3b467ea80ed0b6eb1aa635b7103a10f5c18710941e5a2ff8b79886",
+    "injected_failure_coverage": [
+      "fourth write failure with all seven rollback writes and original error preserved",
+      "partial rollback failure, remaining rollback writes still attempted",
+      "zero-length and failed pread/pwrite, fsync failure and close failure",
+      "lost write detected by helper readback",
+      "delayed lost write detected by shell full-file SHA and rolled back",
+      "EINTR retries for openat, fstat, pread64, pwrite64 and fsync",
+      "preimage, size, regular-file and symlink refusal before any helper write",
+      "firmware, Uid/Gid, original SHA, WBI header/mode/backend, initial mount and helper SHA guards",
+      "RW/RO remount errors and exact temporary/helper/script cleanup failures"
+    ],
+    "initial_test_failure": {
+      "result": "1 passed, 42 setup errors in 22.87s",
+      "cause": "test-only forbidden-prefix assertion HELPER=/tmp/ also matched the intended pytest temporary path",
+      "fix": "check the real device prefix HELPER=/tmp/jiritsu/ instead",
+      "production_helper_changed_for_this_failure": false
+    },
+    "shell_syntax": "sh -n passed for transaction and build script",
+    "startup_disassembly": "mov x0, sp; bl burst_start; mov x8, #94; svc #0",
+    "hardware_execution": false,
+    "usb_access": false,
+    "vm_execution": false
+  },
+  "handoff": {
+    "upload_helper_to": "/tmp/jiritsu/fx30-burst-pwrite",
+    "upload_script_to": "/tmp/jiritsu/apply-burst-v7.sh",
+    "host_must_read_back_and_pin_uploads_before_execution": true,
+    "shell_hashes_helper_before_remount_rw": true,
+    "helper_deleted_only_after_any_rollback_and_ro_restore_attempt": true,
+    "full_device_readback_and_cold_boot_validation": "parent responsibility; not performed by this worker"
+  }
+}
