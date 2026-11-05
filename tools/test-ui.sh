@@ -21,3 +21,21 @@ cc "${flags[@]}" "$src/test-fx30-osd.c" -o "$checks/osd"
 "$checks/osd"
 cc "${flags[@]}" -DFX30_DRIVE_MODE_SELFTEST "$src/fx30-drive-mode.c" -o "$checks/drive-mode"
 "$checks/drive-mode"
+cc "${flags[@]}" -std=c11 -Wall -Wextra -Werror -no-pie "$src/test-fx30-rm-file.c" -o "$checks/rm-file"
+for slot in 0 1 2; do
+ for present in unset 1 0; do
+  case_dir="$(mktemp -d "$checks/rm.XXXXXXXX")"
+  (cd -- "$case_dir" && "$checks/rm-file" normal "$present" "$slot")
+ done
+done
+for present in 1 0; do
+ for mode in fork wrongfree allocfail sendfail regfail rollback retained badbacking symlink claim; do
+  case_dir="$(mktemp -d "$checks/rm.XXXXXXXX")"
+  (cd -- "$case_dir" && "$checks/rm-file" "$mode" "$present" 2)
+ done
+done
+for invalid in '' 2 -1 true false 01 ' 0' '0 ' unsetx; do
+ case_dir="$(mktemp -d "$checks/rm.XXXXXXXX")"
+ (cd -- "$case_dir" && "$checks/rm-file" invalid "$invalid" 2)
+done
+printf 'FX30_RM_FILE_SELFTEST_PASS cases=38\n'

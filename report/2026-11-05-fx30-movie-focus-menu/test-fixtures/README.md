@@ -61,7 +61,7 @@ export LD_PRELOAD="/simulation/virtual-lens-context.so /simulation/menu-observe.
 
 ## 原事件、读回与收尾
 
-[menu_console.py](menu_console.py)是最终有界驱动，依赖仓库现有 `fx30_qemu.Guest`。它验证guest完整appFw SHA；等待原输入注册后，经原 Infra20 release 清掉本实验C3 repeat；以明确请求启用能力输入上下文。它不写FocusMode或其禁止输出。
+[menu_console.py](menu_console.py)是最终有界驱动，依赖仓库现有 `fx30_qemu.Guest`。它验证guest完整appFw SHA；等待原输入注册后读回已确证C3 GPIO初始释放位，**不发送人工C3边沿**；以明确请求启用能力输入上下文。它不写FocusMode或其禁止输出。原Delete键用于Creators App首设页脚，按已核对raw `0x1f8` 经原Infra20接收路径成对发送。`--state` 只读内存，`--backup` 才另读原Backup；内存helper不链接无关Sony IPC/Backup库。
 
 一次只运行一个driver。运行输出写入已忽略的 `runtime/analysis/menu-runs/movie-focus-context/`。例如在第一个终端启动自己的候选CPIO：
 
@@ -72,7 +72,7 @@ python3 report/2026-11-05-fx30-movie-focus-menu/test-fixtures/menu_console.py \
   --virtual-lens-context
 ```
 
-等待 `MENU_CONSOLE_READY` 后，第二个终端发送原菜单按下／释放；下列是本次候选完整顺序，名称同时用于收集证据：
+**当前Fn已通过**：须保留原AP实际生成的数据库卡，再让官方未同意配置走原首设。详细构建、只读 `--export-card`、原隐私按钮及Fn五档输入见[首设复现](../first-setup-reproduction.md)，结果见[恢复报告](../fn-followup.md)和[机器证据](../fn-recovery-validation.json)。以下MENU顺序保留用于前一轮对照；不要用每次空白卡启动代替已准备的原数据库卡。
 
 ```sh
 R=report/2026-11-05-fx30-movie-focus-menu/test-fixtures/menu_request.py
@@ -96,4 +96,4 @@ python3 report/2026-11-05-fx30-movie-focus-menu/collect-validation.py \
   /host/baseline-run /host/candidate-run /host/unsupported-lens-run /host/image-pair.json
 ```
 
-收集器要求完整hex字节、两个能力输入、五档双读回、相同counterpart、输入无失败及三次正常QMP退出。原LCD列表由主线人工看图复核，不以文件存在冒充画面正确。构建/路径适配后的driver保留实际实验的事件提交和退出流程；后续仅新增Fn三个原门与有界动作日志的只读采样，未重复旧五档VM。Fn实际未打开的结果见 [补充报告](../fn-followup.md)。
+收集器要求完整hex字节、两个能力输入、五档双读回、相同counterpart、输入无失败及三次正常QMP退出。原LCD列表由主线人工看图复核，不以文件存在冒充画面正确。构建/路径适配后的driver保留实际实验的事件提交和退出流程；旧Fn未通过记录保持原样，新原首设/Fn五档验收见[恢复报告](../fn-followup.md)。`fn-trace.so` 曾干扰原MENU，最终不加载；局部prologue自测不代表整个观察器透明。

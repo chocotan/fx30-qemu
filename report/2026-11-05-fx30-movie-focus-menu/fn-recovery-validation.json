@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "date": "2026-11-06",
+  "original_run": "menu-20261106-053324-burst-movie-focus-mode",
+  "fn_menu_open_verified": true,
+  "fn_to_focus_verified": true,
+  "original_first_setup_completed": true,
+  "privacy_transitions": [
+    {
+      "request": "00-clean-original-language",
+      "live": 0,
+      "snapshot": 0,
+      "backup_hex": "00"
+    },
+    {
+      "request": "02-clean-original-privacy-accept",
+      "live": 1,
+      "snapshot": 1,
+      "backup_hex": "01"
+    },
+    {
+      "request": "10-clean-creators-close",
+      "live": 2,
+      "snapshot": 2,
+      "backup_hex": "02"
+    },
+    {
+      "request": "clean-final-fn-panel-and-privacy",
+      "live": 2,
+      "snapshot": 2,
+      "backup_hex": "02"
+    }
+  ],
+  "focus_mode_roundtrips": [
+    {
+      "mode": "AFS",
+      "value": 0,
+      "commit": {
+        "live": 0,
+        "snapshot": 0,
+        "whole_inhibit": 0,
+        "value_inhibit_0_through_6": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_32_bytes": "0000000000000000010000000000000001000100020000000200000002000000"
+      },
+      "reopen": {
+        "live": 0,
+        "snapshot": 0,
+        "whole_inhibit": 0,
+        "value_inhibit_0_through_6": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_32_bytes": "0000000000000000010000000000000001000100020000000200000002000000"
+      }
+    },
+    {
+      "mode": "AFA",
+      "value": 1,
+      "commit": {
+        "live": 1,
+        "snapshot": 1,
+        "whole_inhibit": 0,
+        "value_inhibit_0_through_6": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_32_bytes": "0100000001000000010000000000000001000100020000000200000002000000"
+      },
+      "reopen": {
+        "live": 1,
+        "snapshot": 1,
+        "whole_inhibit": 0,
+        "value_inhibit_0_through_6": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_32_bytes": "0100000001000000010000000000000001000100020000000200000002000000"
+      }
+    },
+    {
+      "mode": "AFC",
+      "value": 2,
+      "commit": {
+        "live": 2,
+        "snapshot": 2,
+        "whole_inhibit": 0,
+        "value_inhibit_0_through_6": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_32_bytes": "0200000002000000010000000000000001000100020000000200000002000000"
+      },
+      "reopen": {
+        "live": 2,
+        "snapshot": 2,
+        "whole_inhibit": 0,
+        "value_inhibit_0_through_6": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_32_bytes": "0200000002000000010000000000000001000100020000000200000002000000"
+      }
+    },
+    {
+      "mode": "DMF",
+      "value": 4,
+      "commit": {
+        "live": 4,
+        "snapshot": 4,
+        "whole_inhibit": 0,
+        "value_inhibit_0_through_6": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_32_bytes": "0400000004000000010000000000000001000100020000000200000002000000"
+      },
+      "reopen": {
+        "live": 4,
+        "snapshot": 4,
+        "whole_inhibit": 0,
+        "value_inhibit_0_through_6": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_32_bytes": "0400000004000000010000000000000001000100020000000200000002000000"
+      }
+    },
+    {
+      "mode": "MF",
+      "value": 6,
+      "commit": {
+        "live": 6,
+        "snapshot": 6,
+        "whole_inhibit": 0,
+        "value_inhibit_0_through_6": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_32_bytes": "0600000006000000010000000000000001000100020000000200000002000000"
+      },
+      "reopen": {
+        "live": 6,
+        "snapshot": 6,
+        "whole_inhibit": 0,
+        "value_inhibit_0_through_6": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_32_bytes": "0600000006000000010000000000000001000100020000000200000002000000"
+      }
+    }
+  ],
+  "appfw_sha256": "8d09a190c1eb3da9783f72fa5d1c638e5a3d5a50889b61498e56a34b8c4fe137",
+  "official_unaccepted_backup_sha256": "e92ace0c72d9720691c3a997d02bc12f25982bcddfd0813dbb5ff580826656a6",
+  "native_ap_generated_card_sha256": "a421a865826469e1b5f10121347a4712edc692f9c3df50da834ba53d7cc3cfaf",
+  "native_card_bytes": 134217728,
+  "result_json_sha256": "4c353ecb4598e88008569ff3fce3a76a05eb560de42cb8bbb2f7e6c588353a02",
+  "input_events": 94,
+  "qmp_shutdown_rc": 0,
+  "explicit_quit": true,
+  "synthetic_c3_edge_sent": false,
+  "physical_device_operations": false,
+  "capture_verified": false,
+  "autofocus_verified": false,
+  "image_sha256": {
+    "first-setup-language.png": "61c193b9ff6de46cf03064467a8e857927fef9f161975e602a7e89888abeed7d",
+    "first-setup-privacy.png": "8eb1c6286d2fe6b987d09b8d2623e6fa6635ba27f9c18c4ffd3ea2e99e809aee",
+    "fn-panel.png": "75b7fb1f19a3d7466674569eb72b4153458ab587a90b7e971766d7db95d41803",
+    "fn-focus-afs.png": "e2a8b5e5b9a012051fde26bd9f6d3315c24bc079c9a079212ad4ad60efb7bbae",
+    "fn-focus-afa.png": "aaa9d8e971ddd868e618bd4f18bc7323c3e8c6331c4e655d61f4e6f874560b02",
+    "fn-focus-afc.png": "c544b4ef667c8abe1227f4c2081f4b1a9144b1209dbd7e05ed56c9e8089406b7",
+    "fn-focus-dmf.png": "54ad534ad53f595e4d3720e0859e2b622f958573863dc38ce3e77f055de43afd",
+    "fn-focus-mf.png": "63e3d85119ae3b41d492dc9df703eac40f4f8a55db653ed2e6b610efd65a5714",
+    "menu-after-fn.png": "d6c326915db540f5c8f6a907cd7aadb79d235431a8b3c54c4e71b9570db17bf2"
+  },
+  "validation_boundary": "original AP GUI and parameters; no physical AF or media capture proof",
+  "image_manifest_sha256": "37c0fc0b2ae62ad6a493e07c5bcc00406a08ed3dcbcb2b43d7dc4fbaaffe4df9",
+  "card_export_receipt_sha256": "47d2d038ead65530e95e96a25b1b8f87ea5fe786e848fb18d64fd68f4218bbdd"
+}

@@ -17,7 +17,7 @@ for file in "${files[@]}"; do args+=("$src/$file.c"); done
 clang "${common[@]}" -shared -fPIC -DSYSTEM_SOUND_OWNER_LIBRARY "${args[@]}" "$src/device-models/system-sound-owner.c" "${libraries[@]}" -o "$out/menu-observe.so"
 for helper in ramfb-viewer seed-date-clock seed-power-on inject-key menu-readmem backup-dump; do
  extra=()
- if [[ "$helper" != ramfb-viewer ]]; then
+ if [[ "$helper" != ramfb-viewer && "$helper" != menu-readmem ]]; then
   extra=(-Wl,--no-as-needed "$root/usr/lib/libbackup.so" "$root/usr/lib/libosal_uipc.so" "$root/usr/lib/libosal_utm.so" -Wl,--allow-shlib-undefined)
  fi
  clang "${common[@]}" -Wl,-e,_start -Wl,--dynamic-linker=/lib/ld-linux-aarch64.so.1 "$src/$helper.c" "${extra[@]}" "${libraries[@]}" -o "$out/$helper"

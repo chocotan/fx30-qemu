@@ -18,7 +18,7 @@
 
 现用七字节连拍v7上再增量六字节，原视频菜单的 AF-S／AF-A／AF-C／DMF／MF 已逐项提交、重开并由原live/snapshot读回。两套对照使用相同的显式测试镜头能力输入；原镜头禁止由原引擎自行重算，未支持能力的负例保留。Area／Tracking不改，恢复脚本回到保留连拍的v7。物理AF、真实镜头兼容、实机部署和冷启动仍未验证。
 
-[原菜单证据、六字节实现与复现](report/2026-11-05-fx30-movie-focus-menu/README.md) · [部署与恢复脚本](report/2026-11-05-fx30-movie-focus-menu/device/README.md) · [区域只见两项的条件调查](report/2026-11-05-fx30-movie-focus-menu/area-two-items.md) · [Fn补图未通过的原记录](report/2026-11-05-fx30-movie-focus-menu/fn-followup.md)
+[原菜单证据、六字节实现与复现](report/2026-11-05-fx30-movie-focus-menu/README.md) · [部署与恢复脚本](report/2026-11-05-fx30-movie-focus-menu/device/README.md) · [区域只见两项的条件调查](report/2026-11-05-fx30-movie-focus-menu/area-two-items.md) · [Fn原首设恢复与五档实测](report/2026-11-05-fx30-movie-focus-menu/fn-followup.md)
 
 ## 像素位移原菜单（2026-11-05，QEMU设置链通过）
 

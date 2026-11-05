@@ -23,7 +23,7 @@
   "delivery": {
     "helper_sha256": "f32d4aafdd132da0f03f97e7ce81d7a33b01f2adf552e8b131c48312243464f1",
     "helper_bytes": 2664,
-    "final_driver_event_vm_flow_identical_to_actual_experiment": false,
+    "final_driver_event_vm_flow_identical_to_actual_experiment": true,
     "all_relative_report_links_exist": true,
     "original_firmware_unchanged": true,
     "script_sync_check": 0,
@@ -39,7 +39,17 @@
   "physical_deployment_executed": false,
   "autofocus_verified": false,
   "capture_verified": false,
-  "publication_clean_tree_tests": {
+  "publication_source_binding": "The 2026-11-05 tree/result fields are historical MENU evidence. Current Fn recovery uses the new original-AP run, strict collector and manifest; final Python/C/header/shell source objects are tested from an isolated release tree before commit.",
+  "historical_fn_followup": {
+    "menu_open_verified": false,
+    "fn_to_focus_verified": false,
+    "original_action": 0,
+    "original_return": "0x407 SCREEN_NONE",
+    "input_gate_ignored": 0,
+    "input_gate_return": 0,
+    "qmp_shutdown_rc": 0
+  },
+  "historical_publication_clean_tree_tests": {
     "tree": "acc6493a349795f263b48df29b71fcf62e6444c5",
     "pytest_rc": 0,
     "tests": 293,
@@ -50,13 +60,43 @@
     "lens_asan_ubsan": "PASS"
   },
   "fn_followup": {
-    "menu_open_verified": false,
-    "fn_to_focus_verified": false,
-    "original_action": 0,
-    "original_return": "0x407 SCREEN_NONE",
-    "input_gate_ignored": 0,
-    "input_gate_return": 0,
-    "qmp_shutdown_rc": 0
+    "date": "2026-11-06",
+    "menu_open_verified": true,
+    "fn_to_focus_verified": true,
+    "original_first_setup_completed": true,
+    "privacy_live_snapshot_and_backup": [
+      0,
+      1,
+      2
+    ],
+    "fn_values_live_snapshot": [
+      0,
+      1,
+      2,
+      4,
+      6
+    ],
+    "whole_inhibit": 0,
+    "requests": 29,
+    "input_events": 94,
+    "qmp_shutdown_rc": 0,
+    "result_error": null,
+    "fn_trace_loaded": false,
+    "synthetic_c3_edge_sent": false,
+    "validation": "fn-recovery-validation.json"
   },
-  "publication_source_binding": "Final Python/C/header/shell/native-helper objects must match tested tree acc6493a349795f263b48df29b71fcf62e6444c5; later additions are docs, JSON and original PNG only."
+  "fn_recovery_host_checks": {
+    "qemu_launch_tests": 5,
+    "rm_asan_ubsan_scenarios": 38,
+    "native_ui_selftests": "PASS",
+    "guest_build": "PASS; GLIBC <=2.17; menu-readmem has no Sony IPC/Backup dependencies",
+    "export_and_backup_parser_selftests": "PASS",
+    "review_model": "jkl/gpt-6.1-sol",
+    "review_thinking": "max",
+    "review_P1": 0,
+    "review_P2": 0,
+    "review_additional_request_negatives": 10,
+    "review_additional_crc_negative": 1,
+    "script_sync_check": 0
+  }
 }

@@ -198,6 +198,9 @@ class Guest:
                 '-device', 'loader,file=%s,addr=%#x' % (self.dtb, DTB_ADDR),
                 '-device', 'loader,file=%s,addr=%#x,force-raw=on' % (self.kernel, KERNEL_ADDR),
                 '-device', 'loader,file=%s,addr=%#x,force-raw=on' % (self.rootfs, INITRD_ADDR),
+                # shortcut: GPIO RDATA is RAM-backed; model the full bank when GPIO host input is added.
+                # Only active-low C3 (bank 17, bit 18) starts released; other reset-zero bits stay zero.
+                '-device', 'loader,addr=0xf102e010,data=0x40000,data-len=4,data-be=off',
                 '-device', 'loader,addr=%#x,cpu-num=0' % KERNEL_ADDR,
                 '-kernel', str(self.kernel), '-initrd', str(self.rootfs),
                 '-append', self.cmdline]

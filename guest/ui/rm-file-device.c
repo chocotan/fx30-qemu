@@ -32,9 +32,9 @@ static struct {
     void *receiver;
     unsigned int subscriber;
     unsigned int image_bytes;
-    unsigned int slot;
+    unsigned int slot,present;
     unsigned long long hash,serial,queries,types,subscriptions,notifications;
-} state={.fd=-1,.slot=1};
+} state={.fd=-1,.slot=1,.present=1};
 static struct {void *p;unsigned int owner,destination,bytes;unsigned long long serial;long sender;} leases[16];
 static unsigned int u16(const unsigned char *p){return p[0]|(unsigned int)p[1]<<8;}
 static unsigned int u32(const unsigned char *p){return u16(p)|(unsigned int)u16(p+2)<<16;}
@@ -103,22 +103,24 @@ static void dispatch(void *request,unsigned long arg){
             memset(reply+24,0,112);put32(reply+24,1);
             for(unsigned int i=0;i<3;i++)put32(reply+28+i*36,i);
             /* FX30 slot1 maps to /nondev/rm3; slot2 maps to /nondev/rm2.
-               Exactly one logical RM owns the disposable card backing. */
+               Opcode9 describes port capabilities, even while the card is absent. */
             unsigned char *r=reply+28+state.slot*36;put32(r+4,1);put32(r+8,2);put32(r+16,0x20);
             result=0;outbytes=112;state.queries++;
         } else if(opcode==2 && payload==8 && u32(in+24)>=0x101 && u32(in+24)<=0x103){
-            memcpy(reply+24,in+24,8);put32(reply+28,3);result=0;outbytes=8;state.types++;
+            /* MediaCommon+0x3a084 queries type; +0x3bef8/0x3bf48 maps type0 to NO_MEDIA. */
+            memcpy(reply+24,in+24,8);put32(reply+28,state.present?3:0);result=0;outbytes=8;state.types++;
         } else if(opcode==3 && payload==4 && (!u32(in+24) || local_queue(u32(in+24)))){
             state.subscriber=u32(in+24);memcpy(reply+24,in+24,4);result=0;outbytes=4;
             notify=state.subscriber;state.subscriptions++;
-        }
+        } else if(!state.present)result=NO_MEDIA;
         pthread_mutex_lock(&mutex);if(state.faults){result=SYSTEM_ERROR;outbytes=0;notify=0;}pthread_mutex_unlock(&mutex);
         put16(reply+6,outbytes);put32(reply+12,result);
-        char line[320];snprintf(line,sizeof line,"tid=%ld request=%p bytes=%u opcode=%u payload=%u reply_queue=%#x result=%#x backing_bytes=%u queries=%llu types=%llu subscriptions=%llu",
-            syscall(SYS_gettid),request,n,opcode,payload,dst,result,state.image_bytes,state.queries,state.types,state.subscriptions);
+        char line[340];snprintf(line,sizeof line,"tid=%ld request=%p bytes=%u opcode=%u payload=%u reply_queue=%#x result=%#x backing_bytes=%u present=%u queries=%llu types=%llu subscriptions=%llu",
+            syscall(SYS_gettid),request,n,opcode,payload,dst,result,state.image_bytes,state.present,state.queries,state.types,state.subscriptions);
         event("REQUEST ",line);
         if(local_queue(dst) && !emit(dst,dst,NATIVE_RM_FILE_SID,reply,24+outbytes,request,"REPLY_QUEUED ") && notify){
-            unsigned char initial[7]={2};initial[3]=(unsigned char)(1U<<state.slot);initial[4+state.slot]=2;
+            /* MediaDetect+0x10cb8: enable bit; +0x10ccc/+0x10d1c: insertion bit1. */
+            unsigned char initial[7]={2};initial[3]=(unsigned char)(1U<<state.slot);initial[4+state.slot]=state.present?2:0;
             if(!backing() && !emit(notify,notify,notify,initial,7,request,"INITIAL_QUEUED "))state.notifications++;
         }
     }
@@ -164,7 +166,12 @@ int native_rm_file_start(const char *path,const char *claim,const struct full_im
     if(state.attempted){int rc=state.started?0:-1;pthread_mutex_unlock(&mutex);return rc;}
     state.attempted=1;if(io)state.io=*io;pthread_mutex_unlock(&mutex);
     const char *image_env=getenv("MENU_RM_FILE_IMAGE"),*claim_env=getenv("MENU_RM_FILE_CLAIM");
-    const char *slot_env=getenv("MENU_RM_FILE_SLOT");
+    const char *slot_env=getenv("MENU_RM_FILE_SLOT"),*present_env=getenv("MENU_RM_FILE_PRESENT");
+    state.present=1;
+    if(present_env){
+        if(!strcmp(present_env,"0"))state.present=0;
+        else if(strcmp(present_env,"1")){event("FAILED ","MENU_RM_FILE_PRESENT must be 0 or 1");return -1;}
+    }
     state.slot=1;
     if(slot_env){
         if(!strcmp(slot_env,"0"))state.slot=0;
@@ -206,8 +213,8 @@ int native_rm_file_start(const char *path,const char *claim,const struct full_im
         event("FAILED ","real callback stat verification failed");goto fail;
     }
     pthread_mutex_lock(&mutex);state.started=1;pthread_mutex_unlock(&mutex);char line[260];
-    snprintf(line,sizeof line,"pid=%ld receiver=%p callback_count=%u image_bytes=%u initial_fnv64=%016llx virtual_rm=%u virtual_mmc_selector=0x20 global_dummy_nand_unsupported=1 original_cp_task=0",
-             (long)state.pid,state.receiver,stats[1],state.image_bytes,state.hash,state.slot+1);event("STARTED ",line);return 0;
+    snprintf(line,sizeof line,"pid=%ld receiver=%p callback_count=%u image_bytes=%u initial_fnv64=%016llx virtual_rm=%u present=%u virtual_mmc_selector=0x20 global_dummy_nand_unsupported=1 original_cp_task=0",
+             (long)state.pid,state.receiver,stats[1],state.image_bytes,state.hash,state.slot+1,state.present);event("STARTED ",line);return 0;
 fail:
     stop_worker();
     if(state.fd>=0){close(state.fd);state.fd=-1;}event("FAILED ","backing or original queue startup validation failed");return -1;

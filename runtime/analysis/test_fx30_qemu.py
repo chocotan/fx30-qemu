@@ -82,3 +82,36 @@ def test_kemco_tokens_only_forwards_memrsv_by_default():
     assert 'exception.stop=1' not in line
     included = fx30_qemu.build_cmdline(KEMCO, 1024, include=('cfg.uart=1',))
     assert 'cfg.uart=1' in included
+
+
+def test_guest_releases_only_confirmed_initial_c3_gpio(tmp_path, monkeypatch):
+    import shutil
+    import types
+
+    root = tmp_path / 'menu-root'
+    (root / 'system').mkdir(parents=True)
+    (root / 'seed-setting').mkdir()
+    (root / 'system/vmlinux.bin').write_bytes(b'kernel')
+    (root / 'seed-setting/kemco.txt').write_text('kemco\nmemrsv=0x1000@0x400000000\n')
+    cpio = tmp_path / 'ui.cpio'
+    cpio.write_bytes(b'cpio')
+    qemu = tmp_path / 'qemu'
+    qemu.write_bytes(b'not executed')
+    monkeypatch.setattr(fx30_qemu, 'QEMU', qemu)
+    monkeypatch.setattr(fx30_qemu, 'build_dtb', lambda base, output, *args, **kwargs: output)
+    launched = []
+    def capture(args, **kwargs):
+        launched.append(args)
+        return types.SimpleNamespace()
+    monkeypatch.setattr(fx30_qemu.subprocess, 'Popen', capture)
+    guest = fx30_qemu.Guest(tmp_path / 'run', cpio)
+    try:
+        devices = [launched[0][i + 1] for i, word in enumerate(launched[0][:-1]) if word == '-device']
+        values = [device for device in devices if device.startswith('loader,') and ',data=' in device]
+        assert values == ['loader,addr=0xf102e010,data=0x40000,data-len=4,data-be=off']
+        assert int('40000', 16).bit_count() == 1
+        assert any('cpu-num=0' in device for device in devices)
+        assert launched[0][launched[0].index('-m') + 1] == str(fx30_qemu.RAM_MB)
+    finally:
+        guest._log.close()
+        shutil.rmtree(guest._qmp_dir)
