@@ -1,0 +1,540 @@
+{
+  "schema": 1,
+  "topic_date": "2026-11-04",
+  "execution_date": "2026-11-05",
+  "scope": "local immutable originals, isolated CPU and full-system QEMU only; no USB/camera/physical SD operations",
+  "model": "ILME-FX30",
+  "firmware": "6.01",
+  "profile": "fx30-hevc30-menu-model-v4-compact-init",
+  "source": {
+    "bytes": 79032104,
+    "sha256": "72d9136ff0ace1a10220f3da354fb61b1b8aa61236b62f5a42d5cbe4afb24883"
+  },
+  "legacy": {
+    "bytes": 101963344,
+    "sha256": "8f3960ef9d1171ca5f2bb5354db59dea6f8f76d807ea5b26598757f67509e50b",
+    "preserved": true
+  },
+  "compact": {
+    "bytes": 79349864,
+    "sha256": "7456e394faf0b4fabeac84b2a0320ff8154711e3cc2e673f377f3f41bf67520d",
+    "growth_bytes": 317760,
+    "growth_kib": 310.3125,
+    "growth_percent": 0.40206445724891743,
+    "bytes_saved_vs_legacy": 22613480,
+    "growth_reduction_percent": 98.61429211852477,
+    "appended_size_ledger": [
+      {
+        "category": "existing_registry_owner_and_cache",
+        "bytes": 150156
+      },
+      {
+        "category": "menu_quality_normalization_data",
+        "bytes": 2756
+      },
+      {
+        "category": "existing_HEVC_RX_allocations",
+        "bytes": 1792
+      },
+      {
+        "category": "DT_INIT_shim",
+        "bytes": 80
+      },
+      {
+        "category": "new_program_headers",
+        "bytes": 560
+      },
+      {
+        "category": "RVA32_pointer_fixup_plan",
+        "bytes": 33856
+      },
+      {
+        "category": "alignment_padding",
+        "bytes": 128560
+      }
+    ]
+  },
+  "storage": {
+    "original_load_and_bss_mappings_preserved": true,
+    "original_section_headers_preserved": true,
+    "original_RELA_address_size_order_and_four_dynamic_tags_preserved": true,
+    "original_dynamic_relocations": 939407,
+    "existing_rela_addends_retargeted": 11,
+    "new_pointer_slots": 4232,
+    "new_dynamic_RELA_records_added": 0,
+    "dt_init_shim_bytes": 80,
+    "fixup_record_bytes": 8,
+    "fixup_table_bytes": 33856,
+    "link_time_va_limit_exclusive": 4294967296,
+    "ASLR_pointer_bits": 64,
+    "old_init_array_entries_preserved": 293,
+    "metadata_whitelist": [
+      {
+        "after": "0000ba0400000000",
+        "before": "4000000000000000",
+        "offset": 32,
+        "reason": "e_phoff",
+        "size": 8
+      },
+      {
+        "after": "0a00",
+        "before": "0600",
+        "offset": 56,
+        "reason": "e_phnum",
+        "size": 2
+      },
+      {
+        "after": "0007dd0900000000",
+        "before": "c01c590100000000",
+        "offset": 74350656,
+        "reason": "dynamic:0xc",
+        "size": 8
+      }
+    ]
+  },
+  "semantic_equivalence": {
+    "business_edits": 93,
+    "all_effective_relative_targets_equal_legacy": true,
+    "non_RELA_business_records_and_component_chunk_bytes_equal_legacy": true,
+    "legacy_binary_sha_unchanged": true,
+    "static_checks": {
+      "consumers": {
+        "component": "FX30 ordinary HS30/25 consumers",
+        "producer_count": 11,
+        "producers": [
+          "sequence_mode_transition",
+          "sequence_set_double_slot_settings",
+          "sequence_set_movie_format",
+          "sequence_set_proxy_setting",
+          "sequence_boot",
+          "sequence_set_movie_rec_param",
+          "sequence_set_audio_recording",
+          "sequence_set_external_mic_audio_format",
+          "sequence_set_embedded_lut",
+          "sequence_set_movie_rec_param_meta",
+          "sequence_set_eframing"
+        ],
+        "quality_outputs": {
+          "14": [
+            15,
+            1
+          ],
+          "17": [
+            13,
+            0
+          ],
+          "24": [
+            8,
+            0
+          ],
+          "27": [
+            5,
+            0
+          ]
+        },
+        "recording_verified": false,
+        "remote_new_hs_ids": {
+          "2": 4168,
+          "3": 4169
+        },
+        "remote_owner": 33,
+        "remote_stack_bytes": 112,
+        "runtime": "not started",
+        "status": "PASS",
+        "system_frequency": "unlocated; not patched",
+        "uncovered": [
+          "system-frequency callback",
+          "other producer shapes",
+          "shared query/encoder parameter matching",
+          "VM and recorded output"
+        ]
+      },
+      "exclusion": {
+        "inhibition_not_cleared": true,
+        "metadata_and_domains_unchanged": true,
+        "new_quality_normalization_islands": 1,
+        "quality_24_mapping": {
+          "14": 16
+        },
+        "quality_30_mapping": {
+          "16": 14,
+          "23": 24
+        },
+        "standard_normalization_rules_added": 4,
+        "status": "PASS"
+      },
+      "matching": {
+        "component": "FX30 ordinary HS30/25 shared query",
+        "encoder_matching_verified": false,
+        "old_rates": "original SUB, guards and tables retained",
+        "query_outputs": {
+          "14": [
+            140,
+            7,
+            37
+          ],
+          "17": [
+            100,
+            5,
+            12
+          ],
+          "24": [
+            50,
+            5,
+            14
+          ],
+          "27": [
+            30,
+            5,
+            41
+          ]
+        },
+        "query_patch_verified": true,
+        "rate_register": "original W22 preserved",
+        "recording_verified": false,
+        "runtime": "not started",
+        "status": "PASS"
+      },
+      "menu": {
+        "active_pointers_checked": 4198,
+        "capture_verified": false,
+        "exclusion_pid": 194,
+        "extra_ids": [
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          4170
+        ],
+        "inhibition_decl_offsets": [
+          11,
+          12
+        ],
+        "menu_rows": 8,
+        "menu_runtime_verified": false,
+        "model_pid": 924,
+        "new_ids": [
+          4168,
+          4169
+        ],
+        "old_rows_preserved": 6,
+        "owner": 33,
+        "primary_cache_bytes": 100104,
+        "quality_followup": 31808644,
+        "registry_capacity": 4171,
+        "reserved_ids": [
+          4166,
+          4167
+        ],
+        "status": "PASS"
+      },
+      "quality": {
+        "enter_parent_new_rates": 42,
+        "enter_parent_table": "0x3086a20",
+        "new_row_id": "0x104a",
+        "old_rate4_qualities": [
+          16,
+          17,
+          23,
+          24,
+          27
+        ],
+        "ordinary_new_qualities": [
+          14,
+          17,
+          24,
+          27
+        ],
+        "ordinary_new_rates": [
+          2,
+          3
+        ],
+        "producer_verification": "separate component",
+        "quality_models": [
+          14,
+          16,
+          17,
+          23,
+          24,
+          27,
+          30
+        ],
+        "registration_rows": {
+          "0x104a": 165678624,
+          "0xae": 165678776,
+          "0xaf": 165678928,
+          "0xb0": 165679080,
+          "0xb1": 165679232,
+          "0xb2": 165679384,
+          "0xb3": 165679536
+        },
+        "registry_verification": "parent-owned; not claimed here",
+        "runtime": "not started",
+        "status": "PASS"
+      }
+    }
+  },
+  "validation": {
+    "python_regression": "237 passed, 5 subtests passed, no skips",
+    "regression_log_sha256": "292080aa7bf22cf206a82d6b3841d7771a19d305199c1318b3374c780b526a15",
+    "initializer_cpu_cases": 6,
+    "ASLR_bases": [
+      0,
+      4886691840,
+      546845802496
+    ],
+    "initializer_counts": [
+      0,
+      2
+    ],
+    "repeat_invocations_per_cpu_case": 2,
+    "arguments_stack_lr_callee_saved_and_original_init_verified": true,
+    "shipped_loader_ui_cases_passed": 2,
+    "input_events_consumed": 106,
+    "owned_qemu_pids_remaining": [],
+    "loader_and_original_ap_menu_verified_for_tested_paths": true,
+    "old_v3_eight_case_matrix_repeated": false,
+    "physical_device_operations": false,
+    "capture_verified": false,
+    "recording_verified": false,
+    "physical_asic_compatibility_verified": false,
+    "shipped_loader_sha256": "90b4fe734ba7faa08d4591b1363bff478e7bde399a821fc0b2d021c062a58a9a",
+    "generated_guest_uses_unchanged_original_loader": true,
+    "publication_source_subset_tests": "13 passed in 9.74s",
+    "publication_tested_source_tree": "a847dccd381f24ffcf7b7b354307631c62a457c5",
+    "publication_subset_excludes_unpublished_cp_and_combined_helpers": true,
+    "publication_tested_code_hashes_still_match": true
+  },
+  "runs": [
+    {
+      "case": "ntsc-140m",
+      "directory": "runtime/analysis/menu-runs/20261105-095930-fx30-hevc-compact-ntsc-140m",
+      "exit_code": 0,
+      "keys": [
+        "ENTER",
+        "MENU",
+        "LEFT",
+        "LEFT",
+        "DOWN",
+        "RIGHT",
+        "RIGHT",
+        "ENTER",
+        "UP",
+        "UP",
+        "ENTER",
+        "DOWN",
+        "ENTER",
+        "ENTER",
+        "DOWN",
+        "ENTER",
+        "DOWN",
+        "ENTER",
+        "UP",
+        "UP",
+        "ENTER",
+        "ENTER",
+        "MENU",
+        "MENU",
+        "MENU",
+        "ENTER",
+        "UP",
+        "DOWN",
+        "ENTER"
+      ],
+      "input_events_consumed": 58,
+      "all_callback_results_zero": true,
+      "native_getter_transitions": [
+        [
+          8,
+          0,
+          26,
+          24,
+          0,
+          1
+        ],
+        [
+          6,
+          0,
+          26,
+          24,
+          0,
+          1
+        ],
+        [
+          6,
+          2,
+          26,
+          24,
+          0,
+          1
+        ],
+        [
+          6,
+          2,
+          26,
+          14,
+          0,
+          1
+        ]
+      ],
+      "final_original_getters": [
+        6,
+        2,
+        26,
+        14,
+        0,
+        1
+      ],
+      "assets_sha256": "e6a745fe1b22952fc27cff3d9a8b1143df89cad195d33da80bf171adfc82fefe",
+      "cpio": {
+        "path": "ui.cpio",
+        "sha256": "67add3e5c999cd8031db9456157d527bf03798715c9f141c5902e15146b71d97",
+        "size": 746215424
+      },
+      "session_sha256": "3becfb4749f178a78c3db67481304521134ffa62b8c1c116eb3585613601ad9e",
+      "preload_sha256": "780c5716e1c16ea273a21dd4a749692d70bfd4f2789a6fe78906c3b23a38f779",
+      "ui_log_sha256": "f44548f94c633b30e460dc6cc78cc5135b0ea46f23f930706d99c002e504e9c1",
+      "console_sha256": "62a6fa506fb8ade0f15799d8c7a83177b3ccccf21650b356695ee4dd3ccbf565",
+      "host_receipt_sha256": "597ebcf467178d5b04a1344384568658a3538c755f9d3d9035b083cb5b02f564",
+      "normal_qmp_shutdown_no_error": true,
+      "images": {
+        "ntsc-29-97-140m.png": {
+          "source": "after-21.png",
+          "sha256": "a7bde723d05efcdf0e6b07f65da4cb4c592f5caa703e3143d6f336cade306cab",
+          "width": 640,
+          "height": 480,
+          "native_pixels_unmodified": true
+        },
+        "ntsc-rate-reentry.png": {
+          "source": "after-28.png",
+          "sha256": "9a5356d075d2064a24bd1ee52e49888df77a583af5efc5ae60eafbda5cda9c59",
+          "width": 640,
+          "height": 480,
+          "native_pixels_unmodified": true
+        }
+      }
+    },
+    {
+      "case": "pal-140m",
+      "directory": "runtime/analysis/menu-runs/20261105-100510-fx30-hevc-compact-pal-140m",
+      "exit_code": 0,
+      "keys": [
+        "ENTER",
+        "MENU",
+        "LEFT",
+        "LEFT",
+        "DOWN",
+        "RIGHT",
+        "RIGHT",
+        "ENTER",
+        "UP",
+        "UP",
+        "ENTER",
+        "DOWN",
+        "ENTER",
+        "ENTER",
+        "DOWN",
+        "ENTER",
+        "DOWN",
+        "ENTER",
+        "UP",
+        "UP",
+        "ENTER",
+        "ENTER",
+        "MENU",
+        "MENU"
+      ],
+      "input_events_consumed": 48,
+      "all_callback_results_zero": true,
+      "native_getter_transitions": [
+        [
+          8,
+          1,
+          26,
+          24,
+          1,
+          1
+        ],
+        [
+          6,
+          1,
+          26,
+          24,
+          1,
+          1
+        ],
+        [
+          6,
+          3,
+          26,
+          24,
+          1,
+          1
+        ],
+        [
+          6,
+          3,
+          26,
+          14,
+          1,
+          1
+        ]
+      ],
+      "final_original_getters": [
+        6,
+        3,
+        26,
+        14,
+        1,
+        1
+      ],
+      "assets_sha256": "6942ca9f8aca2d32b28bf4299087d26172b4064905fe1ea82e9fc3f75ec22df5",
+      "cpio": {
+        "path": "ui.cpio",
+        "sha256": "51259f912d8caed8b81fc73b40430693295ed0831cbed2286f04af1d8627679b",
+        "size": 743961600
+      },
+      "session_sha256": "7d6eaa7c4fd58eee3359eb80629f6f19b79a927fb74b30cc5e9adc65b8390836",
+      "preload_sha256": "780c5716e1c16ea273a21dd4a749692d70bfd4f2789a6fe78906c3b23a38f779",
+      "ui_log_sha256": "7474d4f15e1a64e3bbebad2306446a353b4e1f90f66f1695005b05a71a8cc62a",
+      "console_sha256": "c9893684e4f6ec5c15694f3b3f462962609e27837724dfead7bd3da0bd6b4c8d",
+      "host_receipt_sha256": "7085af9715c536833bdccb80f546494fde7d070ed0cf4046dd35505afb776f02",
+      "normal_qmp_shutdown_no_error": true,
+      "images": {
+        "pal-25-140m.png": {
+          "source": "after-21.png",
+          "sha256": "71e84c971dde33928406cdca80b582268f3f5b172e2ad7dbaedc45c4093fac0d",
+          "width": 640,
+          "height": 480,
+          "native_pixels_unmodified": true
+        }
+      }
+    }
+  ],
+  "artifacts": {
+    "tools/fx30_elf.py": "55c25b9e018524f78b022122ffb8947ee01bc117070995cd4afa0fc5c59e1b70",
+    "tools/fx30_elf_edits.py": "1dc6d6c347316a4badc39a041fa8c4c4c81e7bce0c66b42baea517df1f523ede",
+    "tools/fx30_hevc_menu.py": "3d1932969860013f17b8d513893871b3fb82e2818d9cbb8afb208fb4f2cbedbc",
+    "tools/fx30_hevc_quality.py": "f50f39cca92249db3380ef2f19d76f72eec59e344d7e4bf962ef85328d34dc78",
+    "tools/patch-appfw-hevc30.py": "69f8eb07804ae938ef661014647d502bc5d22a2c33ace5659fcaa125e856001f",
+    "tools/stage-ui.py": "4499821264d3c6148c5ffb1de89d374124040c2452754cefdb9363b76261d6e6",
+    "runtime/analysis/test_fx30_elf.py": "230bfb9f1e26bf4aca59543416a99269ee20a9e4b74293513ac91223e895a641",
+    "runtime/analysis/test_fx30_elf_compact.py": "cd580abe89b0ee4f3e2f8fccb46082a81f7acadf4ea8451d4a8f12515e462f22",
+    "runtime/analysis/test_fx30_hevc_compact.py": "540ee57aadfbc68a7689448b8e0658bac644b050ba8bad14ad0649eaa20c982b",
+    "runtime/analysis/test_fx30_stage_ui.py": "910f3491f313d3990bcfa2ed7bc19177f3812be28705f396bc94027fa63b3021"
+  },
+  "audit_documents": {
+    "loader-audit.md": "499bca2485e63affacbffad72ea3ac940bd7394e336c04fe6aaff06cb44e7403",
+    "storage-audit.md": "f5cf97548eeec2be83fe01efb38dd190da69b21b5f2cb27f9b05ad9a540fbd96",
+    "size-ledger.json": "c8c9a2539250a5a4ae8123b30938423044c5a8905ef09e4ec7cc8cad4946290c"
+  },
+  "limits": [
+    "DT_INIT timing for arbitrary untested dependency callbacks is not exhaustively proved.",
+    "RVA32 plan rejects link-time VAs at or above 4 GiB; load bias remains full 64-bit.",
+    "Compact must cold-load as an ELF with added mappings and a changed initializer; it is not the seven-data-byte hot update.",
+    "Real CMOS, continuous encoder consumption, MP4 output and real-camera deployment are unverified.",
+    "All firmware binaries and raw VM outputs stay outside the public report."
+  ]
+}

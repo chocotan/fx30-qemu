@@ -1,6 +1,5 @@
 """Test appended mappings with the host loader, independently of Sony firmware."""
 import ctypes
-import importlib.util
 import shutil
 import subprocess
 import sys
@@ -8,10 +7,9 @@ from pathlib import Path
 
 import pytest
 
-SPEC = importlib.util.spec_from_file_location('fx30_elf', Path(__file__).resolve().parents[2] / 'tools/fx30_elf.py')
-ELF = importlib.util.module_from_spec(SPEC)
-sys.modules[SPEC.name] = ELF
-SPEC.loader.exec_module(ELF)
+TOOLS = Path(__file__).resolve().parents[2] / 'tools'
+sys.path.insert(0, str(TOOLS))
+import fx30_elf as ELF
 
 
 @pytest.fixture

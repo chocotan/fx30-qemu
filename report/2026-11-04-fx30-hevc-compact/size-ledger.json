@@ -1,0 +1,741 @@
+{
+  "format": "fx30-hevc-legacy-storage-ledger-v1",
+  "scope": {
+    "offline_read_only": true,
+    "vm_started": false,
+    "camera_accessed": false,
+    "source_or_production_tools_modified": false
+  },
+  "source": {
+    "local_path": "final/fx30-qemu/runtime/analysis/ui-originals/appFw.so",
+    "size": 79032104,
+    "sha256": "72d9136ff0ace1a10220f3da354fb61b1b8aa61236b62f5a42d5cbe4afb24883"
+  },
+  "candidate": {
+    "local_path": "final/fx30-qemu/runtime/analysis/appfw-hevc30/appFw.so",
+    "size": 101963344,
+    "sha256": "8f3960ef9d1171ca5f2bb5354db59dea6f8f76d807ea5b26598757f67509e50b"
+  },
+  "manifest_sha256": "06bcf1b411c970e80db3684f3f0e7dbbbfa0ec0d964e5ce6b0979017ef48ccf7",
+  "growth": {
+    "bytes": 22931240,
+    "source_size_percent": 29.015094929017707,
+    "original_RELA_share_percent": 98.31900935143499,
+    "sum_verified": true,
+    "ledger": [
+      {
+        "category": "original_RELA_records_carried_again",
+        "bytes": 22545768
+      },
+      {
+        "category": "new_RELATIVE_records",
+        "bytes": 101568
+      },
+      {
+        "category": "dense_menu_registry_old_capacity",
+        "bytes": 33328
+      },
+      {
+        "category": "dense_menu_registry_capacity_extension",
+        "bytes": 40
+      },
+      {
+        "category": "alias_owner_array_old_capacity",
+        "bytes": 16664
+      },
+      {
+        "category": "alias_owner_array_capacity_extension",
+        "bytes": 20
+      },
+      {
+        "category": "primary_cache_old_capacity_zero_file_bytes",
+        "bytes": 99984
+      },
+      {
+        "category": "primary_cache_capacity_extension",
+        "bytes": 120
+      },
+      {
+        "category": "menu_and_quality_rows",
+        "bytes": 2280
+      },
+      {
+        "category": "normalization_data",
+        "bytes": 476
+      },
+      {
+        "category": "RX_allocations_including_literals_and_NOPs",
+        "bytes": 1792
+      },
+      {
+        "category": "new_program_header_table",
+        "bytes": 560
+      },
+      {
+        "category": "segment_alignment_file_padding",
+        "bytes": 128640
+      }
+    ]
+  },
+  "dynamic_relocations": {
+    "original_bytes": 22545768,
+    "candidate_bytes": 22647336,
+    "original_count": 939407,
+    "candidate_count": 943639,
+    "original_relative_prefix_count": 926874,
+    "candidate_relative_prefix_count": 931106,
+    "original_type_counts": {
+      "1027": 926874,
+      "257": 12499,
+      "1025": 34
+    },
+    "R_NONE_count": 0,
+    "zero_record_count": 0,
+    "duplicate_slot_count": 0,
+    "duplicate_slot_distinct_addresses": 0,
+    "all_retargeted_original_records": [
+      {
+        "slot_va": 64325920,
+        "old_target_va": 76723408,
+        "new_target_va": 165679816
+      },
+      {
+        "slot_va": 64405872,
+        "old_target_va": 76795424,
+        "new_target_va": 165679888
+      },
+      {
+        "slot_va": 64843872,
+        "old_target_va": 53006336,
+        "new_target_va": 165757908
+      },
+      {
+        "slot_va": 64846032,
+        "old_target_va": 53012728,
+        "new_target_va": 165757824
+      },
+      {
+        "slot_va": 64846048,
+        "old_target_va": 53012768,
+        "new_target_va": 165757872
+      },
+      {
+        "slot_va": 64848384,
+        "old_target_va": 53024816,
+        "new_target_va": 165757788
+      },
+      {
+        "slot_va": 71161344,
+        "old_target_va": 71169056,
+        "new_target_va": 165543936
+      },
+      {
+        "slot_va": 71225072,
+        "old_target_va": 71228224,
+        "new_target_va": 165678624
+      },
+      {
+        "slot_va": 74427248,
+        "old_target_va": 75525824,
+        "new_target_va": 165545152
+      },
+      {
+        "slot_va": 74794656,
+        "old_target_va": 126415296,
+        "new_target_va": 165578520
+      },
+      {
+        "slot_va": 75036152,
+        "old_target_va": 50913008,
+        "new_target_va": 165741104
+      }
+    ],
+    "old_RELA_still_present_unmodified_in_original_location": true,
+    "adjacent_file_backed_section": {
+      "name": ".rela.plt",
+      "offset": 22599736,
+      "size": 17544
+    },
+    "following_gap_bytes": 0
+  },
+  "components": [
+    {
+      "component": "fx30_hevc_menu",
+      "chunk_bytes": 151484,
+      "relative_records": 4194,
+      "relative_bytes": 100656,
+      "relative_counts_by_chunk": {
+        "hevc_menu_rows": 23,
+        "hevc_menu_registry": 4171
+      },
+      "chunks": [
+        {
+          "name": "hevc_menu_rows",
+          "size": 1216,
+          "permission": "RW"
+        },
+        {
+          "name": "hevc_menu_callbacks",
+          "size": 112,
+          "permission": "RX"
+        },
+        {
+          "name": "hevc_menu_registry",
+          "size": 33368,
+          "permission": "RW"
+        },
+        {
+          "name": "hevc_menu_owners",
+          "size": 16684,
+          "permission": "R"
+        },
+        {
+          "name": "hevc_menu_cache",
+          "size": 100104,
+          "permission": "RW"
+        }
+      ]
+    },
+    {
+      "component": "fx30_hevc_quality",
+      "chunk_bytes": 1544,
+      "relative_records": 14,
+      "relative_bytes": 336,
+      "relative_counts_by_chunk": {
+        "hevc_quality_rows": 14
+      },
+      "chunks": [
+        {
+          "name": "hevc_quality_rows",
+          "size": 1064,
+          "permission": "RW"
+        },
+        {
+          "name": "hevc_quality_code",
+          "size": 480,
+          "permission": "RX"
+        }
+      ]
+    },
+    {
+      "component": "fx30_hevc_exclusion",
+      "chunk_bytes": 476,
+      "relative_records": 24,
+      "relative_bytes": 576,
+      "relative_counts_by_chunk": {
+        "hevc_quality_normalization_states": 5,
+        "hevc_quality_normalization_island": 1,
+        "hevc_quality_normalization_trigger": 9,
+        "hevc_quality_normalization_target": 9
+      },
+      "chunks": [
+        {
+          "name": "hevc_standard_rules_0",
+          "size": 36,
+          "permission": "R"
+        },
+        {
+          "name": "hevc_standard_rules_1",
+          "size": 48,
+          "permission": "R"
+        },
+        {
+          "name": "hevc_standard_rules_2",
+          "size": 36,
+          "permission": "R"
+        },
+        {
+          "name": "hevc_standard_rules_3",
+          "size": 48,
+          "permission": "R"
+        },
+        {
+          "name": "hevc_quality_normalization_30",
+          "size": 24,
+          "permission": "R"
+        },
+        {
+          "name": "hevc_quality_normalization_24",
+          "size": 12,
+          "permission": "R"
+        },
+        {
+          "name": "hevc_quality_normalization_states",
+          "size": 112,
+          "permission": "RW"
+        },
+        {
+          "name": "hevc_quality_normalization_island",
+          "size": 16,
+          "permission": "RW"
+        },
+        {
+          "name": "hevc_quality_normalization_trigger",
+          "size": 72,
+          "permission": "RW"
+        },
+        {
+          "name": "hevc_quality_normalization_target",
+          "size": 72,
+          "permission": "RW"
+        }
+      ]
+    },
+    {
+      "component": "fx30_hevc_consumers",
+      "chunk_bytes": 1120,
+      "relative_records": 0,
+      "relative_bytes": 0,
+      "relative_counts_by_chunk": {},
+      "chunks": [
+        {
+          "name": "fx30_hevc_consumers_quality",
+          "size": 880,
+          "permission": "RX"
+        },
+        {
+          "name": "fx30_hevc_consumers_remote",
+          "size": 240,
+          "permission": "RX"
+        }
+      ]
+    },
+    {
+      "component": "fx30_hevc_matching",
+      "chunk_bytes": 80,
+      "relative_records": 0,
+      "relative_bytes": 0,
+      "relative_counts_by_chunk": {},
+      "chunks": [
+        {
+          "name": "fx30_hevc_matching_query",
+          "size": 80,
+          "permission": "RX"
+        }
+      ]
+    }
+  ],
+  "registry": {
+    "original_count": 4166,
+    "new_count": 4171,
+    "old_entries_same_target": 4154,
+    "old_entries_redirected": [
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179
+    ],
+    "new_capacity_ids": [
+      4166,
+      4167,
+      4168,
+      4169,
+      4170
+    ],
+    "reserved_fallback_ids": [
+      4166,
+      4167
+    ],
+    "primary_cache_in_original_NOBITS": true
+  },
+  "array_boundaries": {
+    "registry": {
+      "end_va": 75559152,
+      "next_five_values": [
+        70577904,
+        70577984,
+        70502752,
+        70502832,
+        70502912
+      ],
+      "next_five_slots_with_original_relocations": [
+        75559152,
+        75559160,
+        75559168,
+        75559176,
+        75559184
+      ]
+    },
+    "owners": {
+      "end_va": 50929672,
+      "next_five_values": [
+        538,
+        538,
+        543,
+        543,
+        543
+      ],
+      "next_five_slots_with_original_relocations": []
+    }
+  },
+  "other_relocation_sections": [
+    {
+      "section": ".rela.plt",
+      "entries": 731,
+      "R_NONE_count": 0,
+      "type_counts": {
+        "1026": 729,
+        "1031": 2
+      }
+    }
+  ],
+  "counterfactual_storage_only": {
+    "description": "Keep all existing appended chunks and segment starts; omit the whole new RELA table, before adding an initializer or its metadata.",
+    "output_size": 79316008,
+    "growth": 283904,
+    "is_a_built_or_loader_verified_candidate": false
+  },
+  "RX": [
+    {
+      "chunk": "fx30_hevc_consumers_quality",
+      "allocated_bytes": 880,
+      "literal_bytes": 0,
+      "NOP_bytes": 88,
+      "non_NOP_instruction_bytes": 792
+    },
+    {
+      "chunk": "fx30_hevc_consumers_remote",
+      "allocated_bytes": 240,
+      "literal_bytes": 112,
+      "NOP_bytes": 28,
+      "non_NOP_instruction_bytes": 100
+    },
+    {
+      "chunk": "fx30_hevc_matching_query",
+      "allocated_bytes": 80,
+      "literal_bytes": 0,
+      "NOP_bytes": 12,
+      "non_NOP_instruction_bytes": 68
+    },
+    {
+      "chunk": "hevc_menu_callbacks",
+      "allocated_bytes": 112,
+      "literal_bytes": 0,
+      "NOP_bytes": 0,
+      "non_NOP_instruction_bytes": 112
+    },
+    {
+      "chunk": "hevc_quality_code",
+      "allocated_bytes": 480,
+      "literal_bytes": 0,
+      "NOP_bytes": 116,
+      "non_NOP_instruction_bytes": 364
+    }
+  ],
+  "new_segments": [
+    [
+      1,
+      5,
+      79036416,
+      165478400,
+      165478400,
+      1792,
+      1792,
+      65536
+    ],
+    [
+      1,
+      6,
+      79101952,
+      165543936,
+      165543936,
+      136024,
+      136024,
+      65536
+    ],
+    [
+      1,
+      4,
+      79298560,
+      165740544,
+      165740544,
+      22664784,
+      22664784,
+      65536
+    ]
+  ],
+  "chunks": [
+    {
+      "name": "fx30_hevc_consumers_quality",
+      "permission": "RX",
+      "size": 880,
+      "offset": 79037008,
+      "va": 165478992
+    },
+    {
+      "name": "fx30_hevc_consumers_remote",
+      "permission": "RX",
+      "size": 240,
+      "offset": 79037888,
+      "va": 165479872
+    },
+    {
+      "name": "fx30_hevc_matching_query",
+      "permission": "RX",
+      "size": 80,
+      "offset": 79038128,
+      "va": 165480112
+    },
+    {
+      "name": "hevc_menu_cache",
+      "permission": "RW",
+      "size": 100104,
+      "offset": 79136536,
+      "va": 165578520
+    },
+    {
+      "name": "hevc_menu_callbacks",
+      "permission": "RX",
+      "size": 112,
+      "offset": 79036416,
+      "va": 165478400
+    },
+    {
+      "name": "hevc_menu_owners",
+      "permission": "R",
+      "size": 16684,
+      "offset": 79299120,
+      "va": 165741104
+    },
+    {
+      "name": "hevc_menu_registry",
+      "permission": "RW",
+      "size": 33368,
+      "offset": 79103168,
+      "va": 165545152
+    },
+    {
+      "name": "hevc_menu_rows",
+      "permission": "RW",
+      "size": 1216,
+      "offset": 79101952,
+      "va": 165543936
+    },
+    {
+      "name": "hevc_quality_code",
+      "permission": "RX",
+      "size": 480,
+      "offset": 79036528,
+      "va": 165478512
+    },
+    {
+      "name": "hevc_quality_normalization_24",
+      "permission": "R",
+      "size": 12,
+      "offset": 79315996,
+      "va": 165757980
+    },
+    {
+      "name": "hevc_quality_normalization_30",
+      "permission": "R",
+      "size": 24,
+      "offset": 79315972,
+      "va": 165757956
+    },
+    {
+      "name": "hevc_quality_normalization_island",
+      "permission": "RW",
+      "size": 16,
+      "offset": 79237816,
+      "va": 165679800
+    },
+    {
+      "name": "hevc_quality_normalization_states",
+      "permission": "RW",
+      "size": 112,
+      "offset": 79237704,
+      "va": 165679688
+    },
+    {
+      "name": "hevc_quality_normalization_target",
+      "permission": "RW",
+      "size": 72,
+      "offset": 79237904,
+      "va": 165679888
+    },
+    {
+      "name": "hevc_quality_normalization_trigger",
+      "permission": "RW",
+      "size": 72,
+      "offset": 79237832,
+      "va": 165679816
+    },
+    {
+      "name": "hevc_quality_rows",
+      "permission": "RW",
+      "size": 1064,
+      "offset": 79236640,
+      "va": 165678624
+    },
+    {
+      "name": "hevc_standard_rules_0",
+      "permission": "R",
+      "size": 36,
+      "offset": 79315804,
+      "va": 165757788
+    },
+    {
+      "name": "hevc_standard_rules_1",
+      "permission": "R",
+      "size": 48,
+      "offset": 79315840,
+      "va": 165757824
+    },
+    {
+      "name": "hevc_standard_rules_2",
+      "permission": "R",
+      "size": 36,
+      "offset": 79315888,
+      "va": 165757872
+    },
+    {
+      "name": "hevc_standard_rules_3",
+      "permission": "R",
+      "size": 48,
+      "offset": 79315924,
+      "va": 165757908
+    }
+  ],
+  "alignment_padding_ranges": [
+    {
+      "offset": 79032104,
+      "size": 4312
+    },
+    {
+      "offset": 79038208,
+      "size": 63744
+    },
+    {
+      "offset": 79237976,
+      "size": 60584
+    }
+  ],
+  "original_structure": {
+    "loads": [
+      [
+        1,
+        5,
+        0,
+        0,
+        0,
+        64043309,
+        64043309,
+        65536
+      ],
+      [
+        1,
+        6,
+        64044344,
+        64109880,
+        64109880,
+        14985728,
+        101342400,
+        65536
+      ]
+    ],
+    "section_and_header_free_ranges_inside_load_filesz": [
+      {
+        "offset": 436,
+        "va": 436,
+        "size": 4,
+        "flags": 5
+      },
+      {
+        "offset": 51957,
+        "va": 51957,
+        "size": 1,
+        "flags": 5
+      },
+      {
+        "offset": 53566,
+        "va": 53566,
+        "size": 2,
+        "flags": 5
+      },
+      {
+        "offset": 22617300,
+        "va": 22617300,
+        "size": 12,
+        "flags": 5
+      },
+      {
+        "offset": 49855416,
+        "va": 49855416,
+        "size": 8,
+        "flags": 5
+      },
+      {
+        "offset": 64018186,
+        "va": 64018186,
+        "size": 2,
+        "flags": 5
+      }
+    ],
+    "largest_section_and_header_free_range_bytes": 12,
+    "free_ranges_proven_unused": false,
+    "DT_INIT": [
+      74350648,
+      22617280
+    ],
+    "DT_INIT_ARRAY": [
+      74350680,
+      64109880
+    ],
+    "DT_INIT_ARRAYSZ": [
+      74350696,
+      2344
+    ],
+    "DT_NEEDED": [
+      "libNetCommon.so",
+      "libGOConnectionManager.so",
+      "AdjChkConfig.so",
+      "libqrencode.so",
+      "libInfraSKD.so",
+      "libCertificateManager.so",
+      "libssl.so.3",
+      "libpng.so.16",
+      "libjsoncpp.so.24",
+      "libpthread.so.0",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libdl.so.2",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "librt.so.1"
+    ],
+    "undefined_dynamic_symbol_count": 800,
+    "defined_global_or_weak_dynamic_symbol_count": 1,
+    "loader_related_imports": [
+      "_Unwind_Resume",
+      "__cxa_atexit",
+      "__cxa_begin_catch",
+      "__cxa_end_catch",
+      "__cxa_finalize",
+      "__cxa_guard_acquire",
+      "__cxa_guard_release",
+      "__cxa_pure_virtual",
+      "__cxa_rethrow",
+      "dlclose",
+      "dlopen",
+      "dlsym"
+    ]
+  },
+  "audited_source_sha256": {
+    "tools/fx30_elf.py": "55c25b9e018524f78b022122ffb8947ee01bc117070995cd4afa0fc5c59e1b70",
+    "tools/fx30_elf_edits.py": "1dc6d6c347316a4badc39a041fa8c4c4c81e7bce0c66b42baea517df1f523ede",
+    "tools/patch-appfw-hevc30.py": "69f8eb07804ae938ef661014647d502bc5d22a2c33ace5659fcaa125e856001f",
+    "tools/fx30_hevc_menu.py": "3d1932969860013f17b8d513893871b3fb82e2818d9cbb8afb208fb4f2cbedbc",
+    "tools/fx30_hevc_quality.py": "f50f39cca92249db3380ef2f19d76f72eec59e344d7e4bf962ef85328d34dc78",
+    "tools/fx30_hevc_exclusion.py": "7192640c5b25f4c04449d44252ebf001189f939eabbee214767218f0022c1420",
+    "tools/fx30_hevc_consumers.py": "a591bd724e4e71fa260068f3f6d2875e3eedc3f939db49c64f30441c6330c848",
+    "tools/fx30_hevc_matching.py": "4a3ced55fadf46d14f81f8b71099f7d3da78cf465c4f5120677ff12e4c13e507"
+  }
+}

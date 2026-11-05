@@ -18,6 +18,8 @@
 
 HEVC30/25 的 `tools/fx30_elf.py` 和 `tools/fx30_elf_edits.py` 复用并适配 [chocotan/a7c2-re](https://github.com/chocotan/a7c2-re) 中 `report/2026-11-01-hevc30-ntsc-retest/source/implementation/development/` 的通用 ELF 追加与语义接线工具，许可为同作者 MIT（见本仓库 LICENSE）。保留段映射、BSS、活动 RELA 和原字节保护，去掉 A7C2 专属发布入口；FX30 原 SHA、菜单身份、模型编号、帧率/画质与消费者均重新从 FX30 6.01 原件核对，不使用 A7C2 的固件地址。原 NTSC/PAL 设置使用 FX30 自身的 BK4 属性表和原 `backup_get_ntsc_pal` 消费链，未导入真机私有配置。
 
+紧凑ELF v4的初始化器、RVA32小表与白名单验证为本项目独立实现，加载器ABI依据FX30随包glibc 2.25及原源码核对，见[实现与审核报告](report/2026-11-04-fx30-hevc-compact/README.md)。可选的[Unicorn 2.1.4](https://github.com/unicorn-engine/unicorn/releases/tag/2.1.4)仅用于本机AArch64初始化器CPU测试，由读者自行安装，不随仓库或guest分发，也不是相机运行依赖。
+
 ## `runtime/sources/` 里的预编译产物
 
 `runtime/sources/qemu-11.1.2/build-sony-ui/qemu-system-aarch64`、`qemu-tools/usr/lib/libfdt.so.1`

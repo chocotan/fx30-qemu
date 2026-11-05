@@ -27,6 +27,9 @@ if burst_enabled and ntsc_enabled:
     raise ValueError('FX30_BURST_CONFIG and FX30_NTSC seed overrides are mutually exclusive')
 appfw_enabled=os.environ.get('FX30_APPFW_BURST') == '1'
 hevc_enabled=os.environ.get('FX30_HEVC30') == '1'
+hevc_compact=os.environ.get('FX30_HEVC_COMPACT') == '1'
+if hevc_compact and not hevc_enabled:
+    raise ValueError('FX30_HEVC_COMPACT requires FX30_HEVC30')
 if sum((burst_enabled, appfw_enabled, hevc_enabled)) > 1:
     raise ValueError('select one of FX30_BURST_CONFIG, FX30_APPFW_BURST or FX30_HEVC30')
 spec=importlib.util.spec_from_file_location('patch_appfw_burst', ROOT/'tools/patch-appfw-burst.py')
@@ -40,7 +43,8 @@ if not original_appfw.exists():
     if sha256_file(appfw_target) != appfw_module.APPFW_SHA256:
         raise ValueError('no pristine appFw.so in ui-originals')
     shutil.copy2(appfw_target,original_appfw)
-derived_appfw=KIT/('appfw-hevc30' if hevc_enabled else 'appfw-burst')/'appFw.so'
+derived_appfw=KIT/('appfw-hevc30-compact' if hevc_compact else
+                  'appfw-hevc30' if hevc_enabled else 'appfw-burst')/'appFw.so'
 hevc_manifest=derived_appfw.parent/'manifest.json'
 if hevc_enabled:
     if hevc_manifest.is_symlink():
@@ -67,7 +71,8 @@ if hevc_enabled:
     spec=importlib.util.spec_from_file_location('patch_appfw_hevc30', ROOT/'tools/patch-appfw-hevc30.py')
     hevc_module=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(hevc_module)
-    patched,hevc_audit=hevc_module.patch_bytes(original_appfw.read_bytes())
+    patched,hevc_audit=(hevc_module.patch_bytes(original_appfw.read_bytes(),compact=True)
+                        if hevc_compact else hevc_module.patch_bytes(original_appfw.read_bytes()))
     derived_appfw.parent.mkdir(exist_ok=True)
     derived_appfw.write_bytes(patched)
     if derived_appfw.read_bytes() != patched:

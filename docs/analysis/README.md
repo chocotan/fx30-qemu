@@ -6,6 +6,9 @@
 
 | 文档 | 内容 |
 | --- | --- |
+| [HEVC紧凑ELF](../../report/2026-11-04-fx30-hevc-compact/README.md) | 消除重复原RELA表，新增仅310KiB；237回归与原NTSC/PAL两个VM通过，真机/成片未验 |
+| [loader审核](../../report/2026-11-04-fx30-hevc-compact/loader-audit.md) | 原glibc2.25 DT_INIT/RELRO/PHDR指令与新增RW初始化时序 |
+| [存储审核](../../report/2026-11-04-fx30-hevc-compact/storage-audit.md) | 22,931,240B增长精确分账、原表无空项/扩展空隙及4232条来源 |
 | [真机连拍文件部署](../../report/2026-11-04-fx30-device-burst/README.md) | WBI真实清头、2KB原生pwrite、七字节差异、完整USB读回等于QEMU v7、只读恢复与清理；重启/拍摄待验 |
 | [hevc30-menu-binary.md](hevc30-menu-binary.md) | HS菜单、model/exclusion身份、原锁inhibition、统一登记和缓存 |
 | [hevc30-quality-binary.md](hevc30-quality-binary.md) | 30/25合法画质、原setter/提示/ENTER路由与原24p保护 |

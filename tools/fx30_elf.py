@@ -19,6 +19,9 @@ DYN = struct.Struct("<qQ")
 RELA = struct.Struct("<QQq")
 PT_LOAD, PT_DYNAMIC, PT_PHDR = 1, 2, 6
 DT_RELA, DT_RELASZ, DT_RELAENT, DT_RELACOUNT = 7, 8, 9, 0x6FFFFFF9
+DT_INIT = 12
+INIT_CODE, INIT_FIXUPS = '_elf_init_code', '_elf_init_fixups'
+INIT_CODE_SIZE = 80
 PERMISSIONS = {"R": 4, "RW": 6, "RX": 5}
 
 
@@ -222,8 +225,78 @@ def a64_getter(pc: int, target: int) -> bytes:
                        0x91000000 | ((target & 0xFFF) << 10), 0xD65F03C0)
 
 
+def a64_initializer(pc: int, table: int, count: int, original_init: int) -> bytes:
+    """Initialize new RW pointers before tail-calling the original DT_INIT."""
+    if not 0 <= count <= 0xFFFF or pc % 4 or original_init % 4:
+        raise ValueError('initializer requires aligned A64 code and at most 65535 fixups')
+    page, low, _ = struct.unpack('<III', a64_getter(pc + 12, table))
+    words = [0x10000009, 0x580001EE, 0xCB0E0129,  # x9 = runtime PC - link PC.
+             page | 10, low | (10 << 5) | 10,
+             0x5280000B | (count << 5), 0x340000EB,
+             0x28C1354C, 0x8B09018C, 0x8B0901AD, 0xF900018D,
+             0x7100056B, 0x54FFFF61, 0x580000AE, 0x8B0901CE, 0xD61F01C0]
+    return struct.pack('<16IQQ', *words, pc, original_init)
+
+
+def _initializer_targets(elf: Elf, layout: dict) -> dict[int, int]:
+    if layout.get('relative_initialization', 'dynamic') == 'dynamic':
+        return {}
+    if layout.get('relative_initialization') != 'dt_init_rva32' or elf.e[2] != 183:
+        raise ValueError('unsupported pointer initialization strategy')
+    code, table = layout['chunks'][INIT_CODE], layout['chunks'][INIT_FIXUPS]
+    records, original_init = layout['relative_relocations'], layout['initializer']['original_init_va']
+    if (code['size'] != INIT_CODE_SIZE or table['size'] != max(1, len(records)) * 8
+            or code['permission'] != 'RX' or table['permission'] != 'R'
+            or elf.tags.get(DT_INIT, (0, None))[1] != code['va']):
+        raise ValueError('initializer allocation or DT_INIT mismatch')
+    for position, flags in ((code, 5), (table, 4)):
+        if (elf.file_offset(position['va'], position['size']) != position['offset']
+                or not any(h[1] == flags and h[3] <= position['va']
+                           and position['va'] + position['size'] <= h[3] + h[5] for h in elf.loads)):
+            raise ValueError('initializer mapping/permission mismatch')
+    expected = a64_initializer(code['va'], table['va'], len(records), original_init)
+    if elf.data[code['offset']:code['offset'] + code['size']] != expected:
+        raise ValueError('initializer instructions or original init target changed')
+    targets, recipe = {}, bytearray()
+    for record in records:
+        chunk = layout['chunks'][record['chunk']]
+        _range(record['offset'], 8, chunk['size'])
+        va, target = chunk['va'] + record['offset'], record['target_va']
+        if (chunk['permission'] != 'RW' or va != record['va'] or va % 8 or va in targets
+                or not 0 <= va < 1 << 32 or not 0 <= target < 1 << 32 or not elf.mapped(target)
+                or not any(h[1] == 6 and h[2] >= layout['input_size'] and h[3] <= va
+                           and va + 8 <= h[3] + h[5]
+                           and list(h) in layout['new_segments'] for h in elf.loads)):
+            raise ValueError('invalid or duplicate new initializer slot/target')
+        if struct.unpack_from('<Q', elf.data, elf.file_offset(va, 8))[0] != target:
+            raise ValueError('new initializer pointer preimage mismatch')
+        targets[va] = target
+        recipe.extend(struct.pack('<II', va, target))
+    if not records:
+        recipe.extend(bytes(8))
+    if elf.data[table['offset']:table['offset'] + table['size']] != recipe:
+        raise ValueError('initializer recipe readback mismatch')
+    return targets
+
+
+def relative_targets(elf: Elf, layout: dict | None = None) -> dict[int, int]:
+    """Read actual dynamic RELATIVEs and a verified compact initializer recipe."""
+    result = {}
+    for slot, kind, target in RELA.iter_unpack(elf.rela_bytes):
+        if kind == elf.relative_type:
+            if slot in result:
+                raise ValueError('duplicate RELATIVE slot')
+            result[slot] = target
+    initialized = _initializer_targets(elf, layout) if layout is not None else {}
+    for slot, target in initialized.items():
+        if slot in result:
+            raise ValueError('initializer overlaps a dynamic relocation')
+        result[slot] = target
+    return result
+
+
 def extend(data: bytes, chunks: Sequence[Chunk], relatives: Sequence[Relative] = (),
-           getters: Sequence[Getter] = ()) -> tuple[bytes, dict]:
+           getters: Sequence[Getter] = (), *, initialize_relatives: bool = False) -> tuple[bytes, dict]:
     """Append storage; targets are explicit new Ref values or existing ELF VAs.
 
     No old pointer is inferred/rebased. For a copied table the caller must enumerate
@@ -231,6 +304,17 @@ def extend(data: bytes, chunks: Sequence[Chunk], relatives: Sequence[Relative] =
     """
     old = Elf(data)
     chunks, relatives, getters = tuple(chunks), tuple(relatives), tuple(getters)
+    if initialize_relatives:
+        if (old.e[2] != 183 or DT_INIT not in old.tags or not old.tags[DT_INIT][1]
+                or sum(tag == DT_INIT for _, tag, _ in old.dynamic_entries) != 1
+                or not any(h[1] == 5 and h[3] <= old.tags[DT_INIT][1] < h[3] + h[5]
+                           for h in old.loads)
+                or any(info & 0xFFFFFFFF == 1032 for _, info, _ in RELA.iter_unpack(old.rela_bytes))):
+            raise ValueError('compact initialization requires one original A64 DT_INIT and no IRELATIVE')
+        if len(relatives) > 0xFFFF:
+            raise ValueError('compact initializer exceeds 65535 pointer slots')
+        chunks += (Chunk(INIT_CODE, bytes(INIT_CODE_SIZE), 'RX', 4),
+                   Chunk(INIT_FIXUPS, bytes(max(1, len(relatives)) * 8), 'R'))
     by_name = {}
     for c in chunks:
         if (not isinstance(c.name, str) or not c.name or c.name in by_name
@@ -261,10 +345,13 @@ def extend(data: bytes, chunks: Sequence[Chunk], relatives: Sequence[Relative] =
                                      "size": len(c.data), "permission": permission}
                 used += len(c.data)
         if permission == "R":
-            rela_relative = align(used, 8)
             phoff, phva = cursor_off, cursor_va
-            rela_off, rela_va = cursor_off + rela_relative, cursor_va + rela_relative
-            used = rela_relative + new_rela_size
+            if initialize_relatives:
+                rela_off, rela_va = old.rela_off, old.rela_va
+            else:
+                rela_relative = align(used, 8)
+                rela_off, rela_va = cursor_off + rela_relative, cursor_va + rela_relative
+                used = rela_relative + new_rela_size
         _range(cursor_va, used, 1 << 63)
         segments.append((PT_LOAD, PERMISSIONS[permission], cursor_off, cursor_va, cursor_va,
                          used, used, page))
@@ -318,8 +405,20 @@ def extend(data: bytes, chunks: Sequence[Chunk], relatives: Sequence[Relative] =
         getter_manifest.append({"chunk": g.chunk, "offset": g.offset, "va": va,
                                 "target_va": target, "bytes": code.hex()})
     prefix_size = old.relative_count * RELA.size
-    combined = old.rela_bytes[:prefix_size] + b"".join(added_relas) + old.rela_bytes[prefix_size:]
-    result[rela_off:rela_off + len(combined)] = combined
+    combined = old.rela_bytes
+    if initialize_relatives:
+        recipe = bytearray()
+        for record in relocation_manifest:
+            if record['va'] >= 1 << 32 or record['target_va'] >= 1 << 32:
+                raise ValueError('compact fixups require link-time VAs below 4 GiB')
+            recipe.extend(struct.pack('<II', record['va'], record['target_va']))
+        table, code = positions[INIT_FIXUPS], positions[INIT_CODE]
+        result[table['offset']:table['offset'] + table['size']] = recipe or bytes(8)
+        result[code['offset']:code['offset'] + code['size']] = a64_initializer(
+            code['va'], table['va'], len(relatives), old.tags[DT_INIT][1])
+    else:
+        combined = old.rela_bytes[:prefix_size] + b"".join(added_relas) + old.rela_bytes[prefix_size:]
+        result[rela_off:rela_off + len(combined)] = combined
     for i, h in enumerate(program_headers):
         PH.pack_into(result, phoff + i * PH.size, *h)
     edits = []
@@ -332,11 +431,14 @@ def extend(data: bytes, chunks: Sequence[Chunk], relatives: Sequence[Relative] =
 
     change(32, struct.pack("<Q", phoff), "e_phoff")
     change(56, struct.pack("<H", phnum), "e_phnum")
-    for tag, value in ((DT_RELA, rela_va), (DT_RELASZ, len(combined)),
-                       (DT_RELACOUNT, old.relative_count + len(relatives))):
-        change(old.tags[tag][0] + 8, struct.pack("<Q", value), f"dynamic:{tag:#x}")
-    change(old.e[6] + old.rela_section * SH.size + 16,
-           struct.pack("<QQQ", rela_va, rela_off, len(combined)), "RELA section address/offset/size")
+    if initialize_relatives:
+        change(old.tags[DT_INIT][0] + 8, struct.pack('<Q', positions[INIT_CODE]['va']), f'dynamic:{DT_INIT:#x}')
+    else:
+        for tag, value in ((DT_RELA, rela_va), (DT_RELASZ, len(combined)),
+                           (DT_RELACOUNT, old.relative_count + len(relatives))):
+            change(old.tags[tag][0] + 8, struct.pack("<Q", value), f"dynamic:{tag:#x}")
+        change(old.e[6] + old.rela_section * SH.size + 16,
+               struct.pack("<QQQ", rela_va, rela_off, len(combined)), "RELA section address/offset/size")
     output = bytes(result)
     for pos in positions.values():
         pos["sha256"] = sha256(output[pos["offset"]:pos["offset"] + pos["size"]])
@@ -349,11 +451,14 @@ def extend(data: bytes, chunks: Sequence[Chunk], relatives: Sequence[Relative] =
         "source_layout": old.summary(),
         "phoff": phoff, "phva": phva, "phnum": phnum,
         "rela_offset": rela_off, "rela_va": rela_va, "rela_size": len(combined),
-        "relative_count": old.relative_count + len(relatives),
+        "relative_count": old.relative_count if initialize_relatives else old.relative_count + len(relatives),
         "new_segments": [list(h) for h in segments], "chunks": positions,
         "relative_relocations": relocation_manifest, "getters": getter_manifest,
         "original_metadata_whitelist": edits,
     }
+    if initialize_relatives:
+        manifest.update(format='elf-storage-extension-init-v1', relative_initialization='dt_init_rva32',
+                        initializer={'original_init_va': old.tags[DT_INIT][1]})
     verify_extension(data, output, manifest)
     manifest["static_readback_verified"] = True
     return output, manifest
@@ -365,15 +470,24 @@ def verify_extension(original: bytes, output: bytes, manifest: dict) -> None:
     if (sha256(original) != manifest["input_sha256"] or sha256(output) != manifest["output_sha256"]
             or len(original) != manifest["input_size"] or len(output) != manifest["output_size"]):
         raise ValueError("manifest hash/size readback mismatch")
-    expected_whitelist = {(32, 8, "e_phoff"), (56, 2, "e_phnum"),
-                          (old.e[6] + old.rela_section * SH.size + 16, 24,
-                           "RELA section address/offset/size")}
-    expected_whitelist.update((old.tags[tag][0] + 8, 8, f"dynamic:{tag:#x}")
-                              for tag in (DT_RELA, DT_RELASZ, DT_RELACOUNT))
+    expected_whitelist = {(32, 8, "e_phoff"), (56, 2, "e_phnum")}
+    compact = manifest.get('relative_initialization', 'dynamic') == 'dt_init_rva32'
+    if compact:
+        if (manifest['format'] != 'elf-storage-extension-init-v1' or old.e[2] != 183
+                or manifest['initializer']['original_init_va'] != old.tags[DT_INIT][1]):
+            raise ValueError('compact initializer source mismatch')
+        expected_whitelist.add((old.tags[DT_INIT][0] + 8, 8, f'dynamic:{DT_INIT:#x}'))
+    else:
+        if manifest.get('relative_initialization', 'dynamic') != 'dynamic':
+            raise ValueError('unsupported pointer initialization strategy')
+        expected_whitelist.add((old.e[6] + old.rela_section * SH.size + 16, 24,
+                                'RELA section address/offset/size'))
+        expected_whitelist.update((old.tags[tag][0] + 8, 8, f"dynamic:{tag:#x}")
+                                  for tag in (DT_RELA, DT_RELASZ, DT_RELACOUNT))
     declared = [(edit["offset"], edit["size"], edit["reason"])
                 for edit in manifest["original_metadata_whitelist"]]
     if len(declared) != len(expected_whitelist) or set(declared) != expected_whitelist:
-        raise ValueError("metadata whitelist must contain exactly the six permitted ELF metadata edits")
+        raise ValueError("metadata whitelist must contain exactly the permitted ELF metadata edits")
     restored = bytearray(output[:len(original)])
     for edit in manifest["original_metadata_whitelist"]:
         off, size = edit["offset"], edit["size"]
@@ -419,12 +533,17 @@ def verify_extension(original: bytes, output: bytes, manifest: dict) -> None:
             raise ValueError("new chunk content/mapping/permission readback mismatch")
     prefix = old.relative_count * RELA.size
     added_size = len(manifest["relative_relocations"]) * RELA.size
-    if (new.rela_bytes[:prefix] != old.rela_bytes[:prefix]
-            or new.rela_bytes[prefix + added_size:] != old.rela_bytes[prefix:]
-            or new.relative_count != old.relative_count + added_size // RELA.size):
+    if compact:
+        if (new.rela_bytes != old.rela_bytes or new.rela_off != old.rela_off
+                or new.rela_va != old.rela_va or new.relative_count != old.relative_count):
+            raise ValueError('compact storage changed the original RELA table or tags')
+        _initializer_targets(new, manifest)
+    elif (new.rela_bytes[:prefix] != old.rela_bytes[:prefix]
+          or new.rela_bytes[prefix + added_size:] != old.rela_bytes[prefix:]
+          or new.relative_count != old.relative_count + added_size // RELA.size):
         raise ValueError("old RELA sequence or new RELACOUNT changed")
     for i, r in enumerate(manifest["relative_relocations"]):
-        if RELA.unpack_from(new.rela_bytes, prefix + i * RELA.size) != (r["va"], new.relative_type, r["target_va"]):
+        if not compact and RELA.unpack_from(new.rela_bytes, prefix + i * RELA.size) != (r["va"], new.relative_type, r["target_va"]):
             raise ValueError("new RELATIVE record readback mismatch")
         if struct.unpack_from("<Q", output, new.file_offset(r["va"], 8))[0] != r["target_va"]:
             raise ValueError("new pointer slot readback mismatch")

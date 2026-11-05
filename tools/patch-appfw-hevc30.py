@@ -20,7 +20,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def patch_bytes(original):
+def patch_bytes(original, *, compact=False):
     original = bytes(original)
     require(sha256(original) == APPFW_SHA256, 'FX30 HEVC source identity mismatch')
     extra_registry = [(key, 0x2A, ref) for key, ref in quality.registration_rows.items()]
@@ -29,7 +29,7 @@ def patch_bytes(original):
         added_chunks, added_relatives = component.prepare(original)
         chunks += added_chunks
         relatives += added_relatives
-    stored, storage = extend(original, chunks, relatives)
+    stored, storage = extend(original, chunks, relatives, initialize_relatives=compact)
     new_ids = {2: menu.NEW_IDS[0], 3: menu.NEW_IDS[1]}
     edits, retargets = [], {}
     for component in (menu, quality, exclusion, consumers, matching):
@@ -55,7 +55,8 @@ def patch_bytes(original):
         'matching': matching.verify(original, candidate, storage),
     }
     return candidate, {
-        'profile': 'fx30-hevc30-menu-model-v3-quality-route',
+        'profile': ('fx30-hevc30-menu-model-v4-compact-init' if compact else
+                    'fx30-hevc30-menu-model-v3-quality-route'),
         'source_sha256': sha256(original), 'output_sha256': sha256(candidate),
         'input_size': len(original), 'output_size': len(candidate),
         'frame_rates': {'2': '30000/1001', '3': '25'},
@@ -78,6 +79,8 @@ def main():
     action.add_argument('--verify', type=Path)
     parser.add_argument('--manifest', type=Path)
     parser.add_argument('--force', action='store_true')
+    parser.add_argument('--compact', action='store_true',
+                        help='reuse the original RELA table; initialize only new pointers through DT_INIT')
     args = parser.parse_args()
     if args.output:
         require(not args.output.is_symlink() and args.input.resolve() != args.output.resolve(),
@@ -93,7 +96,7 @@ def main():
                 if args.manifest.exists() and protected.exists():
                     require(not args.manifest.samefile(protected), 'manifest is a firmware hardlink')
     source = args.input.read_bytes()
-    candidate, audit = patch_bytes(source)
+    candidate, audit = patch_bytes(source, compact=args.compact)
     if args.verify:
         require(args.verify.read_bytes() == candidate, 'candidate differs from the canonical HEVC image')
     else:

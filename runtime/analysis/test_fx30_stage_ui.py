@@ -6,8 +6,9 @@ from pathlib import Path
 import pytest
 
 
+@pytest.mark.parametrize('compact', [False, True])
 @pytest.mark.parametrize('target,symlink', [('original', True), ('original', False), ('derived', False), ('guest', False)])
-def test_hevc_manifest_alias_is_rejected_before_firmware_write(tmp_path, monkeypatch, target, symlink):
+def test_hevc_manifest_alias_is_rejected_before_firmware_write(tmp_path, monkeypatch, target, symlink, compact):
     script=Path(__file__).resolve().parents[2] / 'tools/stage-ui.py'
     tools=tmp_path / 'tools'
     tools.mkdir()
@@ -17,13 +18,14 @@ def test_hevc_manifest_alias_is_rejected_before_firmware_write(tmp_path, monkeyp
     (tools / 'fx30-burst-config.py').write_text('')
     (tools / 'patch-appfw-burst.py').write_text('APPFW_SHA256=' + repr(digest))
     kit=tmp_path / 'runtime/analysis'
+    derived_dir='appfw-hevc30-compact' if compact else 'appfw-hevc30'
     paths={'original': kit / 'ui-originals/appFw.so',
-           'derived': kit / 'appfw-hevc30/appFw.so',
+           'derived': kit / derived_dir / 'appFw.so',
            'guest': kit / 'menu-root/usr/lib/appFw.so'}
     for name,path in paths.items():
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(name.encode())
-    manifest=kit / 'appfw-hevc30/manifest.json'
+    manifest=kit / derived_dir / 'manifest.json'
     if symlink:
         manifest.symlink_to(paths[target])
     else:
@@ -35,6 +37,10 @@ def test_hevc_manifest_alias_is_rejected_before_firmware_write(tmp_path, monkeyp
     monkeypatch.setitem(sys.modules,'fx30_ntsc',types.SimpleNamespace(make_ntsc_backup=forbidden))
     monkeypatch.setattr(sys,'path',list(sys.path))
     monkeypatch.setenv('FX30_HEVC30','1')
+    if compact:
+        monkeypatch.setenv('FX30_HEVC_COMPACT','1')
+    else:
+        monkeypatch.delenv('FX30_HEVC_COMPACT',raising=False)
     for name in ('FX30_BURST_CONFIG','FX30_APPFW_BURST','FX30_NTSC'):
         monkeypatch.delenv(name,raising=False)
     with pytest.raises(ValueError,match='manifest'):

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import struct
 
-from fx30_elf import Chunk, Elf, Ref, Relative, RELA, a64_b, a64_getter, sha256
+from fx30_elf import Chunk, Elf, Ref, Relative, RELA, a64_b, a64_getter, sha256, relative_targets
 from fx30_elf_edits import APPFW_SHA256
 
 PARENT = 0x43ECE98
@@ -271,14 +271,10 @@ def verify(original, candidate, layout):
         required[rows["va"] + item.offset] = target
     _require(_read(new, rows["va"], rows["size"]) == expected, "all seven complete quality rows")
     required.update(retargets)
-    found = {}
-    for slot, info, target in RELA.iter_unpack(new.rela_bytes):
-        if slot in required:
-            _require(slot not in found and info == new.relative_type and target == required[slot],
-                     "quality RELATIVE type/target/uniqueness")
-            _require(_read(new, slot, 8) == struct.pack("<Q", target), "raw quality pointer")
-            found[slot] = target
-    _require(found == required, "missing active quality relocation")
+    active = relative_targets(new, layout)
+    for slot, target in required.items():
+        _require(active.get(slot) == target, "quality relative pointer target/uniqueness")
+        _require(_read(new, slot, 8) == struct.pack("<Q", target), "raw quality pointer")
     for start, stop, exceptions in (
         (PARENT, PARENT + STRIDE, ((PARENT + 0x54, 4), (PARENT + 0x58, 8))),
         (ROWS, ROWS + 6 * STRIDE, ()),

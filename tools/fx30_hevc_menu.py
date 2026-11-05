@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import struct
 
-from fx30_elf import Chunk, Elf, Ref, Relative, RELA, a64_b, sha256
+from fx30_elf import Chunk, Elf, Ref, Relative, RELA, a64_b, sha256, relative_targets
 from fx30_elf_edits import APPFW_SHA256
 
 PARENT, ROWS, S4K_ROWS = 0x43DD5A8, 0x43DF420, 0x43DB120
@@ -61,13 +61,8 @@ def _original(data):
     return Elf(data)
 
 
-def _relatives(elf):
-    result = {}
-    for slot, info, target in RELA.iter_unpack(elf.rela_bytes):
-        if info == elf.relative_type:
-            _require(slot not in result, "duplicate RELATIVE slot")
-            result[slot] = target
-    return result
+def _relatives(elf, layout=None):
+    return relative_targets(elf, layout)
 
 
 def _extras(elf, entries):
@@ -207,7 +202,7 @@ def verify(original: bytes, candidate: bytes, layout: dict, extra_registry=()):
         _require(any(h[1] == flags and h[3] <= chunk["va"]
                      and chunk["va"] + chunk["size"] <= h[3] + h[5]
                      for h in new.loads[len(old.loads):]), key + " segment permission")
-    old_rels, new_rels = _relatives(old), _relatives(new)
+    old_rels, new_rels = _relatives(old), _relatives(new, layout)
     needed = {PARENT + 0x58: va["rows"], REGISTRY_GOT: va["registry"],
               OWNER_GOT: va["owners"], CACHE_GOT: va["cache"]}
     # Preserve all other HS parent bytes, including locked getter/setter/command.
@@ -260,7 +255,7 @@ def verify(original: bytes, candidate: bytes, layout: dict, extra_registry=()):
     for slot, target in needed.items():
         _require(new_rels.get(slot) == target
                  and struct.unpack("<Q", _read(new, slot, 8))[0] == target,
-                 "raw/active RELATIVE at " + hex(slot))
+                 "raw/effective relative pointer at " + hex(slot))
     ranges = [(pos[name]["va"], pos[name]["va"] + pos[name]["size"]) for name in NAMES.values()]
     for slot, info, _ in RELA.iter_unpack(new.rela_bytes):
         if any(start <= slot < stop for start, stop in ranges):

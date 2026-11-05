@@ -31,8 +31,8 @@ def apply_existing(original: bytes, stored: bytes, layout: dict,
     Components return (reason, FILE offset, replacement bytes) and a mapping
     from old pointer-slot VA to its new target VA. Explicit edits target old
     file bytes or allocated RX chunks needing final PC-relative linking.
-    Both the raw pointer and copied active RELA addend are updated. The storage manifest remains
-    a description of the unconnected storage stage, not the final candidate.
+    Both the raw pointer and active RELA addend are updated at the actual table location.
+    The storage manifest remains a description of the unconnected storage stage, not the final candidate.
     """
     if sha256(original) != APPFW_SHA256 or sha256(stored) != layout["output_sha256"]:
         raise ValueError("expected pinned original and unchanged storage stage")
