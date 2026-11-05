@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-05",
+  "profile": "appfw-native-burst-v7-movie-focus-mode-v3",
+  "mode_only_module_previously_passed": 98,
+  "device_host_tests": {
+    "passed": 153,
+    "skipped": 0,
+    "log_sha256": "5cef74081b4c78b7ebe453f287a98b48ac8970672c9735a135efb0f40d16f661",
+    "post_test_change": "acceptance comments and documentation only; generated runtime bodies compared identical"
+  },
+  "final_stage_run_integration": {
+    "passed": 42,
+    "skipped": 0,
+    "log_sha256": "5c78e63b188bdf59367d1a83f5d3a504fc83f88f142b6c1165b2e4679ec5470a"
+  },
+  "fixture": {
+    "host_asan_ubsan_selftest": "PASS",
+    "binary_rebuilt_equal_to_actual_qemu_fixture": true,
+    "sha256": "9e8c27377b4d10e8e7fe88373c0c48ef990502542a090dfd566b4fa2aaf2f83a",
+    "max_glibc": "2.17",
+    "original_api_16byte_pins_checked": 10
+  },
+  "delivery": {
+    "helper_sha256": "f32d4aafdd132da0f03f97e7ce81d7a33b01f2adf552e8b131c48312243464f1",
+    "helper_bytes": 2664,
+    "final_driver_event_vm_flow_identical_to_actual_experiment": false,
+    "all_relative_report_links_exist": true,
+    "original_firmware_unchanged": true,
+    "script_sync_check": 0,
+    "event_submission_and_shutdown_preserved_with_additional_read_only_fn_probes": true
+  },
+  "independent_review": {
+    "model": "jkl/gpt-6.1-sol",
+    "thinking": "max",
+    "P1": 0,
+    "P2": 0,
+    "completed": true
+  },
+  "physical_deployment_executed": false,
+  "autofocus_verified": false,
+  "capture_verified": false,
+  "publication_clean_tree_tests": {
+    "tree": "acc6493a349795f263b48df29b71fcf62e6444c5",
+    "pytest_rc": 0,
+    "tests": 293,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "input_asan_ubsan": "PASS",
+    "lens_asan_ubsan": "PASS"
+  },
+  "fn_followup": {
+    "menu_open_verified": false,
+    "fn_to_focus_verified": false,
+    "original_action": 0,
+    "original_return": "0x407 SCREEN_NONE",
+    "input_gate_ignored": 0,
+    "input_gate_return": 0,
+    "qmp_shutdown_rc": 0
+  },
+  "publication_source_binding": "Final Python/C/header/shell/native-helper objects must match tested tree acc6493a349795f263b48df29b71fcf62e6444c5; later additions are docs, JSON and original PNG only."
+}

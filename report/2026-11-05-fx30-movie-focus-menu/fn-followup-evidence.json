@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-06",
+  "appfw_sha256": "8d09a190c1eb3da9783f72fa5d1c638e5a3d5a50889b61498e56a34b8c4fe137",
+  "raw_fn_key": "0x7095",
+  "canonical_fn_key": "0x8d",
+  "original_app_received_on_and_off": true,
+  "fn_menu_open_verified": false,
+  "fn_to_focus_verified": false,
+  "observed_ui": "shooting HUD; no Fn grid or FocusMode popup",
+  "original_trace": [
+    "FN_TRACE_INSTALL=0 GATE_INSTALL=0 original_handler=0x17a8134 prologue_relay=16 no_state_override=1",
+    "FN_GATE key=0x8d status=1 ignored=0 fn_before=0 menu_before=0 fn_after=1 menu_after=0 return=0 forwarded=1",
+    "FN_GATE key=0x8d status=0 ignored=0 fn_before=1 menu_before=0 fn_after=0 menu_after=0 return=0 forwarded=1",
+    "FN_HANDLER screen=0 action=0 return=0x407 extra=0 model_remap=0 guard_a=0 guard_b=0 forwarded=1"
+  ],
+  "trace_log_sha256": "fa76075538c62a858243f3a058f0ef85dbfc58bc7a656e743362174a6057ca3a",
+  "original_frame_sha256": "7487d7879b7b8d77aba192ee4322b38a71048f9d553a4d17b52576611f4cfc7a",
+  "runtime_guards": {
+    "0x822f630": 0,
+    "0x822ae98": 0,
+    "0x8229b80": 0
+  },
+  "observation_layer": "transparent loaded-text probes; original arguments and returns forwarded; no model/action/screen override",
+  "private_probe_source": "analysis/scratch/fx30-stock-fn/fn-trace.c",
+  "private_run_id": "menu-20261106-002132-burst-movie-focus-mode",
+  "prologue_and_conditional_branch_unicorn_selftests": "PASS",
+  "physical_device_operations": false,
+  "capture_verified": false,
+  "qmp_shutdown_rc": 0,
+  "explicit_quit": true,
+  "result_json_sha256": "3cd6f3c770e0936f12f9f5b6c62f00016c9b5625eb70662645ca1ab6dde86c3f"
+}

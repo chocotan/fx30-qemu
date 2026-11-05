@@ -29,27 +29,30 @@ appfw_enabled=os.environ.get('FX30_APPFW_BURST') == '1'
 hevc_enabled=os.environ.get('FX30_HEVC30') == '1'
 hevc_compact=os.environ.get('FX30_HEVC_COMPACT') == '1'
 pixel_enabled=os.environ.get('FX30_PIXEL_SHIFT') == '1'
+focus_enabled=os.environ.get('FX30_MOVIE_FOCUS') == '1'
 if hevc_compact and not hevc_enabled:
     raise ValueError('FX30_HEVC_COMPACT requires FX30_HEVC30')
-if sum((burst_enabled, appfw_enabled, hevc_enabled, pixel_enabled)) > 1:
-    raise ValueError('select one of FX30_BURST_CONFIG, FX30_APPFW_BURST, FX30_HEVC30 or FX30_PIXEL_SHIFT')
+if sum((burst_enabled, appfw_enabled, hevc_enabled, pixel_enabled, focus_enabled)) > 1:
+    raise ValueError('select one of FX30_BURST_CONFIG, FX30_APPFW_BURST, FX30_HEVC30, FX30_PIXEL_SHIFT or FX30_MOVIE_FOCUS')
 spec=importlib.util.spec_from_file_location('patch_appfw_burst', ROOT/'tools/patch-appfw-burst.py')
 appfw_module=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(appfw_module)
 appfw_audit={'enabled':appfw_enabled}
 hevc_audit={'enabled':hevc_enabled}
 pixel_audit={'enabled':pixel_enabled}
+focus_audit={'enabled':focus_enabled}
 appfw_target=root/'usr/lib/appFw.so'
 original_appfw=KIT/'ui-originals/appFw.so'
 if not original_appfw.exists():
     if sha256_file(appfw_target) != appfw_module.APPFW_SHA256:
         raise ValueError('no pristine appFw.so in ui-originals')
     shutil.copy2(appfw_target,original_appfw)
-derived_appfw=KIT/('appfw-pixel-shift' if pixel_enabled else
+derived_appfw=KIT/('appfw-movie-focus' if focus_enabled else
+                  'appfw-pixel-shift' if pixel_enabled else
                   'appfw-hevc30-compact' if hevc_compact else
                   'appfw-hevc30' if hevc_enabled else 'appfw-burst')/'appFw.so'
 derived_manifest=derived_appfw.parent/'manifest.json'
-if hevc_enabled or pixel_enabled:
+if hevc_enabled or pixel_enabled or focus_enabled:
     if derived_manifest.is_symlink():
         raise ValueError('refusing a symlink derived manifest')
     for protected in (original_appfw, derived_appfw, appfw_target):
@@ -93,7 +96,20 @@ if pixel_enabled:
         raise ValueError('derived pixel-shift appFw.so readback mismatch')
     pixel_audit['enabled']=True
     derived_manifest.write_text(json.dumps(pixel_audit,indent=2,sort_keys=True)+'\n')
-appfw_source=derived_appfw if appfw_enabled or hevc_enabled or pixel_enabled else original_appfw
+if focus_enabled:
+    spec=importlib.util.spec_from_file_location('patch_appfw_movie_focus', ROOT/'tools/patch-appfw-movie-focus.py')
+    focus_module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(focus_module)
+    burst_base,burst_base_audit=appfw_module.patch_bytes(original_appfw.read_bytes())
+    patched,focus_audit=focus_module.patch_bytes(burst_base)
+    focus_audit['burst_base']=burst_base_audit
+    derived_appfw.parent.mkdir(exist_ok=True)
+    derived_appfw.write_bytes(patched)
+    if derived_appfw.read_bytes() != patched:
+        raise ValueError('derived movie-focus appFw.so readback mismatch')
+    focus_audit['enabled']=True
+    derived_manifest.write_text(json.dumps(focus_audit,indent=2,sort_keys=True)+'\n')
+appfw_source=derived_appfw if appfw_enabled or hevc_enabled or pixel_enabled or focus_enabled else original_appfw
 appfw_target.chmod(0o755)
 shutil.copy2(appfw_source,appfw_target)
 appfw_target.chmod(0o555)
@@ -235,6 +251,7 @@ manifest={'schema':1,'model':'0x11030082','version':'6.01',
           'appfw_burst':appfw_audit,
           'appfw_hevc30':hevc_audit,
           'appfw_pixel_shift':pixel_audit,
+          'appfw_movie_focus':focus_audit,
           'cpio':{'path':output.name,'size':size,'sha256':sha256_file(output)},
           'guest_files':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
                          for p in [root/'cp/SysSound.bin',target,usb_target,*sorted((root/'simulation').glob('*.so')),
@@ -243,7 +260,7 @@ if burst_enabled:
     manifest['guest_files']['simulation/Backup-burst.bin']=sha256_file(burst_image)
 if ntsc_enabled:
     manifest['guest_files']['simulation/Backup-ntsc.bin']=sha256_file(ntsc_image)
-if appfw_enabled or hevc_enabled or pixel_enabled:
+if appfw_enabled or hevc_enabled or pixel_enabled or focus_enabled:
     manifest['guest_files']['usr/lib/appFw.so']=sha256_file(appfw_target)
 (KIT/'ui-assets.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
 print('UI_CPIO',size)

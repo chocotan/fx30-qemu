@@ -1,0 +1,17 @@
+artifact: fx30-focus-pwrite
+profile: appfw-native-burst-v7-movie-focus-mode-v3
+aarch64-linux-gnu-gcc (GCC) 16.1.0
+command: aarch64-linux-gnu-gcc -std=c11 -Os -Wall -Wextra -Werror -ffreestanding -fno-builtin -fno-stack-protector -fno-pie -fno-unwind-tables -fno-asynchronous-unwind-tables -nostdlib -nostartfiles -static -no-pie -s -Wl,-e,_start,--build-id=none,-z,max-page-size=4096 -o fx30-focus-pwrite fx30-focus-pwrite.c
+bytes: 2664
+f32d4aafdd132da0f03f97e7ce81d7a33b01f2adf552e8b131c48312243464f1  fx30-focus-pwrite
+apply: ab0333be5f3b467ea80ed0b6eb1aa635b7103a10f5c18710941e5a2ff8b79886 -> 8d09a190c1eb3da9783f72fa5d1c638e5a3d5a50889b61498e56a34b8c4fe137
+restore: 8d09a190c1eb3da9783f72fa5d1c638e5a3d5a50889b61498e56a34b8c4fe137 -> ab0333be5f3b467ea80ed0b6eb1aa635b7103a10f5c18710941e5a2ff8b79886
+file bytes: 79032104; changed bytes: 6; burst bytes preserved: 7
+inputs and generated scripts:
+db0bb56f73359be737566355eee90ac009ba7402c77447746c7fbe4f80b1b0a5  build.py
+2700ef9eadc2a0f43cfa041058312579e93a3ba01328a4c553231a8b86502cb9  fx30-focus-pwrite.c
+2f621c3a67ea7de22af5089d87ec36ef66b95b36dde65cb23c948083165053a1  fx30-focus-bytes.h
+5f33012741892b67b68f2275c7bdc1b3cf15aef24a30c6abd09831172338e541  transaction.sh.in
+7565d218eadb4697de1305daa92e7f6c3406d4afe11734da27b74183e22ed3cf  mode-only-v3-identity.json
+adcc58a57e01dd3abef196951c41835af17240a1a4c8c9702ff351faaad83335  apply-movie-focus.sh
+2c920ab9609a3c2f49f84ffde5070b0c414c08b7a8c22de4535938fd5dae325d  restore-burst-v7.sh

@@ -1,0 +1,34 @@
+[
+  {
+    "label": "burst-v7-lens-context",
+    "image": "burst-v7-lens-context.cpio",
+    "bytes": 743652864,
+    "cpio_sha256": "eca39304ee1b67bbc287b8631bcdf668fb650de73adacf8cd8aa5cea5e3f6b91",
+    "appfw_sha256": "ab0333be5f3b467ea80ed0b6eb1aa635b7103a10f5c18710941e5a2ff8b79886",
+    "observer_sha256": "822f5fe3f8f85e39cd370058e7a79d6a13ae7b7f82276782e2d744f03538aac1",
+    "session_sha256": "d573b9eade0c8b97e1e8d27dd26830482a990baef69f482357c6483178c3b685",
+    "test_lens_context_sha256": "9e8c27377b4d10e8e7fe88373c0c48ef990502542a090dfd566b4fa2aaf2f83a",
+    "context_inputs_only": [
+      "model0xf7 LensAF_ASupported",
+      "model0xf8 LensDMFSupported"
+    ],
+    "no_inhibit_output_changes": true,
+    "physical_af_verified": false
+  },
+  {
+    "label": "mode-v3-lens-context",
+    "image": "mode-v3-lens-context.cpio",
+    "bytes": 743652864,
+    "cpio_sha256": "a252607cbda24351210a3e51f662f5137f45ab89ad6ce14a602b36f013229502",
+    "appfw_sha256": "8d09a190c1eb3da9783f72fa5d1c638e5a3d5a50889b61498e56a34b8c4fe137",
+    "observer_sha256": "822f5fe3f8f85e39cd370058e7a79d6a13ae7b7f82276782e2d744f03538aac1",
+    "session_sha256": "d573b9eade0c8b97e1e8d27dd26830482a990baef69f482357c6483178c3b685",
+    "test_lens_context_sha256": "9e8c27377b4d10e8e7fe88373c0c48ef990502542a090dfd566b4fa2aaf2f83a",
+    "context_inputs_only": [
+      "model0xf7 LensAF_ASupported",
+      "model0xf8 LensDMFSupported"
+    ],
+    "no_inhibit_output_changes": true,
+    "physical_af_verified": false
+  }
+]

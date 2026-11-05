@@ -1,0 +1,42 @@
+{
+  "profile": "appfw-native-burst-v7-movie-focus-mode-v3",
+  "input_sha256": "ab0333be5f3b467ea80ed0b6eb1aa635b7103a10f5c18710941e5a2ff8b79886",
+  "output_sha256": "8d09a190c1eb3da9783f72fa5d1c638e5a3d5a50889b61498e56a34b8c4fe137",
+  "restore_sha256": "ab0333be5f3b467ea80ed0b6eb1aa635b7103a10f5c18710941e5a2ff8b79886",
+  "bytes": 79032104,
+  "changed_bytes": 6,
+  "stock_total_changed_bytes": 13,
+  "changes": [
+    {
+      "file_offset": "0x43695d1",
+      "before": "00",
+      "after": "01"
+    },
+    {
+      "file_offset": "0x4369669",
+      "before": "00",
+      "after": "01"
+    },
+    {
+      "file_offset": "0x43698c9",
+      "before": "00",
+      "after": "01"
+    },
+    {
+      "file_offset": "0x3da7a70",
+      "before": "50",
+      "after": "68"
+    },
+    {
+      "file_offset": "0x3da7a78",
+      "before": "04",
+      "after": "01"
+    },
+    {
+      "file_offset": "0xc0da0",
+      "before": "50",
+      "after": "68"
+    }
+  ],
+  "focus_area_and_tracking_unchanged": true
+}

@@ -94,6 +94,8 @@ static int app_callback(input_callback callback) {
 static unsigned key_mask(uint32_t code) {
     for (unsigned i = 0; i < sizeof nav_keys / sizeof nav_keys[0]; ++i)
         if (nav_keys[i] == code) return 1u << i;
+    /* Original UIBIZ_KEY_TACT_FN is in the same App subscription table. */
+    if (code == 0x7095) return 1u << 9;
     const char *pixel = getenv("FX30_PIXEL_SHIFT_OBSERVE");
     if (code == 0x71c7 && pixel && !strcmp(pixel, "1")) return 1u << 8;
     /* Original FX30 subscription table has both raw keys; opt-in capture probe only. */
@@ -326,6 +328,10 @@ int main(void) {
     assert(fx30_input_submit(0x1ab, 1) == -EAGAIN);
     assert(fx30_set_key_list(&object, id, list, 6) == 1);
     assert(worker_starts == 1);
+    assert(fx30_input_submit(0x7095, 1) == 0 && seen_event.code == 0x7095 && seen_event.status == 1);
+    assert(seen_event.previous_status == 0 && seen_event.from_type == 1 && !seen_event.repeat);
+    assert(fx30_input_submit(0x7095, 0) == 0 && seen_event.status == 0 && seen_event.previous_status == 1);
+    assert(fx30_input_submit(0x1ad, 1) == -EINVAL);
     assert(fx30_input_submit(0x71c7, 1) == -EINVAL);
     setenv("FX30_PIXEL_SHIFT_OBSERVE", "1", 1);
     assert(fx30_input_submit(0x71c7, 1) == 0 && seen_event.code == 0x71c7 && seen_event.status == 1);

@@ -2,7 +2,7 @@
 
 在 Linux 电脑的隔离 QEMU 中启动 Sony FX30 6.01 原厂系统，显示原厂拍摄页面，并通过原输入回调操作 MENU。实验 profile 已支持 **XAVC HS 4K 29.97p／25p**，也保留原 Drive Mode 的四档连拍速度设置。
 
-**最新验收（2026-11-04）：原 HS4K 菜单可确认29.97p／25p，帧率往返、格式重入与四档记录画质通过；原连拍菜单的Hi+、Hi、Mid、Lo也已验证。** 拍摄页面、MENU 和原输入链已于 2026-11-02 通过验收。取景区域保持黑色，CMOS、拍照、录像和成片尚未验证；较长多轮菜单切换仍存在消息池等待。
+**基础菜单验收（2026-11-04）：原 HS4K 菜单可确认29.97p／25p，帧率往返、格式重入与四档记录画质通过；原连拍菜单的Hi+、Hi、Mid、Lo也已验证。** 拍摄页面、MENU 和原输入链已于 2026-11-02 通过验收。取景区域保持黑色，CMOS、拍照、录像和成片尚未验证；较长多轮菜单切换仍存在消息池等待。
 
 [Open Gate代码review（2026-11-04）](report/2026-11-04-fx30-opengate/review.md)：确认5项缺陷，并列出CP、AP、编码与保存链的后续工作。Open Gate录像尚未实现，CP实验不能直接接入完整系统；本次仅发布审查文档与脱敏证据。
 
@@ -13,6 +13,12 @@
 | ![FX30 拍摄页面](docs/images/fx30-shooting.png) | ![FX30 MENU](docs/images/fx30-menu.png) |
 
 两图来自同一次原固件运行的 QMP `screendump`。原 AP 绘制字体、图片和控件；菜单不是主机重新绘制的替代界面。截图摘要与输入/ramfb 消费记录见 [验收证据](validation/evidence/ui-acceptance.json)，原因与实现见 [技术报告](report/2026-11-02-fx30-qemu-bringup/README.md)。
+
+## 视频对焦模式（2026-11-05，QEMU设置链通过）
+
+现用七字节连拍v7上再增量六字节，原视频菜单的 AF-S／AF-A／AF-C／DMF／MF 已逐项提交、重开并由原live/snapshot读回。两套对照使用相同的显式测试镜头能力输入；原镜头禁止由原引擎自行重算，未支持能力的负例保留。Area／Tracking不改，恢复脚本回到保留连拍的v7。物理AF、真实镜头兼容、实机部署和冷启动仍未验证。
+
+[原菜单证据、六字节实现与复现](report/2026-11-05-fx30-movie-focus-menu/README.md) · [部署与恢复脚本](report/2026-11-05-fx30-movie-focus-menu/device/README.md) · [区域只见两项的条件调查](report/2026-11-05-fx30-movie-focus-menu/area-two-items.md) · [Fn补图未通过的原记录](report/2026-11-05-fx30-movie-focus-menu/fn-followup.md)
 
 ## 像素位移原菜单（2026-11-05，QEMU设置链通过）
 

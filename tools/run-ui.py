@@ -15,7 +15,7 @@ p=argparse.ArgumentParser()
 p.add_argument('--seconds',type=int,default=60)
 p.add_argument('--smp',type=int,default=1)
 p.add_argument('--name',default='ui')
-p.add_argument('--key',action='append',default=[],choices=['MENU','ENTER','UP','DOWN','LEFT','RIGHT','EXPOSURE_MODE','SHUTTER','SHUTTER_HALF'])
+p.add_argument('--key',action='append',default=[],choices=['MENU','FN','ENTER','UP','DOWN','LEFT','RIGHT','EXPOSURE_MODE','SHUTTER','SHUTTER_HALF'])
 p.add_argument('--hold-ms',type=int,default=1000)
 p.add_argument('--settle-ms',type=int,default=2000,help='bounded delay after each original key press/release pair')
 p.add_argument('--burst-config',action='store_true',help='use the explicitly staged virtual BK4 burst configuration')
@@ -23,9 +23,10 @@ p.add_argument('--appfw-burst',action='store_true',help='use the derived appFw n
 p.add_argument('--ntsc',action='store_true',help='require the independently staged FX30 NTSC seed')
 p.add_argument('--hevc30',action='store_true',help='require the derived native HEVC30/25 appFw profile')
 p.add_argument('--pixel-shift',action='store_true',help='require the derived original 4/16-shot Pixel Shift menu profile')
+p.add_argument('--movie-focus',action='store_true',help='require the derived burst-v7 appFw Movie Focus Mode profile')
 a=p.parse_args()
-if sum((a.burst_config,a.appfw_burst,a.hevc30,a.pixel_shift)) > 1:
-    p.error('select one of --burst-config, --appfw-burst, --hevc30 or --pixel-shift')
+if sum((a.burst_config,a.appfw_burst,a.hevc30,a.pixel_shift,a.movie_focus)) > 1:
+    p.error('select one of --burst-config, --appfw-burst, --hevc30, --pixel-shift or --movie-focus')
 if 'EXPOSURE_MODE' in a.key and not a.pixel_shift:
     p.error('EXPOSURE_MODE requires the staged --pixel-shift input profile')
 if not 50 <= a.hold_ms <= 5000: p.error('--hold-ms must be 50..5000')
@@ -43,6 +44,8 @@ if assets.get('appfw_hevc30',{}).get('enabled',False) != a.hevc30:
     p.error('staging/run HEVC mismatch; run FX30_HEVC30=%d tools/stage-ui.py first' % a.hevc30)
 if assets.get('appfw_pixel_shift',{}).get('enabled',False) != a.pixel_shift:
     p.error('staging/run pixel-shift mismatch; run FX30_PIXEL_SHIFT=%d tools/stage-ui.py first' % a.pixel_shift)
+if assets.get('appfw_movie_focus',{}).get('enabled',False) != a.movie_focus:
+    p.error('staging/run movie-focus mismatch; run FX30_MOVIE_FOCUS=%d tools/stage-ui.py first' % a.movie_focus)
 cpio=KIT/'ui.cpio'
 if cpio.stat().st_size != assets['cpio']['size']:
     p.error('staged CPIO size differs from ui-assets.json; restage before running')
@@ -68,7 +71,7 @@ with Guest(run, KIT/'ui.cpio', smp=a.smp,extra_cmdline='fx30.run=1 memrsv=0x0002
     for index,key in enumerate(a.key if not fault else []):
         vm.screendump(run/('before-%02d.ppm'%index))
         ppm_to_png(run/('before-%02d.ppm'%index),run/('before-%02d.png'%index))
-        codes={'MENU':'1ab','ENTER':'1ac','UP':'3','DOWN':'30','LEFT':'15','RIGHT':'1af','EXPOSURE_MODE':'71c7','SHUTTER':'a7','SHUTTER_HALF':'1f1'}
+        codes={'MENU':'1ab','FN':'7095','ENTER':'1ac','UP':'3','DOWN':'30','LEFT':'15','RIGHT':'1af','EXPOSURE_MODE':'71c7','SHUTTER':'a7','SHUTTER_HALF':'1f1'}
         for status in (1,0):
             command=("echo '%s %d' > /tmp/fx30-key.request.new; "
                      "mv /tmp/fx30-key.request.new /tmp/fx30-key.request; "

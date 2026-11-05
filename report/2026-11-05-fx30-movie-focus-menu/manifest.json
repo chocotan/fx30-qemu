@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "date": "2026-11-06",
+  "profile": "appfw-native-burst-v7-movie-focus-mode-v3",
+  "baseline_sha256": "ab0333be5f3b467ea80ed0b6eb1aa635b7103a10f5c18710941e5a2ff8b79886",
+  "candidate_sha256": "8d09a190c1eb3da9783f72fa5d1c638e5a3d5a50889b61498e56a34b8c4fe137",
+  "restore_sha256": "ab0333be5f3b467ea80ed0b6eb1aa635b7103a10f5c18710941e5a2ff8b79886",
+  "incremental_focus_changed_bytes": 6,
+  "preserved_burst_bytes": 7,
+  "stock_total_changed_bytes": 13,
+  "menu_roundtrips_verified": true,
+  "autofocus_verified": false,
+  "capture_verified": false,
+  "physical_device_operations": false,
+  "files": [
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/README.md",
+      "bytes": 8415,
+      "sha256": "2a6deedffa20b9c7257990b6ddb473b7083a47349247905d6012fe5756417626"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/area-two-items.md",
+      "bytes": 4150,
+      "sha256": "af527433a639421c32695e2cae37dd798c82ea5394eef58e57fcd05460dc2ada"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/baseline-two-modes.png",
+      "bytes": 14532,
+      "sha256": "dfa6db923a8050bcebaed18fd4de401cd3f3ee14af71aead83a255e5561406aa"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/candidate-afa.png",
+      "bytes": 20728,
+      "sha256": "c678cf7bb4bfb27e3d11bc1471e362c228929f58dff4748dcc255b2aee517b0b"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/candidate-afc.png",
+      "bytes": 20127,
+      "sha256": "2be31283db73509e493d51c74c7d5689de93504f62ebc4f9df39d784cbe44b3b"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/candidate-afs.png",
+      "bytes": 20072,
+      "sha256": "9f508d251d1099ca036737e9bd08358756e8522b4a5b71ff3af2f1eff12ebe33"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/candidate-dmf.png",
+      "bytes": 19690,
+      "sha256": "e62be04f4fedcab039de1d353271329aa111dda2e8e78f1f88a94718466bf201"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/candidate-mf.png",
+      "bytes": 20109,
+      "sha256": "9b86c2ed2d002b17ae3a1e1a04fe45b44d31885c0c393d85dbb8a9e21fcf85eb"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/candidate-unsupported-lens.png",
+      "bytes": 972,
+      "sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/checks.json",
+      "bytes": 2168,
+      "sha256": "89d2efdf7bdc04e31f5c3859dc79399ccaaef09dcc58f7b1e21a10e8f9b5eb97"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/collect-validation.py",
+      "bytes": 8269,
+      "sha256": "0f3a706acc2addc220351be6ba43d827bb028fe7e77ffd875a72268a99b3d94f"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/device/BUILD.txt",
+      "bytes": 1494,
+      "sha256": "67ef112392ad799ab6c1137d741b9abdf5be2ea12eaa199b123870849f285cfc"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/device/README.md",
+      "bytes": 10735,
+      "sha256": "a1cc494d4098383002d2de4a96c2c601b33b6b81e7df8b65c59885dca003995b"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/device/apply-movie-focus.sh",
+      "bytes": 5476,
+      "sha256": "adcc58a57e01dd3abef196951c41835af17240a1a4c8c9702ff351faaad83335"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/device/build.py",
+      "bytes": 5497,
+      "sha256": "db0bb56f73359be737566355eee90ac009ba7402c77447746c7fbe4f80b1b0a5"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/device/fx30-focus-bytes.h",
+      "bytes": 437,
+      "sha256": "2f621c3a67ea7de22af5089d87ec36ef66b95b36dde65cb23c948083165053a1"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/device/fx30-focus-pwrite",
+      "bytes": 2664,
+      "sha256": "f32d4aafdd132da0f03f97e7ce81d7a33b01f2adf552e8b131c48312243464f1"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/device/fx30-focus-pwrite.c",
+      "bytes": 6753,
+      "sha256": "2700ef9eadc2a0f43cfa041058312579e93a3ba01328a4c553231a8b86502cb9"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/device/host-test-results.json",
+      "bytes": 4174,
+      "sha256": "15a9fccbea824aeb3a9b83bb69c2359f47b53a2f4c37240ef97991909c22318b"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/device/mode-only-v3-identity.json",
+      "bytes": 996,
+      "sha256": "7565d218eadb4697de1305daa92e7f6c3406d4afe11734da27b74183e22ed3cf"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/device/pwrite-test-bridge.h",
+      "bytes": 4697,
+      "sha256": "ccd49531785e1e2f49cb4c169492431ffce320560538f2bf954676a01efe552a"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/device/restore-burst-v7.sh",
+      "bytes": 5478,
+      "sha256": "2c920ab9609a3c2f49f84ffde5070b0c414c08b7a8c22de4535938fd5dae325d"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/device/test_apply_focus.py",
+      "bytes": 26789,
+      "sha256": "a8debe98d4a80656bbce548c807e3b119f4e383cf1fc27a172cb5ee9419f5ef9"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/device/transaction.sh.in",
+      "bytes": 5312,
+      "sha256": "5f33012741892b67b68f2275c7bdc1b3cf15aef24a30c6abd09831172338e541"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/failures.md",
+      "bytes": 2499,
+      "sha256": "6d972a339119305c96023f58686eb654ae900b7ea1d25b42ddf5970b0930b5fd"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/fn-followup-evidence.json",
+      "bytes": 1620,
+      "sha256": "addd0b954fec856cdf54f8375da94bc590bbcd664fab4bd8ddb221784475df6b"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/fn-followup.md",
+      "bytes": 3247,
+      "sha256": "3b6184bc2f378632a6a4e970a8361647e2bd0ad00843cee27cf2eeae49778b41"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/fn-pressed-shooting-page.png",
+      "bytes": 7233,
+      "sha256": "7487d7879b7b8d77aba192ee4322b38a71048f9d553a4d17b52576611f4cfc7a"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/image-pair.json",
+      "bytes": 1503,
+      "sha256": "8f43fc5cbc008979b9921fa37018b4169fbe6d921be8c116f88183919dc8b946"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/review.md",
+      "bytes": 1289,
+      "sha256": "c5c4d7dd34b64314ba2ae72bba6cd686263d799b34e354156a667575a88ce7a1"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/test-fixtures/README.md",
+      "bytes": 7170,
+      "sha256": "cc8db47fefd3d03bfeded03f1e38355b0f69a6be621b38bf39f1891f25c908b1"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/test-fixtures/menu_console.py",
+      "bytes": 8452,
+      "sha256": "0058e4b4d1f9c791b0062a983283a771dd8d87b49c70b1769d4ef5aaff131101"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/test-fixtures/menu_request.py",
+      "bytes": 1337,
+      "sha256": "f12152d8aac2a541742c84e287410c37a5090a38315743e15637076cd5cd76e8"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/test-fixtures/virtual-lens-context.c",
+      "bytes": 7907,
+      "sha256": "740ac47b8f74c985db172bcc88dcd0e0b22c12e4b461d5a7aa590dc5a156e948"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/validation.json",
+      "bytes": 6012,
+      "sha256": "719ed3a28a2986139ecfdd399c11bb20dfa45c9553592a05b58b05658fdc286f"
+    },
+    {
+      "path": "runtime/analysis/test_fx30_movie_focus.py",
+      "bytes": 25411,
+      "sha256": "0b5df0c9cfee7c784c97bbdd898262f424f148e0b9d88e43f3331b4c91ed650d"
+    },
+    {
+      "path": "tools/patch-appfw-movie-focus.py",
+      "bytes": 17217,
+      "sha256": "309924ca9434a5dbdc5bc4fcf116d96230f141fc22c0f1864217ce99918d208e"
+    }
+  ],
+  "fn_menu_open_verified": false,
+  "fn_to_focus_verified": false
+}

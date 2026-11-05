@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "date": "2026-11-05",
+  "profile": "appfw-native-burst-v7-movie-focus-mode-v3",
+  "source_baseline_sha256": "ab0333be5f3b467ea80ed0b6eb1aa635b7103a10f5c18710941e5a2ff8b79886",
+  "candidate_sha256": "8d09a190c1eb3da9783f72fa5d1c638e5a3d5a50889b61498e56a34b8c4fe137",
+  "focus_mode_menu_roundtrips_verified": true,
+  "baseline_mf_roundtrip": {
+    "live": 6,
+    "snapshot": 6,
+    "whole_inhibit": 0,
+    "value_inhibit_0_through_6": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "raw_32_bytes": "0600000006000000010000000001010001010100020000000200000002000000"
+  },
+  "candidate_roundtrips": [
+    {
+      "mode": "AFS",
+      "expected_value": 0,
+      "observed": {
+        "live": 0,
+        "snapshot": 0,
+        "whole_inhibit": 0,
+        "value_inhibit_0_through_6": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_32_bytes": "0000000000000000010000000000000001000100020000000200000002000000"
+      }
+    },
+    {
+      "mode": "AFA",
+      "expected_value": 1,
+      "observed": {
+        "live": 1,
+        "snapshot": 1,
+        "whole_inhibit": 0,
+        "value_inhibit_0_through_6": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_32_bytes": "0100000001000000010000000000000001000100020000000200000002000000"
+      }
+    },
+    {
+      "mode": "AFC",
+      "expected_value": 2,
+      "observed": {
+        "live": 2,
+        "snapshot": 2,
+        "whole_inhibit": 0,
+        "value_inhibit_0_through_6": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_32_bytes": "0200000002000000010000000000000001000100020000000200000002000000"
+      }
+    },
+    {
+      "mode": "DMF",
+      "expected_value": 4,
+      "observed": {
+        "live": 4,
+        "snapshot": 4,
+        "whole_inhibit": 0,
+        "value_inhibit_0_through_6": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_32_bytes": "0400000004000000010000000000000001000100020000000200000002000000"
+      }
+    },
+    {
+      "mode": "MF",
+      "expected_value": 6,
+      "observed": {
+        "live": 6,
+        "snapshot": 6,
+        "whole_inhibit": 0,
+        "value_inhibit_0_through_6": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "raw_32_bytes": "0600000006000000010000000000000001000100020000000200000002000000"
+      }
+    }
+  ],
+  "unsupported_af_a_dmf_lens_negative": {
+    "live": 0,
+    "snapshot": 1,
+    "whole_inhibit": 1,
+    "value_inhibit_0_through_6": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "raw_32_bytes": "0000000001000000010000000100010001010101020000000200000002000000"
+  },
+  "same_counterpart": {
+    "observer_sha256": "822f5fe3f8f85e39cd370058e7a79d6a13ae7b7f82276782e2d744f03538aac1",
+    "session_sha256": "d573b9eade0c8b97e1e8d27dd26830482a990baef69f482357c6483178c3b685",
+    "test_lens_context_sha256": "9e8c27377b4d10e8e7fe88373c0c48ef990502542a090dfd566b4fa2aaf2f83a"
+  },
+  "native_run_receipts": [
+    {
+      "run_id": "menu-20261105-223654-burst-base",
+      "appfw_sha256": "ab0333be5f3b467ea80ed0b6eb1aa635b7103a10f5c18710941e5a2ff8b79886",
+      "qmp_shutdown_rc": 0,
+      "input_events": 26,
+      "result_json_sha256": "1d7e4432189d2073c554cedb746c232c2630db37a0f7f318472cb76e97a09ceb",
+      "appfw_readback_log_sha256": "8e6574d0c858b549efa4bbec7bd4b51377a2b83e2850d405bf1f43d5005b7202"
+    },
+    {
+      "run_id": "menu-20261105-224538-burst-movie-focus-mode",
+      "appfw_sha256": "8d09a190c1eb3da9783f72fa5d1c638e5a3d5a50889b61498e56a34b8c4fe137",
+      "qmp_shutdown_rc": 0,
+      "input_events": 50,
+      "result_json_sha256": "d23591ba124982bd443b40a77a8a76bf42c94ee6442a5ffe114be6bd4f19ddee",
+      "appfw_readback_log_sha256": "087761ed146f383a7aa0215ef55ee56e594c7e8a90ae60a2b605eb99c46119df"
+    },
+    {
+      "run_id": "menu-20261105-221020-burst-movie-focus-mode",
+      "appfw_sha256": "8d09a190c1eb3da9783f72fa5d1c638e5a3d5a50889b61498e56a34b8c4fe137",
+      "qmp_shutdown_rc": 0,
+      "input_events": 20,
+      "result_json_sha256": "6eae7fe29f381b19d4427d1f9f9a7847d983eeb5c0bfa77cff7f590602e2eb27",
+      "appfw_readback_log_sha256": "b5ae57a000663c2c8ec5efc7fede6d59d92e1971d92654703b600f4ae538c02e"
+    }
+  ],
+  "original_lcd_sha256": {
+    "baseline-two-modes.png": "dfa6db923a8050bcebaed18fd4de401cd3f3ee14af71aead83a255e5561406aa",
+    "candidate-unsupported-lens.png": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613",
+    "candidate-afs.png": "9f508d251d1099ca036737e9bd08358756e8522b4a5b71ff3af2f1eff12ebe33",
+    "candidate-afa.png": "c678cf7bb4bfb27e3d11bc1471e362c228929f58dff4748dcc255b2aee517b0b",
+    "candidate-afc.png": "2be31283db73509e493d51c74c7d5689de93504f62ebc4f9df39d784cbe44b3b",
+    "candidate-dmf.png": "e62be04f4fedcab039de1d353271329aa111dda2e8e78f1f88a94718466bf201",
+    "candidate-mf.png": "9b86c2ed2d002b17ae3a1e1a04fe45b44d31885c0c393d85dbb8a9e21fcf85eb"
+  },
+  "lens_context": {
+    "profile": "virtual-af-a-dmf-v1",
+    "layer": "AP input models only, original update/notify sequence",
+    "changed_input_pids": [
+      "0xf7 LensAF_ASupported",
+      "0xf8 LensDMFSupported"
+    ],
+    "values": "0 = supported",
+    "focus_or_inhibit_output_writes": false,
+    "physical_CP_lens_protocol_verified": false
+  },
+  "physical_device_operations": false,
+  "physical_deployment_executed": false,
+  "autofocus_verified": false,
+  "physical_lens_motion_verified": false,
+  "capture_verified": false,
+  "recording_verified": false,
+  "sq_runtime_verified": false,
+  "collection_note": "Initial strict line-end parser rejected a complete row with an appended kernel warning. Exact contiguous 16-byte prefixes are now accepted; duplicate/missing bytes remain rejected; original logs retained privately."
+}
