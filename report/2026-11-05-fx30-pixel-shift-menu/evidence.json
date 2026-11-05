@@ -1,0 +1,518 @@
+{
+  "profile": "appfw-native-pixel-shift-menu-v1",
+  "source_sha256": "72d9136ff0ace1a10220f3da354fb61b1b8aa61236b62f5a42d5cbe4afb24883",
+  "output_sha256": "87f90761cbd8db00c19881ea48eb9afa6d85302bb81168e4ced5784911366a67",
+  "input_size": 79032104,
+  "output_size": 79032104,
+  "changed_byte_count": 28,
+  "changed_file_offsets": [
+    "0x37e0894",
+    "0x37e089c",
+    "0x37e08a4",
+    "0x37e09ac",
+    "0x37e0d34",
+    "0x37e0d3c",
+    "0x436737a",
+    "0x436a5e2",
+    "0x436a67a",
+    "0x436a712",
+    "0x43be47d",
+    "0x43be4cd",
+    "0x43be51d",
+    "0x43be56d",
+    "0x43be5bd",
+    "0x43be60d",
+    "0x43be65d",
+    "0x43be6ad",
+    "0x43be6fd",
+    "0x43c1145",
+    "0x43c1195",
+    "0x43c11e5",
+    "0x43c1235",
+    "0x43c1285",
+    "0x43c12d5",
+    "0x43c1325",
+    "0x43c1375",
+    "0x43c13c5"
+  ],
+  "original_rela_slots_checked": 56,
+  "raw_type_support_scope": "whole-parameter product support only; per-value support unverified",
+  "original_rules_and_callbacks_preserved": true,
+  "host_validation": {
+    "full_regression": "305 passed, 5 subtests passed in 59.75s, no skips",
+    "native_tests": "6 groups passed",
+    "mode_followup": "ASan/UBSan original input ABI + 16 runner tests + rebuilt/restaged observer passed; final host profile guard supplement 18 passed in0.09s; same accepted CPIO",
+    "observer_glibc_max": "GLIBC_2.17"
+  },
+  "runs": [
+    {
+      "mode_shots": 4,
+      "run": "runtime/analysis/menu-runs/20261105-132329-pixel-shift-v1-4-shots",
+      "runner_rc": 0,
+      "inputs_consumed": 80,
+      "all_nine_interval_values_read_from_original_getters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "non_target_interval_values": [
+        0
+      ],
+      "active_readback": {
+        "mode": 4,
+        "confirmed_interval_values": [
+          0,
+          8
+        ],
+        "final_mode": 0,
+        "manual_exposure_current_confirmed": true,
+        "raw_format_current_confirmed": true,
+        "electronic_shutter_current_confirmed": true,
+        "uncompressed_current_confirmed": true
+      },
+      "original_state_columns": [
+        "mode",
+        "interval4",
+        "interval16",
+        "state",
+        "exposure",
+        "format",
+        "rawtype",
+        "shutter"
+      ],
+      "original_state_unique_rows": [
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          3,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          3,
+          5,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          3,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          4,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          5,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          6,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          7,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          8,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          8,
+          0,
+          0,
+          4,
+          3,
+          5,
+          1
+        ]
+      ],
+      "off_final_original_getters": {
+        "mode": 0,
+        "interval4": 8,
+        "interval16": 0,
+        "state": 0,
+        "rawtype": 5,
+        "exposure": 4,
+        "format": 3,
+        "shutter": 1
+      },
+      "frame_count": 40,
+      "cpio": {
+        "path": "ui.cpio",
+        "sha256": "5d85436c1bb9f7da08f2728a374f3afe685993224955ef427910df8a66a7c376",
+        "size": 743645184
+      },
+      "faults": [],
+      "guest_context_returned_without_qmp_error": true,
+      "log_sha256": {
+        "ui-log.txt": "ff3decbb593adcb3ed1fdbe977ffbf6e24541b4b46a8ebf514b2bc1efc4b25aa",
+        "console.log": "390e3ead2363db7bedf06d9ff4865e406ebe576e2e741b45a182714b0e93dece"
+      }
+    },
+    {
+      "mode_shots": 16,
+      "run": "runtime/analysis/menu-runs/20261105-132338-pixel-shift-v1-16-shots",
+      "runner_rc": 0,
+      "inputs_consumed": 88,
+      "all_nine_interval_values_read_from_original_getters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "non_target_interval_values": [
+        0
+      ],
+      "active_readback": {
+        "mode": 16,
+        "confirmed_interval_values": [
+          8,
+          6
+        ],
+        "final_mode": 0,
+        "manual_exposure_current_confirmed": true,
+        "raw_format_current_confirmed": true,
+        "electronic_shutter_current_confirmed": true,
+        "uncompressed_current_confirmed": true
+      },
+      "original_state_columns": [
+        "mode",
+        "interval4",
+        "interval16",
+        "state",
+        "exposure",
+        "format",
+        "rawtype",
+        "shutter"
+      ],
+      "original_state_unique_rows": [
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          3,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          3,
+          5,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          2,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          3,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          4,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          5,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          6,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          7,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          8,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          6,
+          0,
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          4,
+          3,
+          5,
+          1
+        ]
+      ],
+      "off_final_original_getters": {
+        "mode": 0,
+        "interval4": 0,
+        "interval16": 6,
+        "state": 0,
+        "rawtype": 5,
+        "exposure": 4,
+        "format": 3,
+        "shutter": 1
+      },
+      "frame_count": 44,
+      "cpio": {
+        "path": "ui.cpio",
+        "sha256": "5d85436c1bb9f7da08f2728a374f3afe685993224955ef427910df8a66a7c376",
+        "size": 743645184
+      },
+      "faults": [],
+      "guest_context_returned_without_qmp_error": true,
+      "log_sha256": {
+        "ui-log.txt": "416e31cc79e23b3ac6826930754d6a015621b8836c114666b0f60ec0bf306aa5",
+        "console.log": "eb61aada21cf396b6f46c9db892ebca60c003a256723d60a444192ae317f8786"
+      }
+    }
+  ],
+  "input_events_consumed": 168,
+  "screenshots_sha256": {
+    "menu-entry-enabled.png": "e66d0e19a6149764c26b2a0f00405831dfc584ac41c6220dc74a63250c478d7e",
+    "four-shortest.png": "6e4edfcb84a6f8e5b6fa96fba48dfd8c691bd7d2829e2ed4adaf01e03f1f6d34",
+    "four-30-seconds.png": "60926464b45a8208996d1181488446d13fe37c21fe0c274f154fb309ae41d5b6",
+    "sixteen-30-seconds.png": "9faaf5ef7d70b2e51ed8d3fa1a4ba5e6ff5bae911202a190f08a00131446f89b",
+    "sixteen-10-seconds.png": "7db12665ccd68bdb4da745450bc7be587c232b505e9703870367e56eab08a207",
+    "restored-off.png": "e66d0e19a6149764c26b2a0f00405831dfc584ac41c6220dc74a63250c478d7e",
+    "original-auto-refusal.png": "1e7a175e70148d8864c559e089272b204b94db7e813b5312f7490f597da80353"
+  },
+  "first_failures": {
+    "4": "runtime/analysis/menu-runs/20261105-130251-pixel-shift-v1-4-shots",
+    "16": "runtime/analysis/menu-runs/20261105-130259-pixel-shift-v1-16-shots",
+    "reason": "original Still Intelligent Auto constraint, no getter changes; not hidden product gates left unchecked",
+    "runner_rc": 0,
+    "semantic_acceptance": false
+  },
+  "mode_input": {
+    "raw": "0x71c7",
+    "original_name": "UIBIZ_KEY_TACT_EXPOSURE_MODE",
+    "physical_button_wiring_verified": false,
+    "original_initial_value": 5,
+    "native_manual_selection": [
+      "EXPOSURE_MODE",
+      "UP",
+      "ENTER"
+    ],
+    "original_manual_value": 4
+  },
+  "validation": {
+    "menu_selectable_verified": true,
+    "all_18_interval_settings_original_getters_verified": true,
+    "same_session_reentry_verified": true,
+    "off_and_original_format_restoration_verified": true,
+    "pixel_shift_verified": false,
+    "capture_verified": false,
+    "physical_device_operations": false,
+    "natural_capture_attempt": "input/diagnostic flow completed, original PSMS state stayed Idle; no actual capture verification",
+    "remaining_owned_qemu_pids": []
+  },
+  "natural_capture_attempt": {
+    "run": "runtime/analysis/menu-runs/20261105-132640-pixel-shift-4shot-real-trigger",
+    "input_events_confirmed": 50,
+    "original_pixel_shift_mode_before_shutter": 1,
+    "original_general_mode_before_shutter": 0,
+    "guest_appfw_sha256": "87f90761cbd8db00c19881ea48eb9afa6d85302bb81168e4ced5784911366a67",
+    "original_psms_state_observed": 0,
+    "psms_40ee_40ef_requests_observed": 0,
+    "card_before_error": "interleaved or short card read",
+    "card_after_error": "interleaved or short card read",
+    "card_file_absence_conclusion": null,
+    "diag_rc": 0,
+    "normal_qmp_closed": true,
+    "qemu_returncode": 0,
+    "capture_verified": false,
+    "pixel_shift_verified": false,
+    "logs_sha256": {
+      "result.json": "0aea058d519dbbe7e0e6ba6380d4daae5c3a1acd7a3666f7a880d1ad0ee34ecd",
+      "console.log": "edc4c13e97ff3427b9b1ae37fbb3300c56908499cd89a637cbb6990f4607c82a",
+      "final-diag.log": "81f1cd6b13a1ba2241222b633b877c0fb9084ce0e2af98d507b28fd0c9be492f",
+      "guest-appfw-sha256.log": "578e9de4c304ef3101e205cee7ce2596046da4a8295f0331a7abdc4ab976c55d",
+      "selected-pixel-mode.log": "2bb47f8c51613d588dd68976270917aa7e195480494838bbc57b506597eaf1e2",
+      "probe-source.py": "626e2265a4f4baaf51432c62366c3711238b8e9193fc673b151f33613b061003"
+    },
+    "portable_probe_root_path_only_adaptation_checked": true
+  },
+  "implementation_sha256": {
+    "tools/patch-appfw-pixel-shift.py": "29f79ce4b8d14f2c0758e75b49ebfb2a8fd62400e103c93159da13b8dc0f1f72",
+    "tools/stage-ui.py": "5067d024f211a2ebd2ae2fb6d1ccfbf12cbe6eb8c18d2ee005a721462add3514",
+    "tools/run-ui.py": "a9a59f14315daff978ca9de0f39d2b4419e0f94f790d56ce48c2ff3a1f0de1e7",
+    "guest/ui/menu-observe.c": "85b2af2d3ad78ccbafad7a8c6039153ba6b1cd788f05c4f3d66cb289640ec847",
+    "guest/ui/fx30-input.c": "b90dbe3e33a532cf7ec6769a8542cbaafab9bb8e301d4bc2881b039456539a6a",
+    "runtime/analysis/test_fx30_pixel_shift.py": "35f207edb8379bfd4950bbe2c91ed0fc1740d5b2059fee6861e867f4094ebe58",
+    "runtime/analysis/test_fx30_stage_ui.py": "eb3a76b13452c2d40a32879c31eacb8ccd0593fe14565018e196703aeeaaca82",
+    "runtime/analysis/test_fx30_run_ui.py": "7bbb51887ec7ff85252ff1ef72112cf3b8df7734f5504dd8dc95bcc28c4aa4b7",
+    "tools/fx30_elf.py": "55c25b9e018524f78b022122ffb8947ee01bc117070995cd4afa0fc5c59e1b70"
+  }
+}

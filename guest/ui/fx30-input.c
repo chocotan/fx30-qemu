@@ -94,6 +94,8 @@ static int app_callback(input_callback callback) {
 static unsigned key_mask(uint32_t code) {
     for (unsigned i = 0; i < sizeof nav_keys / sizeof nav_keys[0]; ++i)
         if (nav_keys[i] == code) return 1u << i;
+    const char *pixel = getenv("FX30_PIXEL_SHIFT_OBSERVE");
+    if (code == 0x71c7 && pixel && !strcmp(pixel, "1")) return 1u << 8;
     /* Original FX30 subscription table has both raw keys; opt-in capture probe only. */
     if (getenv("FX30_CAPTURE_INPUT_PROBE") && !strcmp(getenv("FX30_CAPTURE_INPUT_PROBE"), "1")) {
         if (code == 0xa7) return 1u << 6;
@@ -205,6 +207,11 @@ int fx30_input_submit(uint32_t code, uint32_t status) {
     }
 #endif
 #ifndef FX30_INPUT_SELFTEST
+    const char *pixel = getenv("FX30_PIXEL_SHIFT_OBSERVE");
+    if (pixel && !strcmp(pixel, "1")) {
+        extern void fx30_log_pixel_shift_state(void);
+        fx30_log_pixel_shift_state();
+    }
     const char *video = getenv("FX30_VIDEO_OBSERVE");
     if (video && !strcmp(video, "1")) {
         extern void fx30_log_video_state(void);
@@ -319,6 +326,13 @@ int main(void) {
     assert(fx30_input_submit(0x1ab, 1) == -EAGAIN);
     assert(fx30_set_key_list(&object, id, list, 6) == 1);
     assert(worker_starts == 1);
+    assert(fx30_input_submit(0x71c7, 1) == -EINVAL);
+    setenv("FX30_PIXEL_SHIFT_OBSERVE", "1", 1);
+    assert(fx30_input_submit(0x71c7, 1) == 0 && seen_event.code == 0x71c7 && seen_event.status == 1);
+    assert(seen_event.previous_status == 0 && seen_event.from_type == 1 && !seen_event.repeat);
+    assert(fx30_input_submit(0x71c7, 0) == 0 && seen_event.status == 0 && seen_event.previous_status == 1);
+    unsetenv("FX30_PIXEL_SHIFT_OBSERVE");
+    assert(fx30_input_submit(0x71c7, 1) == -EINVAL);
     assert(fx30_input_submit(0xa7, 1) == -EINVAL);
     setenv("FX30_CAPTURE_INPUT_PROBE", "1", 1);
     assert(fx30_input_submit(0xa7, 1) == 0 && seen_event.code == 0xa7);

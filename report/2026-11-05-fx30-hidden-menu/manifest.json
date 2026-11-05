@@ -1,0 +1,28 @@
+{
+  "source_sha256": "72d9136ff0ace1a10220f3da354fb61b1b8aa61236b62f5a42d5cbe4afb24883",
+  "host_tests": "14 passed, no skips",
+  "validation": {
+    "csv_records": 820,
+    "selected_families": 24,
+    "selected_records": 56,
+    "independently_reread_labels": 80,
+    "report_links_checked": 17,
+    "all_three_consumer_instructions_and_true_callback_match": true,
+    "source_unchanged": true,
+    "physical_device_operations": false,
+    "vm_started": false,
+    "firmware_modified": false
+  },
+  "artifacts_sha256": {
+    "report/2026-11-05-fx30-hidden-menu/README.md": "c62b6d11673cbbab1e9c30690b9396872e03ebd05d032ce326ac170b0ca88fe7",
+    "report/2026-11-05-fx30-hidden-menu/all-product-hidden.csv": "bf5d2d9f16b1c496c20dbb95feac086f530d1e655574b5de027786a25ed8b92f",
+    "report/2026-11-05-fx30-hidden-menu/evidence.json": "411aaf382c50848f82e5a066e8516d86bef0a46eb71bf7ed0e0d055989d63aba",
+    "report/2026-11-05-fx30-hidden-menu/imaging-af-audit.md": "b97f319df66e55265edffe104ad64ef9f5405f40d1845c487511ecbe41e03cc6",
+    "report/2026-11-05-fx30-hidden-menu/movie-system-audit.md": "267502fab49ab5c7cfa19acc6d144b47fbbce6735e8f87ab4bfd083e67ef540a",
+    "report/2026-11-05-fx30-hidden-menu/parent-filter-audit.md": "09f30e5cfff6ceeb4a4a5064d7bab1148975bf998273952f0f75d613baf25e29",
+    "report/2026-11-05-fx30-hidden-menu/scope.md": "7bcc7db5f36dc3b166443b7af9c51eae6156f037731467ad64304ce6173ba686",
+    "report/2026-11-05-fx30-hidden-menu/still-exposure-audit.md": "64d4e9c6df76fab2c35d0fddcfba1f354cf449358e44bf4d59bca6bffed54485",
+    "runtime/analysis/test_fx30_hidden_menu.py": "f08931f6ab5b0d0045177ebcb3707da3e0ff7d714fd23a470c12c1ce5d40012f",
+    "tools/inspect-hidden-menu.py": "ffeea9a288c0905af0a5014788330acf39ef5c5d5b6463085dfd56b6b24dd790"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "stage": "read-only feasibility survey before user-requested menu implementation",
+  "validation": "static contracts PASS; AP/CP/MPR source-tamper rejection 3 passed",
+  "links_checked": 21,
+  "actuator_physical_verified": false,
+  "capture_verified": false,
+  "artifacts_sha256": {
+    "README.md": "1cb1e301283497cf9c0fa944ccb873fb88f8512bc286d3c90f5e9d66bc290a0c",
+    "actuator-boundary.md": "16609ade2375394d1420427eda51e841f173c4c16b0778f97a7301d9627d9ef0",
+    "ap-sequence.md": "dab115b71d7a4bfe9c638f5b8535fae6bb4e64c9fd6c288070d21ff00e4d89a7",
+    "cp-ibis.md": "8ee21e3995b27c6c7d1dd142bbd308617acce4c6f4a3a91f9ac1cc7cbe3118ac",
+    "evidence.json": "89811856b021ef366a5cdccee19e932f92009205f53a9eac39a657088dca3de2",
+    "product-rules.md": "5dc90410a2585fcb798c2eb9ccc53846e89a9d289780def4248fa7b58270ba0a",
+    "raw-storage.md": "afa349f0227c97b092bc7fc0836612cbd714f7aacb150ee29300c982bff5c592",
+    "scope.md": "939a784d5efee5f8fdc5b67ce7730e1e18d95520ce170a2e76c26efe7e4400cc",
+    "verify.py": "e98a45d0cbd0230df36ba7a7f9f52695174ac5c105becd06ae7293360d757f26"
+  }
+}

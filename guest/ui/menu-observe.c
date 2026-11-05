@@ -239,6 +239,27 @@ void fx30_log_video_state(void) {
              format, rate, quality60, quality24, standard, general, quality_gate);
     record("FX30_VIDEO_STATE ", text);
 }
+void fx30_log_pixel_shift_state(void) {
+    if (!appfw_base) return;
+    typedef unsigned int (*get_u32)(void);
+    typedef unsigned long (*get_pointer)(void);
+    unsigned int mode = ((get_u32)(appfw_base + 0x1e20b0cUL))();
+    unsigned int interval4 = ((get_u32)(appfw_base + 0x1e20f6cUL))();
+    unsigned int interval16 = ((get_u32)(appfw_base + 0x1e20d3cUL))();
+    unsigned int rawtype = ((get_u32)(appfw_base + 0x1e312a0UL))();
+    unsigned int exposure = ((get_u32)(appfw_base + 0x1df869cUL))();
+    unsigned int format = ((get_u32)(appfw_base + 0x1e31428UL))();
+    unsigned int shutter = ((get_u32)(appfw_base + 0x1de9d14UL))();
+    unsigned long state = ((get_pointer)(appfw_base + 0x293d2f0UL))();
+    volatile unsigned char *inhibit = (volatile unsigned char *)(appfw_base + 0x831ed50UL);
+    char text[448];
+    snprintf(text, sizeof text, "mode=%u interval4=%u interval16=%u state=%u rawtype=%u exposure=%u format=%u shutter=%u mode_inhibit=%u,%u,%u,%u interval_inhibit=%u,%u observation_non_atomic=1 source=original-current-getters",
+             mode, interval4, interval16, *(volatile unsigned int *)state, rawtype, exposure, format, shutter,
+             inhibit[0], inhibit[1], inhibit[2], inhibit[3],
+             *(volatile unsigned char *)(appfw_base + 0x83218ccUL),
+             *(volatile unsigned char *)(appfw_base + 0x83218e4UL));
+    record("FX30_PIXEL_SHIFT_STATE ", text);
+}
 /* appFw calls iCrypt_HasPublicKey from sequence_boot::run but neither im.elf nor appFw lists
    libInfraCrypt.so in DT_NEEDED, so the dynamic linker fails the lazy lookup and kills the process
    ("symbol lookup error: ... undefined symbol: iCrypt_HasPublicKey"). The library ships in this

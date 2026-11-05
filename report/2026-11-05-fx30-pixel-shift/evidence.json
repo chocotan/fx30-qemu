@@ -1,0 +1,390 @@
+{
+  "date": "2026-11-05",
+  "target": "ILME-FX30 6.01 original Pixel Shift Multi Shooting",
+  "conclusion_level": "original_software_path_present_actual_camera_feasibility_not_yet_verified",
+  "sources_sha256": {
+    "appfw": "72d9136ff0ace1a10220f3da354fb61b1b8aa61236b62f5a42d5cbe4afb24883",
+    "cp": "2877ba56332e9157bfea7610b2ac8561e6edfbea9c26ff8bafa0531f8fe3a247",
+    "mpr": "2ba4e927c2f9eef19802c46adbce8de3902536af300a9827b22356658924e9ce"
+  },
+  "menu_and_product": {
+    "model_pid": "0x435",
+    "mode_values": {
+      "0": "off",
+      "1": "4_images",
+      "2": "16_images"
+    },
+    "interval_parameters": [
+      "0x676",
+      "0x677"
+    ],
+    "interval_choices_per_mode": 9,
+    "interval_codes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      15,
+      30
+    ],
+    "ap_timer_ms": [
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      10000,
+      15000,
+      30000
+    ],
+    "known_rejection_bytes": [
+      {
+        "kind": "parent",
+        "file_offset": "0x436737a"
+      },
+      {
+        "kind": "mode",
+        "file_offset": "0x436a5e2"
+      },
+      {
+        "kind": "mode",
+        "file_offset": "0x436a67a"
+      },
+      {
+        "kind": "mode",
+        "file_offset": "0x436a712"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43be47d"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43be4cd"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43be51d"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43be56d"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43be5bd"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43be60d"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43be65d"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43be6ad"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43be6fd"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43c1145"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43c1195"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43c11e5"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43c1235"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43c1285"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43c12d5"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43c1325"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43c1375"
+      },
+      {
+        "kind": "interval",
+        "file_offset": "0x43c13c5"
+      },
+      {
+        "kind": "whole_parameter",
+        "parameter": "0x435",
+        "file_offset": "0x37e09ac"
+      },
+      {
+        "kind": "whole_parameter",
+        "parameter": "0x676",
+        "file_offset": "0x37e0d34"
+      },
+      {
+        "kind": "whole_parameter",
+        "parameter": "0x677",
+        "file_offset": "0x37e0d3c"
+      }
+    ],
+    "not_a_deployment_patch_manifest": true,
+    "per_value_product_maps": "not fully closed"
+  },
+  "ap_contract": {
+    "configure_builder": "0x2e33f20",
+    "configure_wrapper": "0x2dd8164",
+    "destination": "0x90030001",
+    "bytes": 12,
+    "parameter": "0x40ee",
+    "body_fields": {
+      "0": "u8=5",
+      "1": "u8=0",
+      "2": "u16=0x40ee",
+      "4": "u32 token",
+      "8": "u8 enable",
+      "9": "u8 count",
+      "10": "u8 interval_code",
+      "11": "u8=0"
+    },
+    "normal_modes": {
+      "0": {
+        "enable": 0,
+        "count": 0
+      },
+      "1": {
+        "enable": 1,
+        "count": 4
+      },
+      "2": {
+        "enable": 1,
+        "count": 16
+      }
+    },
+    "test_mode_count": 1,
+    "clear_parameter": "0x40ef",
+    "lock_selector4_wire": 20,
+    "capture_selector1_wire": 10,
+    "ready_gate_model": "0x76a",
+    "capture_subscription_binding": "not fully closed",
+    "timer_and_cancel_source_present": true,
+    "ap_function_fragment_hashes": {
+      "trinity-builder": {
+        "elf_va_start": "0x2e33f20",
+        "elf_va_end_exclusive": "0x2e34230",
+        "file_offset": "0x2e33f20",
+        "length": 784,
+        "sha256": "6b336c4a4781a693647cc40c96ac3c0df390765a181b0cebd64b5fe5f535d87c"
+      },
+      "start-count": {
+        "elf_va_start": "0x2db7d48",
+        "elf_va_end_exclusive": "0x2db8148",
+        "file_offset": "0x2db7d48",
+        "length": 1024,
+        "sha256": "e051663246e66482755634040508830625a804f4374901194d88052b5d2bc6d4"
+      },
+      "capture-common": {
+        "elf_va_start": "0x2db76d4",
+        "elf_va_end_exclusive": "0x2db7974",
+        "file_offset": "0x2db76d4",
+        "length": 672,
+        "sha256": "829c6d54bf9cc4cf051e3efc8e0b33f3cf4a1f451e4d9318c36a33fb1143c834"
+      },
+      "interval": {
+        "elf_va_start": "0x2db7974",
+        "elf_va_end_exclusive": "0x2db7b4c",
+        "file_offset": "0x2db7974",
+        "length": 472,
+        "sha256": "3dfadc647e00e976774dfbcede48dfb4bbd82d4f8af764326cc4786bbb9a9b99"
+      },
+      "data-entry": {
+        "elf_va_start": "0x2dba1cc",
+        "elf_va_end_exclusive": "0x2dba474",
+        "file_offset": "0x2dba1cc",
+        "length": 680,
+        "sha256": "d34c7dbc94c8bc90fd204fccf647ce8c274d2cd3b4ad27b254bd7c6e0dc1959e"
+      },
+      "capture-progress": {
+        "elf_va_start": "0x2dbee04",
+        "elf_va_end_exclusive": "0x2dbee88",
+        "file_offset": "0x2dbee04",
+        "length": 132,
+        "sha256": "f9b91e6c26df211ae34ed673ee3b311dafc4fb1196428840097e7b29d427cf89"
+      },
+      "cancel": {
+        "elf_va_start": "0x2db7c1c",
+        "elf_va_end_exclusive": "0x2db7d48",
+        "file_offset": "0x2db7c1c",
+        "length": 300,
+        "sha256": "d225da80a1bea322a08bf624effa4e615cc74af22e6440ee520c82a12e0ac8a1"
+      },
+      "end": {
+        "elf_va_start": "0x2db733c",
+        "elf_va_end_exclusive": "0x2db76d4",
+        "file_offset": "0x2db733c",
+        "length": 920,
+        "sha256": "c35cdbdb82bc3ed214b346f8c8cb8acda291ac22ffb9bcec9a5f38454f7d97b1"
+      },
+      "state-clear": {
+        "elf_va_start": "0x2db5450",
+        "elf_va_end_exclusive": "0x2db54a8",
+        "file_offset": "0x2db5450",
+        "length": 88,
+        "sha256": "12478753d0379891f18256a4cb8c5914d3cf82d8c8652ce8cf4e35795017b5e0"
+      },
+      "ready-accessor": {
+        "elf_va_start": "0x27647bc",
+        "elf_va_end_exclusive": "0x2764808",
+        "file_offset": "0x27647bc",
+        "length": 76,
+        "sha256": "1fc14fa9c0e1b63f79200724e0d13415491f1eb420414e1dc6ed549bc5baa714"
+      },
+      "ready-gate": {
+        "elf_va_start": "0x2835b10",
+        "elf_va_end_exclusive": "0x2835ba8",
+        "file_offset": "0x2835b10",
+        "length": 152,
+        "sha256": "c907fe502caa9454efef76ce7867a852ea158edce8f8181fb6b3405ca2d3701d"
+      }
+    }
+  },
+  "cp_contract": {
+    "config_table": "0x1036e40",
+    "config_handler_thumb": "0x312b71",
+    "config_handler_pc": "0x312b70",
+    "config_reads_request_offsets": [
+      8
+    ],
+    "config_store": "0x011f70b4",
+    "config_store_structure_offset": "0x17c",
+    "config_checker": "0x31d358",
+    "checker_kind": "parameter_consistency_not_model_capability",
+    "clear_table": "0x1036e54",
+    "clear_handler_pc": "0x312bbc",
+    "clear_event_queue": "0x4b3d84",
+    "clear_callback": "0x428594",
+    "clear_callback_name": "TrinityShotEnd",
+    "capture_mode_constraint": {
+      "required_candidate_mode": "0x17",
+      "check": "0x429dac",
+      "object_flag": "0x19c",
+      "when_other_mode": "may clear that capture object Trinity flag"
+    },
+    "final_sequence_state_bytes": [
+      "0x015d5e88",
+      "0x015d5e89"
+    ],
+    "physical_xy_and_settled_feedback": "not closed",
+    "sequence_state_consumers": {
+      "0x015d5e88": "0x2e5d4e -> parameter+0x274 -> 0x7dcbb0",
+      "0x015d5e89": "0x2e5d5c -> parameter+0x275",
+      "total_source_for_mode17": "S+0x120 -> 0x429b98 -> 0x01547848 -> C+0x5ae4",
+      "total_actual_consumer": "0xa70c22 -> 0x7fdff4 -> 0x8078c8 conditional current+1==total",
+      "remaining": "S producer/AP count correspondence, XY/half-pixel trajectories, settled feedback and exposure permission not closed",
+      "tail_message": "0x01001101 with 2B payload -> shared queue 0x008f013a; not established as actuator protocol"
+    }
+  },
+  "raw_contract": {
+    "upstream_rules_require": [
+      "RAW",
+      "Uncompressed RAW",
+      "Electronic still shutter",
+      "ordinary still SteadyShot Off",
+      "Long Exposure NR Off",
+      "Auto review Off"
+    ],
+    "separate_uncompressed_raw_parameter_rejections": {
+      "0x387": "0x37e0894",
+      "0x38d": "0x37e089c",
+      "0x393": "0x37e08a4"
+    },
+    "makernote_read_tag": "0x202f",
+    "reader_call": "libmpr+0x276dc0 -> 0xc63d8",
+    "max_payload_bytes": 6,
+    "validity_field": "CamMetaInfo+0x25c",
+    "payload_field": "CamMetaInfo+0x25d..0x262",
+    "read_side_is_not_encoder_producer": true,
+    "display_group_string_bytes": 7,
+    "raw_group_id_interpretation_bytes": 4,
+    "raw_group_id_semantics_source": "ExifTool comparison; Sony encoder producer not closed",
+    "universal_group_id_bytes": 16,
+    "raw_slots_are_media_slots_not_frame_indices": true,
+    "raw_depth_14bit_forcing": "not established",
+    "in_camera_or_desktop_merge": "not demonstrated for FX30"
+  },
+  "validation": {
+    "static_source_contracts": {
+      "status": "PASS_static_contracts",
+      "sources_sha256": {
+        "appfw": "72d9136ff0ace1a10220f3da354fb61b1b8aa61236b62f5a42d5cbe4afb24883",
+        "cp": "2877ba56332e9157bfea7610b2ac8561e6edfbea9c26ff8bafa0531f8fe3a247",
+        "mpr": "2ba4e927c2f9eef19802c46adbce8de3902536af300a9827b22356658924e9ce"
+      },
+      "known_product_rejection_bytes": 25,
+      "separate_raw_type_rejections": 3,
+      "fixed_targets_for_each_active_mode": 16,
+      "original_rule_rows_checked": 64,
+      "ap_direct_call_edges_checked": 18,
+      "cp_tables": [
+        "0x40ee",
+        "0x40ef"
+      ],
+      "makernote_tag_read_side_only": "0x202f",
+      "firmware_executed": false,
+      "physical_device_operations": false,
+      "pixel_shift_verified": false,
+      "capture_verified": false
+    },
+    "tampered_source_rejection": {
+      "status": "PASS",
+      "cases": [
+        {
+          "tampered": "appfw",
+          "rejected": true,
+          "reason": "wrong original appfw"
+        },
+        {
+          "tampered": "cp",
+          "rejected": true,
+          "reason": "wrong original cp"
+        },
+        {
+          "tampered": "mpr",
+          "rejected": true,
+          "reason": "wrong original mpr"
+        }
+      ]
+    },
+    "firmware_executed": false,
+    "vm_started": false,
+    "physical_device_operations": false,
+    "firmware_modified": false,
+    "pixel_shift_verified": false,
+    "capture_verified": false,
+    "recording_verified": false
+  },
+  "source_failures_preserved": {
+    "kuna_cp": "ARM misdecode despite requested Thumb; rejected as negative capability evidence",
+    "product_consumer": "initial interior entry rejected; real entry 0x2701368 used",
+    "raw": "non-entry decompile memory-limit failure and wrong tag candidate 0x203b not used"
+  },
+  "followup": "../2026-11-05-fx30-pixel-shift-menu/README.md"
+}

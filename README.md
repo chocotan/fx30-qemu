@@ -14,6 +14,12 @@
 
 两图来自同一次原固件运行的 QMP `screendump`。原 AP 绘制字体、图片和控件；菜单不是主机重新绘制的替代界面。截图摘要与输入/ramfb 消费记录见 [验收证据](validation/evidence/ui-acceptance.json)，原因与实现见 [技术报告](report/2026-11-02-fx30-qemu-bringup/README.md)。
 
+## 像素位移原菜单（2026-11-05，QEMU设置链通过）
+
+独立28字节等长派生，原QEMU的4／16张、两组18个间隔值、原RAW／未压缩／电子快门联动、会话重进和Off恢复通过，168个输入由原callback消费。保留原规则；自然快门尝试仍停在Idle，真实位移和成组RAW未验收。本机集中工作集305项及5个subtests通过；公开复现所需原件由读者自备。
+
+[菜单实现、原PNG与复现步骤](report/2026-11-05-fx30-pixel-shift-menu/README.md) · [像素位移源调查](report/2026-11-05-fx30-pixel-shift/README.md) · [其它原生隐藏菜单清单](report/2026-11-05-fx30-hidden-menu/README.md)
+
 ## HEVC紧凑ELF（2026-11-05，本机验收）
 
 已消除旧v3重复存放的22.5MB原RELA表。新v4为 **79,349,864B**，比原库仅增加 **317,760B（约310KiB）**；原表地址/长度及LOAD/BSS保留，新增指针改由80B DT_INIT代码和33,856B只读计划初始化。237项回归及5项子测试通过，原固件QEMU的NTSC29.97p/140M和PAL25p/140M两个会话、106输入通过。原v3按旧默认仍可逐字节重建；小版通过`--compact`及`FX30_HEVC_COMPACT=1`显式选择。

@@ -1,0 +1,6978 @@
+{
+  "date": "2026-11-05",
+  "source_sha256": "72d9136ff0ace1a10220f3da354fb61b1b8aa61236b62f5a42d5cbe4afb24883",
+  "source_size": 79032104,
+  "resource_inputs": {
+    "string_english.uxc": {
+      "sha256": "204328c311f099208e6c43acdcef034bef98ce72daa40569611a61673b27817e",
+      "stream_start": "0x1518",
+      "records": 2692
+    },
+    "string_english_f.uxc": {
+      "sha256": "7e1f78fc8722671c3252fee0636d3804e7fd6157064ea2e1ef5344052247995b",
+      "stream_start": "0x5eb4",
+      "records": 7475
+    },
+    "string_english_g.uxc": {
+      "sha256": "a4a15a548f7e0b79315a3fcb5dd8506dd2671c6366d62a6795b2b2ca1d222f4a",
+      "stream_start": "0xb04",
+      "records": 1390
+    }
+  },
+  "coverage": {
+    "primary": 4166,
+    "primary_product_hidden": 500,
+    "parents": 1208,
+    "parent_records": 1124,
+    "parents_product_hidden": 183,
+    "subitems": 420,
+    "subitems_product_hidden": 137
+  },
+  "product_column": 7,
+  "scope": "Three consumer-confirmed table layouts; direct product hiding is not full UI reachability or hardware/functional verification.",
+  "source_consumers": {
+    "parent": {
+      "function": "0x1dd2534",
+      "load": "0x1dd2554",
+      "instruction": "0x3940ac00",
+      "product_start": "0x2b",
+      "current_field": "0x32"
+    },
+    "primary": {
+      "function": "0x1dd2838",
+      "load": "0x1dd2858",
+      "instruction": "0x39406c00",
+      "product_start": "0x1b",
+      "current_field": "0x22"
+    },
+    "subitem": {
+      "function": "0x1dd28d4",
+      "load": "0x1dd28f8",
+      "instruction": "0x39403800",
+      "product_start": "0xe",
+      "current_field": "0x15"
+    }
+  },
+  "catalogue": {
+    "file": "all-product-hidden.csv",
+    "rows": 820,
+    "sha256": "bf5d2d9f16b1c496c20dbb95feac086f530d1e655574b5de027786a25ed8b92f",
+    "not_independent_feature_count": true
+  },
+  "selected_families": [
+    {
+      "family": "continuous_self_timer",
+      "classification": "existing_menu_candidate",
+      "records": [
+        {
+          "id": 635,
+          "va": "0x43261b8",
+          "file_offset": "0x43161b8",
+          "label": {
+            "key": "0x1e1c728c",
+            "offset": "0x3b9e0",
+            "text": "Self-timer(Cont)",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e3f3",
+            "offset": "0x1033c",
+            "text": "Registering...",
+            "file": "string_english.uxc"
+          },
+          "owner": 211,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            210,
+            211
+          ],
+          "product_open_referencing_parents": [
+            210
+          ],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43161da",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e2303c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 7,
+          "parameter": 1057,
+          "command": 5810,
+          "parameter_support_entry": null,
+          "subitem_count": 7,
+          "subitems_va": "0x4392d28",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 211,
+          "va": "0x4323398",
+          "file_offset": "0x4313398",
+          "label": {
+            "key": "0x1e1c7228",
+            "offset": "0x3a9c0",
+            "text": "Drive Mode",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e094",
+            "offset": "0x38d4",
+            "text": "Sets the shooting method to continuous shooting, self-timer, etc.",
+            "file": "string_english.uxc"
+          },
+          "modal_raw": [
+            1,
+            0
+          ],
+          "product_flags_raw": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x43133ca",
+          "item_count": 20,
+          "items_va": "0x4325cf8",
+          "parameter": 1057,
+          "command": 5807,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e231fc",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e36a9c",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4cc48",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e22e0c",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": [
+            210
+          ]
+        }
+      ]
+    },
+    {
+      "family": "continuous_exposure_bracket",
+      "classification": "existing_menu_candidate",
+      "records": [
+        {
+          "id": 636,
+          "va": "0x4326250",
+          "file_offset": "0x4316250",
+          "label": {
+            "key": "0x1e1c72cb",
+            "offset": "0x3c3e8",
+            "text": "Cont. Bracket",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e3f3",
+            "offset": "0x1033c",
+            "text": "Registering...",
+            "file": "string_english.uxc"
+          },
+          "owner": 211,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            210,
+            211
+          ],
+          "product_open_referencing_parents": [
+            210
+          ],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x4316272",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e23004",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 8,
+          "parameter": 1057,
+          "command": 5812,
+          "parameter_support_entry": null,
+          "subitem_count": 65,
+          "subitems_va": "0x437d578",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 637,
+          "va": "0x43262e8",
+          "file_offset": "0x43162e8",
+          "label": {
+            "key": "0x1e1c72cb",
+            "offset": "0x3c3e8",
+            "text": "Cont. Bracket",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6889",
+            "offset": "0x1e384",
+            "text": "Hold down shutter button for multiple images with exposure shifted.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 211,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            210,
+            211
+          ],
+          "product_open_referencing_parents": [
+            210
+          ],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x431630a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e23004",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 8,
+          "parameter": 1057,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 211,
+          "va": "0x4323398",
+          "file_offset": "0x4313398",
+          "label": {
+            "key": "0x1e1c7228",
+            "offset": "0x3a9c0",
+            "text": "Drive Mode",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e094",
+            "offset": "0x38d4",
+            "text": "Sets the shooting method to continuous shooting, self-timer, etc.",
+            "file": "string_english.uxc"
+          },
+          "modal_raw": [
+            1,
+            0
+          ],
+          "product_flags_raw": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x43133ca",
+          "item_count": 20,
+          "items_va": "0x4325cf8",
+          "parameter": 1057,
+          "command": 5807,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e231fc",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e36a9c",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4cc48",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e22e0c",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": [
+            210
+          ]
+        }
+      ]
+    },
+    {
+      "family": "focus_bracket",
+      "classification": "existing_menu_candidate",
+      "records": [
+        {
+          "id": 640,
+          "va": "0x43264b0",
+          "file_offset": "0x43164b0",
+          "label": {
+            "key": "0x1e1c7563",
+            "offset": "0x43dbc",
+            "text": "Focus Bracket",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6e5e",
+            "offset": "0x2f128",
+            "text": "Continuously shoots images while automatically shifting the focus one interval.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 211,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            210,
+            211
+          ],
+          "product_open_referencing_parents": [
+            210
+          ],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43164d2",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e22f94",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 10,
+          "parameter": 1057,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 211,
+          "va": "0x4323398",
+          "file_offset": "0x4313398",
+          "label": {
+            "key": "0x1e1c7228",
+            "offset": "0x3a9c0",
+            "text": "Drive Mode",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e094",
+            "offset": "0x38d4",
+            "text": "Sets the shooting method to continuous shooting, self-timer, etc.",
+            "file": "string_english.uxc"
+          },
+          "modal_raw": [
+            1,
+            0
+          ],
+          "product_flags_raw": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x43133ca",
+          "item_count": 20,
+          "items_va": "0x4325cf8",
+          "parameter": 1057,
+          "command": 5807,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e231fc",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e36a9c",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4cc48",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e22e0c",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": [
+            210
+          ]
+        }
+      ]
+    },
+    {
+      "family": "speed_priority_continuous",
+      "classification": "existing_menu_candidate",
+      "records": [
+        {
+          "id": 631,
+          "va": "0x4325f58",
+          "file_offset": "0x4315f58",
+          "label": {
+            "key": "0x1e1c6f4e",
+            "offset": "0x320bc",
+            "text": "Speed Prior. Cont.",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e385",
+            "offset": "0xe7c4",
+            "text": "Hold down the shutter button for faster continuous shooting (Focus and exposure fixed from first shot.)",
+            "file": "string_english.uxc"
+          },
+          "owner": 211,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            210,
+            211
+          ],
+          "product_open_referencing_parents": [
+            210
+          ],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x4315f7a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e2311c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 3,
+          "parameter": 1057,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 211,
+          "va": "0x4323398",
+          "file_offset": "0x4313398",
+          "label": {
+            "key": "0x1e1c7228",
+            "offset": "0x3a9c0",
+            "text": "Drive Mode",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e094",
+            "offset": "0x38d4",
+            "text": "Sets the shooting method to continuous shooting, self-timer, etc.",
+            "file": "string_english.uxc"
+          },
+          "modal_raw": [
+            1,
+            0
+          ],
+          "product_flags_raw": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x43133ca",
+          "item_count": 20,
+          "items_va": "0x4325cf8",
+          "parameter": 1057,
+          "command": 5807,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e231fc",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e36a9c",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4cc48",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e22e0c",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": [
+            210
+          ]
+        }
+      ]
+    },
+    {
+      "family": "raw_file_type",
+      "classification": "existing_menu_candidate",
+      "records": [
+        {
+          "id": 10,
+          "va": "0x43eb038",
+          "file_offset": "0x43db038",
+          "label": {
+            "key": "0x1e1c6f5b",
+            "offset": "0x32350",
+            "text": "Uncompressed",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6a36",
+            "offset": "0x23354",
+            "text": "Records uncompressed RAW image.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 10,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            10
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43db05a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e31268",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 903,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0894"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 11,
+          "va": "0x43eb0d0",
+          "file_offset": "0x43db0d0",
+          "label": {
+            "key": "0x1e1c6b56",
+            "offset": "0x26754",
+            "text": "Lossless Comp",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c62a0",
+            "offset": "0xd774",
+            "text": "Records lossless compressed RAW images.\nRecorded images will be in the same quality as Uncompressed images.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 10,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            10
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43db0f2",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e31230",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 903,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0894"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 12,
+          "va": "0x43eb168",
+          "file_offset": "0x43db168",
+          "label": {
+            "key": "0x1e1c7897",
+            "offset": "0x4d6a0",
+            "text": "Lossless Comp (L)",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c73a4",
+            "offset": "0x3eb14",
+            "text": "Records L (maximum) size lossless compressed RAW images.\nRecorded images will be in the same quality as Uncompressed images.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 10,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            10
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43db18a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e311f8",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 2,
+          "parameter": 903,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0894"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 13,
+          "va": "0x43eb200",
+          "file_offset": "0x43db200",
+          "label": {
+            "key": "0x1e1c6bfd",
+            "offset": "0x285d4",
+            "text": "Lossless Comp (M)",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c73a3",
+            "offset": "0x3ead8",
+            "text": "Records M (medium) size lossless compressed RAW images.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 10,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            10
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43db222",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e311c0",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 3,
+          "parameter": 903,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0894"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 14,
+          "va": "0x43eb298",
+          "file_offset": "0x43db298",
+          "label": {
+            "key": "0x1e1c7894",
+            "offset": "0x4d648",
+            "text": "Lossless Comp (S)",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c739d",
+            "offset": "0x3e9cc",
+            "text": "Records S (minimum) size lossless compressed RAW images.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 10,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            10
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43db2ba",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e31188",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 4,
+          "parameter": 903,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0894"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 15,
+          "va": "0x43eb330",
+          "file_offset": "0x43db330",
+          "label": {
+            "key": "0x1e1c6327",
+            "offset": "0xeec4",
+            "text": "Compressed",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6929",
+            "offset": "0x20120",
+            "text": "Records compressed RAW images.\nMakes the file size smaller compared to Uncompressed and Lossless Comp.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 10,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            10
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43db352",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e31150",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 5,
+          "parameter": 903,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0894"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 16,
+          "va": "0x43eb3c8",
+          "file_offset": "0x43db3c8",
+          "label": {
+            "key": "0x1e1c6327",
+            "offset": "0xeec4",
+            "text": "Compressed",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c7319",
+            "offset": "0x3d210",
+            "text": "Records compressed RAW image.\nAllows more images to be stored on a memory card.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 10,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            10
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43db3ea",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e31150",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 5,
+          "parameter": 903,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0894"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 10,
+          "va": "0x4406848",
+          "file_offset": "0x43f6848",
+          "label": {
+            "key": "0x1e1c6ff2",
+            "offset": "0x34040",
+            "text": "RAW File Type",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c64ea",
+            "offset": "0x13dd4",
+            "text": "Selects the file type of RAW image.",
+            "file": "string_english_f.uxc"
+          },
+          "modal_raw": [
+            1,
+            0
+          ],
+          "product_flags_raw": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x43f687a",
+          "item_count": 7,
+          "items_va": "0x43eb038",
+          "parameter": 903,
+          "command": 6253,
+          "display_callback": {
+            "va": "0x1de42d0",
+            "executable": true,
+            "constant_true": false
+          },
+          "getter": {
+            "va": "0x1e312a0",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e48e90",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4fb88",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e31118",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "full_time_dmf",
+      "classification": "existing_menu_candidate",
+      "records": [
+        {
+          "id": 1647,
+          "va": "0x43363d8",
+          "file_offset": "0x43263d8",
+          "label": {
+            "key": "0x1e04e07c",
+            "offset": "0x32cc",
+            "text": "On",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c70d3",
+            "offset": "0x36888",
+            "text": "Changes the focused position through focus ring operation during autofocus.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 382,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            382
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43263fa",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e1002c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 1205,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0ac4"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 1648,
+          "va": "0x4336470",
+          "file_offset": "0x4326470",
+          "label": {
+            "key": "0x1e04e6d8",
+            "offset": "0x1a4f0",
+            "text": "Off",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c7a2d",
+            "offset": "0x52808",
+            "text": "Does not change the focused position through focus ring operation during autofocus.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 382,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            382
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x4326492",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e0fff4",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1205,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0ac4"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 382,
+          "va": "0x43317e8",
+          "file_offset": "0x43217e8",
+          "label": {
+            "key": "0x1e1c61a2",
+            "offset": "0xac94",
+            "text": "Full Time DMF",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c70d3",
+            "offset": "0x36888",
+            "text": "Changes the focused position through focus ring operation during autofocus.",
+            "file": "string_english_f.uxc"
+          },
+          "modal_raw": [
+            1,
+            0
+          ],
+          "product_flags_raw": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x432181a",
+          "item_count": 2,
+          "items_va": "0x43363d8",
+          "parameter": 1205,
+          "command": 7317,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e10064",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e3c190",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4dd08",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e0ffbc",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "long_exposure_nr",
+      "classification": "existing_menu_candidate",
+      "records": [
+        {
+          "id": 450,
+          "va": "0x4352808",
+          "file_offset": "0x4342808",
+          "label": {
+            "key": "0x1e04e07c",
+            "offset": "0x32cc",
+            "text": "On",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e04e7ab",
+            "offset": "0x1cf74",
+            "text": "Turns on Long Exposure Noise Reduction. Processing takes as long as shooting.",
+            "file": "string_english.uxc"
+          },
+          "owner": 129,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            129
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x434282a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e29824",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 1015,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0914"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 451,
+          "va": "0x43528a0",
+          "file_offset": "0x43428a0",
+          "label": {
+            "key": "0x1e04e6d8",
+            "offset": "0x1a4f0",
+            "text": "Off",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e04e7aa",
+            "offset": "0x1cf3c",
+            "text": "Turns off Long Exposure Noise Reduction processing.",
+            "file": "string_english.uxc"
+          },
+          "owner": 129,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            129
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43428c2",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e297ec",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1015,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0914"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 129,
+          "va": "0x43a6080",
+          "file_offset": "0x4396080",
+          "label": {
+            "key": "0x1e1c6465",
+            "offset": "0x126f0",
+            "text": "Long Exposure NR",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e7b3",
+            "offset": "0x1d134",
+            "text": "Sets noise reduction processing for shots in which shutter speed will be 1 second or longer.",
+            "file": "string_english.uxc"
+          },
+          "modal_raw": [
+            1,
+            0
+          ],
+          "product_flags_raw": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x43960b2",
+          "item_count": 2,
+          "items_va": "0x4352808",
+          "parameter": 1015,
+          "command": 5762,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e2985c",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e3528c",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4c948",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e297b4",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "bulb_timer",
+      "classification": "sequence_unverified",
+      "records": [
+        {
+          "id": 1083,
+          "va": "0x43b16d8",
+          "file_offset": "0x43a16d8",
+          "label": {
+            "key": "0x1e04e07c",
+            "offset": "0x32cc",
+            "text": "On",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6463",
+            "offset": "0x12638",
+            "text": "When the shutter button is pressed, performs BULB shooting with the exposure time set in advance.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 314,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            314
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43a16fa",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e19e54",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 1144,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0a3c"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 1084,
+          "va": "0x43b1770",
+          "file_offset": "0x43a1770",
+          "label": {
+            "key": "0x1e04e6d8",
+            "offset": "0x1a4f0",
+            "text": "Off",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6c29",
+            "offset": "0x28ec4",
+            "text": "Performs BULB shooting while the shutter button is pressed.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 314,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            314
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43a1792",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e19e1c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1144,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0a3c"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 314,
+          "va": "0x4323118",
+          "file_offset": "0x4313118",
+          "label": {
+            "key": "0x1e1c630f",
+            "offset": "0xe960",
+            "text": "BULB Timer",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6540",
+            "offset": "0x14c34",
+            "text": "Enables exposure time setting for BULB shooting in advance.",
+            "file": "string_english_f.uxc"
+          },
+          "modal_raw": [
+            1,
+            0
+          ],
+          "product_flags_raw": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x431314a",
+          "item_count": 2,
+          "items_va": "0x43b16d8",
+          "parameter": 1144,
+          "command": 7316,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e19e8c",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e3a0c0",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e50c08",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e19de4",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "still_anti_flicker",
+      "classification": "timing_unverified",
+      "records": [
+        {
+          "id": 725,
+          "va": "0x43cc5d0",
+          "file_offset": "0x43bc5d0",
+          "label": {
+            "key": "0x1e04e07c",
+            "offset": "0x32cc",
+            "text": "On",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6293",
+            "offset": "0xd4ac",
+            "text": "Turns the Anti-flicker Shooting function on.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 251,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            249,
+            251
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43bc5f2",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e200fc",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 1089,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e09e4"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 726,
+          "va": "0x43cc668",
+          "file_offset": "0x43bc668",
+          "label": {
+            "key": "0x1e04e6d8",
+            "offset": "0x1a4f0",
+            "text": "Off",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c7119",
+            "offset": "0x377f0",
+            "text": "Turns the Anti-flicker Shooting function off.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 251,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            249,
+            251
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43bc68a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e200c4",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1089,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e09e4"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 251,
+          "va": "0x43c9ae0",
+          "file_offset": "0x43b9ae0",
+          "label": {
+            "key": "0x1e1c623d",
+            "offset": "0xc604",
+            "text": "Anti-flicker Shoot.",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6f2f",
+            "offset": "0x31b44",
+            "text": "Sets whether or not to shoot at a timing where there is a low impact on the exposure and color when flickering is detected.",
+            "file": "string_english_f.uxc"
+          },
+          "modal_raw": [
+            1,
+            0
+          ],
+          "product_flags_raw": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x43b9b12",
+          "item_count": 2,
+          "items_va": "0x43cc5d0",
+          "parameter": 1089,
+          "command": 5745,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e20134",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e38450",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e50808",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e2008c",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "soft_skin",
+      "classification": "existing_menu_candidate",
+      "records": [
+        {
+          "id": 1603,
+          "va": "0x43532b8",
+          "file_offset": "0x43432b8",
+          "label": {
+            "key": "0x1e04e6d8",
+            "offset": "0x1a4f0",
+            "text": "Off",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e04e7e0",
+            "offset": "0x1dd90",
+            "text": "Soft Skin Effect off.",
+            "file": "string_english.uxc"
+          },
+          "owner": 371,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            371
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43432da",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e10df4",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 1194,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0aa4"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 1604,
+          "va": "0x4353350",
+          "file_offset": "0x4343350",
+          "label": {
+            "key": "0x1e04e752",
+            "offset": "0x1bfac",
+            "text": "On",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e04e3f3",
+            "offset": "0x1033c",
+            "text": "Registering...",
+            "file": "string_english.uxc"
+          },
+          "owner": 371,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            371
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x4343372",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e10dbc",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1194,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0aa4"
+          },
+          "subitem_count": 3,
+          "subitems_va": "0x43567e8",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 371,
+          "va": "0x434ec70",
+          "file_offset": "0x433ec70",
+          "label": {
+            "key": "0x1e1c6d5d",
+            "offset": "0x2bfe8",
+            "text": "Soft Skin Effect",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e7e1",
+            "offset": "0x1ddac",
+            "text": "Set level of Soft Skin Effect.",
+            "file": "string_english.uxc"
+          },
+          "modal_raw": [
+            1,
+            1
+          ],
+          "product_flags_raw": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x433eca2",
+          "item_count": 2,
+          "items_va": "0x43532b8",
+          "parameter": 1194,
+          "command": 7793,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e10e2c",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e3bb00",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e529ec",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e10d84",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "movie_self_timer",
+      "classification": "existing_menu_candidate",
+      "records": [
+        {
+          "id": 971,
+          "va": "0x4352938",
+          "file_offset": "0x4342938",
+          "label": {
+            "key": "0x1e04e07c",
+            "offset": "0x32cc",
+            "text": "On",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c681a",
+            "offset": "0x1cda4",
+            "text": "Starts movie recording after Rec Start delay when the movie shooting button is pressed.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 305,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            305
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            0,
+            1
+          ],
+          "product_flags": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x434295a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e1b9e4",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 1137,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0a2c"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 972,
+          "va": "0x43529d0",
+          "file_offset": "0x43429d0",
+          "label": {
+            "key": "0x1e04e6d8",
+            "offset": "0x1a4f0",
+            "text": "Off",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6f82",
+            "offset": "0x32b00",
+            "text": "Starts movie recording right away when the movie shooting button is pressed.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 305,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            305
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            0,
+            1
+          ],
+          "product_flags": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43429f2",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e1b9ac",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1137,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0a2c"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 305,
+          "va": "0x434e6d0",
+          "file_offset": "0x433e6d0",
+          "label": {
+            "key": "0x1e1c61c7",
+            "offset": "0xb364",
+            "text": "Self-timer",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6423",
+            "offset": "0x11a2c",
+            "text": "Starts movie recording after Rec Start delay when the movie shooting button is pressed.",
+            "file": "string_english_f.uxc"
+          },
+          "modal_raw": [
+            0,
+            1
+          ],
+          "product_flags_raw": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x433e702",
+          "item_count": 2,
+          "items_va": "0x4352938",
+          "parameter": 1137,
+          "command": 7244,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e1ba1c",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e39cec",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4d448",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e1b974",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "smart_zoom_only",
+      "classification": "image_path_unverified",
+      "records": [
+        {
+          "id": 846,
+          "va": "0x4329f78",
+          "file_offset": "0x4319f78",
+          "label": {
+            "key": "0x1e1c78bf",
+            "offset": "0x4dc58",
+            "text": "Smart zoom only",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c78db",
+            "offset": "0x4e240",
+            "text": "Only uses smart zoom.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 271,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            271
+          ],
+          "product_open_referencing_parents": [
+            271
+          ],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x4319f9a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e1e02c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1107,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 271,
+          "va": "0x432e0a0",
+          "file_offset": "0x431e0a0",
+          "label": {
+            "key": "0x1e1c6ed6",
+            "offset": "0x30a44",
+            "text": "Zoom Range",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c7113",
+            "offset": "0x376a0",
+            "text": "Sets the Zoom Range.",
+            "file": "string_english_f.uxc"
+          },
+          "modal_raw": [
+            1,
+            1
+          ],
+          "product_flags_raw": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": false,
+          "column7_zero_raw": false,
+          "visibility_file_offset": "0x431e0d2",
+          "item_count": 4,
+          "items_va": "0x4329ee0",
+          "parameter": 1107,
+          "command": 5876,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e1e09c",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e38e28",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4d188",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e1df84",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "slog2_display_assist",
+      "classification": "display_transform_unverified",
+      "records": [
+        {
+          "id": 2382,
+          "va": "0x437fa98",
+          "file_offset": "0x436fa98",
+          "label": {
+            "key": "0x1e1c76e0",
+            "offset": "0x48468",
+            "text": "",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c60e4",
+            "offset": "0x8684",
+            "text": "Always displays the S-Log2→ITU709(800%) converted screen.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 802,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            802
+          ],
+          "product_open_referencing_parents": [
+            802
+          ],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x436faba",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e00ffc",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1502,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 802,
+          "va": "0x4382490",
+          "file_offset": "0x4372490",
+          "label": {
+            "key": "0x1e1c6d90",
+            "offset": "0x2c8fc",
+            "text": "Gamma Disp. Assist Typ.",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c729b",
+            "offset": "0x3bbf0",
+            "text": "Sets the conversion type when converting and displaying the screen reflected with S-Log or HLG to make shooting easy.",
+            "file": "string_english_f.uxc"
+          },
+          "modal_raw": [
+            1,
+            1
+          ],
+          "product_flags_raw": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": false,
+          "column7_zero_raw": false,
+          "visibility_file_offset": "0x43724c2",
+          "item_count": 5,
+          "items_va": "0x437fa00",
+          "parameter": 1502,
+          "command": 6126,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e0106c",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e44480",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4ec08",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e00f1c",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "touch_sensitivity",
+      "classification": "driver_behavior_unverified",
+      "records": [
+        {
+          "id": 2287,
+          "va": "0x4367588",
+          "file_offset": "0x4357588",
+          "label": {
+            "key": "0x1e1c7205",
+            "offset": "0x3a348",
+            "text": "Sensitive",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c620f",
+            "offset": "0xbe14",
+            "text": "Sets the sensitivity for touch operations to Sensitive.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 768,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            768
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43575aa",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e02c34",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 1476,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0bbc"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 2288,
+          "va": "0x4367620",
+          "file_offset": "0x4357620",
+          "label": {
+            "key": "0x1e1c74c2",
+            "offset": "0x41f7c",
+            "text": "Standard",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c7512",
+            "offset": "0x42cac",
+            "text": "Sets the sensitivity for touch operations to Standard.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 768,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            768
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x4357642",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e02bfc",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1476,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0bbc"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 768,
+          "va": "0x4355a98",
+          "file_offset": "0x4345a98",
+          "label": {
+            "key": "0x1e1c739f",
+            "offset": "0x3ea24",
+            "text": "Touch Sensitivity",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c68da",
+            "offset": "0x1f49c",
+            "text": "Sets the sensitivity for touch operations.",
+            "file": "string_english_f.uxc"
+          },
+          "modal_raw": [
+            1,
+            1
+          ],
+          "product_flags_raw": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x4345aca",
+          "item_count": 2,
+          "items_va": "0x4367588",
+          "parameter": 1476,
+          "command": 5818,
+          "display_callback": {
+            "va": "0x1e34288",
+            "executable": true,
+            "constant_true": false
+          },
+          "getter": {
+            "va": "0x1e02c6c",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e43760",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4e908",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e02bc4",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "still_auto_monitor_off",
+      "classification": "existing_menu_candidate",
+      "records": [
+        {
+          "id": 2413,
+          "va": "0x4388430",
+          "file_offset": "0x4378430",
+          "label": {
+            "key": "0x1e1c6794",
+            "offset": "0x1b5dc",
+            "text": "Does not turn OFF",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6f27",
+            "offset": "0x31970",
+            "text": "Does not turn off the monitor.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 811,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            811
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x4378452",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e00544",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 1511,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0c3c"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 2414,
+          "va": "0x43884c8",
+          "file_offset": "0x43784c8",
+          "label": {
+            "key": "0x1e1c6551",
+            "offset": "0x14f84",
+            "text": "2 Sec",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6570",
+            "offset": "0x15544",
+            "text": "Turns off the monitor when left unoperated for 2 seconds.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 811,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            811
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43784ea",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e0050c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1511,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0c3c"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 2415,
+          "va": "0x4388560",
+          "file_offset": "0x4378560",
+          "label": {
+            "key": "0x1e04e208",
+            "offset": "0x8870",
+            "text": "5 Sec",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6314",
+            "offset": "0xea00",
+            "text": "Turns off the monitor when left unoperated for 5 seconds.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 811,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            811
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x4378582",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e004d4",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 2,
+          "parameter": 1511,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0c3c"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 2416,
+          "va": "0x43885f8",
+          "file_offset": "0x43785f8",
+          "label": {
+            "key": "0x1e04e209",
+            "offset": "0x887c",
+            "text": "10 Sec",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6bb1",
+            "offset": "0x277c4",
+            "text": "Turns off the monitor when left unoperated for 10 seconds.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 811,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            811
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x437861a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e0049c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 3,
+          "parameter": 1511,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0c3c"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 2417,
+          "va": "0x4388690",
+          "file_offset": "0x4378690",
+          "label": {
+            "key": "0x1e04e44d",
+            "offset": "0x1146c",
+            "text": "1 Min",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c73e1",
+            "offset": "0x3f740",
+            "text": "Turns off the monitor when left unoperated for 1 minute.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 811,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            811
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43786b2",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e00464",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 4,
+          "parameter": 1511,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0c3c"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 811,
+          "va": "0x4382b70",
+          "file_offset": "0x4372b70",
+          "label": {
+            "key": "0x1e1c65a6",
+            "offset": "0x162c4",
+            "text": "Auto Monitor OFF",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6cfc",
+            "offset": "0x2b000",
+            "text": "Sets whether or not to automatically turn off the monitor.",
+            "file": "string_english_f.uxc"
+          },
+          "modal_raw": [
+            1,
+            1
+          ],
+          "product_flags_raw": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x4372ba2",
+          "item_count": 5,
+          "items_va": "0x4388430",
+          "parameter": 1511,
+          "command": 7793,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e0057c",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e4496c",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x0",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e0042c",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "audio_signal_start_end",
+      "classification": "audio_path_unverified",
+      "records": [
+        {
+          "id": 2470,
+          "va": "0x4383830",
+          "file_offset": "0x4373830",
+          "label": {
+            "key": "0x1e04e07c",
+            "offset": "0x32cc",
+            "text": "On",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c7109",
+            "offset": "0x37490",
+            "text": "Plays start/end sounds.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 821,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            821
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x4373852",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1dff7b4",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 1519,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0c54"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 2471,
+          "va": "0x43838c8",
+          "file_offset": "0x43738c8",
+          "label": {
+            "key": "0x1e04e6d8",
+            "offset": "0x1a4f0",
+            "text": "Off",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6003",
+            "offset": "0x5ee8",
+            "text": "Turns off start/end sounds.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 821,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            821
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43738ea",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1dff77c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1519,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0c54"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 821,
+          "va": "0x43811d0",
+          "file_offset": "0x43711d0",
+          "label": {
+            "key": "0x1e1c7637",
+            "offset": "0x46adc",
+            "text": "Audio Signal(Start/End)",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6f5e",
+            "offset": "0x3240c",
+            "text": "Sets whether or not to play start/end sounds.",
+            "file": "string_english_f.uxc"
+          },
+          "modal_raw": [
+            1,
+            1
+          ],
+          "product_flags_raw": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x4371202",
+          "item_count": 2,
+          "items_va": "0x4383830",
+          "parameter": 1519,
+          "command": 7255,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1dff7ec",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e44dcc",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4ef08",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1dff744",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "shot_mark_phone_transfer_crop",
+      "classification": "service_path_unverified",
+      "records": [
+        {
+          "id": 1998,
+          "va": "0x43e4698",
+          "file_offset": "0x43d4698",
+          "label": {
+            "key": "0x1e1c6c2a",
+            "offset": "0x28f04",
+            "text": "Cut to 60 seconds",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c648d",
+            "offset": "0x12cbc",
+            "text": "A 60-second movie with Shot Mark set as the center will be cut out.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 466,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            466,
+            532
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43d46ba",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e0987c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 1276,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0af4"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 1999,
+          "va": "0x43e4730",
+          "file_offset": "0x43d4730",
+          "label": {
+            "key": "0x1e1c61b6",
+            "offset": "0xaf1c",
+            "text": "Cut to 30 seconds",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c7544",
+            "offset": "0x435f8",
+            "text": "A 30-second movie with Shot Mark set as the center will be cut out.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 466,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            466,
+            532
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43d4752",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e09844",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1276,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0af4"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 2000,
+          "va": "0x43e47c8",
+          "file_offset": "0x43d47c8",
+          "label": {
+            "key": "0x1e1c6258",
+            "offset": "0xc950",
+            "text": "Cut to 15 seconds",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c70d4",
+            "offset": "0x368d8",
+            "text": "A 15-second movie with Shot Mark set as the center will be cut out.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 466,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            466,
+            532
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43d47ea",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e0980c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 2,
+          "parameter": 1276,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0af4"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 2001,
+          "va": "0x43e4860",
+          "file_offset": "0x43d4860",
+          "label": {
+            "key": "0x1e1c69a1",
+            "offset": "0x21608",
+            "text": "Don't Cut",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c7455",
+            "offset": "0x40e08",
+            "text": "Transfers a movie for saving in the camera to the smartphone without cutting it out.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 466,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            466,
+            532
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43d4882",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e097d4",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 3,
+          "parameter": 1276,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0af4"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 466,
+          "va": "0x4370490",
+          "file_offset": "0x4360490",
+          "label": {
+            "key": "0x1e1c676b",
+            "offset": "0x1b064",
+            "text": "Movie with Shot Mark",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c74a9",
+            "offset": "0x41a78",
+            "text": "Cuts and transfers the specified number of seconds from a movie with the position of Shot Mark set as the center.",
+            "file": "string_english_f.uxc"
+          },
+          "modal_raw": [
+            1,
+            1
+          ],
+          "product_flags_raw": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x43604c2",
+          "item_count": 4,
+          "items_va": "0x43e4698",
+          "parameter": 1276,
+          "command": 7251,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e098b4",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e3e6c0",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e50e88",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e0979c",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "pixel_shift",
+      "classification": "hardware_or_backend_unverified",
+      "records": [
+        {
+          "id": 699,
+          "va": "0x437a658",
+          "file_offset": "0x436a658",
+          "label": {
+            "key": "0x1e1c757f",
+            "offset": "0x44240",
+            "text": "Shoot 4 Shots",
+            "file": "string_english_f.uxc"
+          },
+          "description": null,
+          "owner": 236,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            236
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x436a67a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e20a9c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1077,
+          "command": 7339,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e09ac"
+          },
+          "subitem_count": 9,
+          "subitems_va": "0x43ce468",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 700,
+          "va": "0x437a6f0",
+          "file_offset": "0x436a6f0",
+          "label": {
+            "key": "0x1e1c6940",
+            "offset": "0x204f8",
+            "text": "Shoot 16 Shots",
+            "file": "string_english_f.uxc"
+          },
+          "description": null,
+          "owner": 236,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            236
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x436a712",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e20a64",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 2,
+          "parameter": 1077,
+          "command": 7340,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e09ac"
+          },
+          "subitem_count": 9,
+          "subitems_va": "0x43d1130",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 236,
+          "va": "0x4377348",
+          "file_offset": "0x4367348",
+          "label": {
+            "key": "0x1e1c6022",
+            "offset": "0x6544",
+            "text": "Pixel Shift Multi Shoot.",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c7799",
+            "offset": "0x4a738",
+            "text": "Shoot multiple images while moving image sensor using SteadyShot. High resolution images can be obtained by processing with special software after shooting. Shoot still image shots using a tripod.",
+            "file": "string_english_f.uxc"
+          },
+          "modal_raw": [
+            1,
+            0
+          ],
+          "product_flags_raw": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x436737a",
+          "item_count": 3,
+          "items_va": "0x437a5c0",
+          "parameter": 1077,
+          "command": 7338,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e20b0c",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e37d34",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4cc88",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e20a2c",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "recognition_targets",
+      "classification": "model_or_hardware_unverified",
+      "records": [
+        {
+          "id": 1711,
+          "va": "0x4350b88",
+          "file_offset": "0x4340b88",
+          "label": {
+            "key": "0x1e1c6957",
+            "offset": "0x20858",
+            "text": "Animal/Bird",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c73fd",
+            "offset": "0x3fba4",
+            "text": "Recognizes animals and birds.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 401,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            401
+          ],
+          "product_open_referencing_parents": [
+            401
+          ],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x4340baa",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e0ec7c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1222,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 1714,
+          "va": "0x4350d50",
+          "file_offset": "0x4340d50",
+          "label": {
+            "key": "0x1e1c6996",
+            "offset": "0x213a4",
+            "text": "Insect",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6f1c",
+            "offset": "0x317ac",
+            "text": "Recognizes insects.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 401,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            401
+          ],
+          "product_open_referencing_parents": [
+            401
+          ],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x4340d72",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e0ebd4",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 4,
+          "parameter": 1222,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 1715,
+          "va": "0x4350de8",
+          "file_offset": "0x4340de8",
+          "label": {
+            "key": "0x1e1c674e",
+            "offset": "0x1ab90",
+            "text": "Car/Train",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c76c0",
+            "offset": "0x47f34",
+            "text": "Recognizes cars and trains.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 401,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            401
+          ],
+          "product_open_referencing_parents": [
+            401
+          ],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x4340e0a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e0eb9c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 5,
+          "parameter": 1222,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 1716,
+          "va": "0x4350e80",
+          "file_offset": "0x4340e80",
+          "label": {
+            "key": "0x1e1c7440",
+            "offset": "0x40afc",
+            "text": "Airplane",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6ed4",
+            "offset": "0x309f0",
+            "text": "Recognizes airplanes.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 401,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            401
+          ],
+          "product_open_referencing_parents": [
+            401
+          ],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x4340ea2",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e0eb64",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 6,
+          "parameter": 1222,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 401,
+          "va": "0x4355818",
+          "file_offset": "0x4345818",
+          "label": {
+            "key": "0x1e1c7053",
+            "offset": "0x350f0",
+            "text": "Recognition Target",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6249",
+            "offset": "0xc774",
+            "text": "Sets the target for subject recognition.",
+            "file": "string_english_f.uxc"
+          },
+          "modal_raw": [
+            1,
+            1
+          ],
+          "product_flags_raw": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": false,
+          "column7_zero_raw": false,
+          "visibility_file_offset": "0x434584a",
+          "item_count": 7,
+          "items_va": "0x4350af0",
+          "parameter": 1222,
+          "command": 7793,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e0ecec",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e3cbf4",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e52b80",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e0eb2c",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "mechanical_shutter",
+      "classification": "hardware_not_established",
+      "records": [
+        {
+          "id": 712,
+          "va": "0x43ac6c8",
+          "file_offset": "0x439c6c8",
+          "label": {
+            "key": "0x1e1c6ddb",
+            "offset": "0x2d8e4",
+            "text": "Mechanical Shutter",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c7050",
+            "offset": "0x35084",
+            "text": "Only uses mechanical shutter.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 244,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            244
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x439c6ea",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e205cc",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 1084,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e09cc"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 713,
+          "va": "0x43ac760",
+          "file_offset": "0x439c760",
+          "label": {
+            "key": "0x1e1c60a1",
+            "offset": "0x7a1c",
+            "text": "Electronic Shutter",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c755c",
+            "offset": "0x43c04",
+            "text": "Only uses electronic shutter.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 244,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            244
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x439c782",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e20594",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1084,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e09cc"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 244,
+          "va": "0x43c8968",
+          "file_offset": "0x43b8968",
+          "label": {
+            "key": "0x1e1c63db",
+            "offset": "0x10c74",
+            "text": "Shutter Type",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6baa",
+            "offset": "0x276a0",
+            "text": "Sets the shutter type when shooting still images.",
+            "file": "string_english_f.uxc"
+          },
+          "modal_raw": [
+            1,
+            0
+          ],
+          "product_flags_raw": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x43b899a",
+          "item_count": 3,
+          "items_va": "0x43ac6c8",
+          "parameter": 1084,
+          "command": 5825,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1de9d14",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e38194",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4cd08",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e20524",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "electronic_front_curtain",
+      "classification": "hardware_not_established",
+      "records": [
+        {
+          "id": 718,
+          "va": "0x4379228",
+          "file_offset": "0x4369228",
+          "label": {
+            "key": "0x1e04e07c",
+            "offset": "0x32cc",
+            "text": "On",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e04e1bf",
+            "offset": "0x74b8",
+            "text": "Uses the Electronic Front Curtain Shutter function.\nAllows you to shoot with a short release time lag.",
+            "file": "string_english.uxc"
+          },
+          "owner": 246,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            246
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x436924a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e203d4",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 1086,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e09dc"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 719,
+          "va": "0x43792c0",
+          "file_offset": "0x43692c0",
+          "label": {
+            "key": "0x1e04e6d8",
+            "offset": "0x1a4f0",
+            "text": "Off",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e04e1be",
+            "offset": "0x7444",
+            "text": "Does not use the Electronic Front Curtain Shutter function.\nControlled by the Mechanical Front Curtain Shutter.",
+            "file": "string_english.uxc"
+          },
+          "owner": 246,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            246
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43692e2",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e2039c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1086,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e09dc"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 246,
+          "va": "0x437c648",
+          "file_offset": "0x436c648",
+          "label": {
+            "key": "0x1e1c64c6",
+            "offset": "0x136c4",
+            "text": "e-Front Curtain Shut.",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e9a5",
+            "offset": "0x24a24",
+            "text": "Sets whether or not to use Electronic Front Curtain Shutter function.",
+            "file": "string_english.uxc"
+          },
+          "modal_raw": [
+            1,
+            0
+          ],
+          "product_flags_raw": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x436c67a",
+          "item_count": 3,
+          "items_va": "0x4379228",
+          "parameter": 1086,
+          "command": 5772,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1de9d8c",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e382ac",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4cd88",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e2032c",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "flash_modes",
+      "classification": "hardware_timing_unverified",
+      "records": [
+        {
+          "id": 1461,
+          "va": "0x43277b0",
+          "file_offset": "0x43177b0",
+          "label": {
+            "key": "0x1e1c6eac",
+            "offset": "0x302c0",
+            "text": "Flash Off",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e4cc",
+            "offset": "0x12f94",
+            "text": "Prevents flash from firing.",
+            "file": "string_english.uxc"
+          },
+          "owner": 345,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            345
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43177d2",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e1542c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 1174,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0a5c"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 1462,
+          "va": "0x4327848",
+          "file_offset": "0x4317848",
+          "label": {
+            "key": "0x1e1c6997",
+            "offset": "0x213b0",
+            "text": "Autoflash",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e4cb",
+            "offset": "0x12f54",
+            "text": "Automatically fires flash if subject is dark or backlit.",
+            "file": "string_english.uxc"
+          },
+          "owner": 345,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            345
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x431786a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e153f4",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1174,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0a5c"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 1463,
+          "va": "0x43278e0",
+          "file_offset": "0x43178e0",
+          "label": {
+            "key": "0x1e1c6e43",
+            "offset": "0x2ec5c",
+            "text": "Fill-flash",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e4ce",
+            "offset": "0x13010",
+            "text": "Always fires flash.",
+            "file": "string_english.uxc"
+          },
+          "owner": 345,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            345
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x4317902",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e153bc",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 2,
+          "parameter": 1174,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0a5c"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 1464,
+          "va": "0x4327978",
+          "file_offset": "0x4317978",
+          "label": {
+            "key": "0x1e1c687d",
+            "offset": "0x1e0d4",
+            "text": "Slow Sync.",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e4cd",
+            "offset": "0x12fb4",
+            "text": "Slows shutter speed and fires flash.\nFor clear images of both subject and background.",
+            "file": "string_english.uxc"
+          },
+          "owner": 345,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            345
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x431799a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e15384",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 3,
+          "parameter": 1174,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0a5c"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        },
+        {
+          "id": 1466,
+          "va": "0x4327aa8",
+          "file_offset": "0x4317aa8",
+          "label": {
+            "key": "0x1e1c795c",
+            "offset": "0x4fc30",
+            "text": "Rear Sync.",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e4c8",
+            "offset": "0x12e50",
+            "text": "Fires flash just before exposure is completed, creating a path of light behind a moving subject.",
+            "file": "string_english.uxc"
+          },
+          "owner": 345,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            345
+          ],
+          "product_open_referencing_parents": [],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x4317aca",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e15314",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 5,
+          "parameter": 1174,
+          "command": 7793,
+          "parameter_support_entry": {
+            "value": 0,
+            "file_offset": "0x37e0a5c"
+          },
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 345,
+          "va": "0x4323438",
+          "file_offset": "0x4313438",
+          "label": {
+            "key": "0x1e1c7a7a",
+            "offset": "0x534f4",
+            "text": "Flash Mode",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e4cf",
+            "offset": "0x13028",
+            "text": "Sets the flash mode to Autoflash, Fill-flash, Flash Off, etc.",
+            "file": "string_english.uxc"
+          },
+          "modal_raw": [
+            1,
+            0
+          ],
+          "product_flags_raw": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": true,
+          "column7_zero_raw": true,
+          "visibility_file_offset": "0x431346a",
+          "item_count": 7,
+          "items_va": "0x43277b0",
+          "parameter": 1174,
+          "command": 5766,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1e15464",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e3ade0",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4d888",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e152a4",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "xavc_hs_8k",
+      "classification": "shared_firmware_not_camera_capability",
+      "records": [
+        {
+          "id": 109,
+          "va": "0x43666b0",
+          "file_offset": "0x43566b0",
+          "label": {
+            "key": "0x1e1c614a",
+            "offset": "0x9c20",
+            "text": "XAVC HS 8K",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c7601",
+            "offset": "0x45bd8",
+            "text": "Shoots movies in XAVC HS format, a mode with better compression efficiency compared to XAVC S format.\nYou can record 8K movies in high image quality.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 30,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            30
+          ],
+          "product_open_referencing_parents": [
+            30
+          ],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x43566d2",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e2f908",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 5,
+          "parameter": 921,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 30,
+          "va": "0x43afaa8",
+          "file_offset": "0x439faa8",
+          "label": {
+            "key": "0x1e1c65b2",
+            "offset": "0x16454",
+            "text": "File Format",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e7b0",
+            "offset": "0x1d0c8",
+            "text": "Selects the movie file format.",
+            "file": "string_english.uxc"
+          },
+          "modal_raw": [
+            1,
+            1
+          ],
+          "product_flags_raw": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": false,
+          "column7_zero_raw": false,
+          "visibility_file_offset": "0x439fada",
+          "item_count": 13,
+          "items_va": "0x43663b8",
+          "parameter": 921,
+          "command": 5948,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1de69f4",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e34a58",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4c8c8",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1e2f748",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    },
+    {
+      "family": "fan_always_off",
+      "classification": "thermal_control_not_a_default_test",
+      "records": [
+        {
+          "id": 2560,
+          "va": "0x432c298",
+          "file_offset": "0x431c298",
+          "label": {
+            "key": "0x1e1c6811",
+            "offset": "0x1cc8c",
+            "text": "Always Off",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c68fd",
+            "offset": "0x1fb08",
+            "text": "Sets the control type of the cooling fan to Always Off.\nThe cooling fan will always be off.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 841,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            841
+          ],
+          "product_open_referencing_parents": [
+            841
+          ],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "product_hidden": true,
+          "visibility_file_offset": "0x431c2ba",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1dfde8c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 3,
+          "parameter": 1539,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ],
+      "parents": [
+        {
+          "owner": 841,
+          "va": "0x432a8a8",
+          "file_offset": "0x431a8a8",
+          "label": {
+            "key": "0x1e1c6e77",
+            "offset": "0x2f62c",
+            "text": "Fan Control",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e1c63f0",
+            "offset": "0x110d8",
+            "text": "Selects the control type of the cooling fan that suppresses temperature rise in the device.\nSets operations such as Auto, Minimum, and Off in recording.",
+            "file": "string_english_f.uxc"
+          },
+          "modal_raw": [
+            1,
+            1
+          ],
+          "product_flags_raw": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "product_flag_start": "0x2b",
+          "product_hidden": false,
+          "column7_zero_raw": false,
+          "visibility_file_offset": "0x431a8da",
+          "item_count": 4,
+          "items_va": "0x432c0d0",
+          "parameter": 1539,
+          "command": 7259,
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "getter": {
+            "va": "0x1dfdf6c",
+            "executable": true,
+            "constant_true": false
+          },
+          "setter": {
+            "va": "0x1e45830",
+            "executable": true,
+            "constant_true": false
+          },
+          "command_callback": {
+            "va": "0x1e4f048",
+            "executable": true,
+            "constant_true": false
+          },
+          "validity_callback": {
+            "va": "0x1dfde54",
+            "executable": true,
+            "constant_true": false
+          },
+          "product_open_same_parameter_alternatives": []
+        }
+      ]
+    }
+  ],
+  "excluded_existing_alternatives": [
+    {
+      "hidden_old_record": {
+        "id": 639,
+        "va": "0x4326418",
+        "file_offset": "0x4316418",
+        "label": {
+          "key": "0x1e1c790b",
+          "offset": "0x4ee70",
+          "text": "Single Bracket",
+          "file": "string_english_f.uxc"
+        },
+        "description": {
+          "key": "0x1e1c6df2",
+          "offset": "0x2de10",
+          "text": "Exposure shifted each time shutter button is pressed.\nResets after shooting images to the set number.",
+          "file": "string_english_f.uxc"
+        },
+        "owner": 211,
+        "owner_range_matches": true,
+        "referencing_parents": [
+          210,
+          211
+        ],
+        "product_open_referencing_parents": [
+          210
+        ],
+        "modal": [
+          1,
+          0
+        ],
+        "product_flags": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "product_hidden": true,
+        "visibility_file_offset": "0x431643a",
+        "display_callback": {
+          "va": "0x1e34708",
+          "executable": true,
+          "constant_true": true
+        },
+        "validity_callback": {
+          "va": "0x1e22fcc",
+          "executable": true,
+          "constant_true": false
+        },
+        "model_value": 9,
+        "parameter": 1057,
+        "command": 7793,
+        "parameter_support_entry": null,
+        "subitem_count": 0,
+        "subitems_va": "0x0",
+        "product_open_same_model_value_alternatives": [
+          638
+        ]
+      },
+      "open_same_parameter_value_records": [
+        {
+          "id": 638,
+          "va": "0x4326380",
+          "file_offset": "0x4316380",
+          "label": {
+            "key": "0x1e1c790b",
+            "offset": "0x4ee70",
+            "text": "Single Bracket",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e3f3",
+            "offset": "0x1033c",
+            "text": "Registering...",
+            "file": "string_english.uxc"
+          },
+          "owner": 211,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            210,
+            211
+          ],
+          "product_open_referencing_parents": [
+            210
+          ],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "product_hidden": false,
+          "visibility_file_offset": "0x43163a2",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e22fcc",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 9,
+          "parameter": 1057,
+          "command": 5811,
+          "parameter_support_entry": null,
+          "subitem_count": 65,
+          "subitems_va": "0x438a4c0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ]
+    },
+    {
+      "hidden_old_record": {
+        "id": 1846,
+        "va": "0x436e9b8",
+        "file_offset": "0x435e9b8",
+        "label": {
+          "key": "0x1e04e07c",
+          "offset": "0x32cc",
+          "text": "On",
+          "file": "string_english.uxc"
+        },
+        "description": {
+          "key": "0x1e1c6137",
+          "offset": "0x9858",
+          "text": "Displays images shot with continuous shooting or interval shooting as a group.",
+          "file": "string_english_f.uxc"
+        },
+        "owner": 448,
+        "owner_range_matches": true,
+        "referencing_parents": [
+          448
+        ],
+        "product_open_referencing_parents": [],
+        "modal": [
+          1,
+          1
+        ],
+        "product_flags": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "product_hidden": true,
+        "visibility_file_offset": "0x435e9da",
+        "display_callback": {
+          "va": "0x1e34708",
+          "executable": true,
+          "constant_true": true
+        },
+        "validity_callback": {
+          "va": "0x1e0c6dc",
+          "executable": true,
+          "constant_true": false
+        },
+        "model_value": 0,
+        "parameter": 1261,
+        "command": 7793,
+        "parameter_support_entry": null,
+        "subitem_count": 0,
+        "subitems_va": "0x0",
+        "product_open_same_model_value_alternatives": [
+          1844
+        ]
+      },
+      "open_same_parameter_value_records": [
+        {
+          "id": 1844,
+          "va": "0x43507f8",
+          "file_offset": "0x43407f8",
+          "label": {
+            "key": "0x1e04e07c",
+            "offset": "0x32cc",
+            "text": "On",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c6447",
+            "offset": "0x12164",
+            "text": "Displays images of interval shooting as a group.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 447,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            447
+          ],
+          "product_open_referencing_parents": [
+            447
+          ],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "product_hidden": false,
+          "visibility_file_offset": "0x434081a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e0c6dc",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 1261,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ]
+    },
+    {
+      "hidden_old_record": {
+        "id": 1847,
+        "va": "0x436ea50",
+        "file_offset": "0x435ea50",
+        "label": {
+          "key": "0x1e04e6d8",
+          "offset": "0x1a4f0",
+          "text": "Off",
+          "file": "string_english.uxc"
+        },
+        "description": {
+          "key": "0x1e1c6c2c",
+          "offset": "0x28f2c",
+          "text": "Displays all images shot with continuous shooting or interval shooting one by one.",
+          "file": "string_english_f.uxc"
+        },
+        "owner": 448,
+        "owner_range_matches": true,
+        "referencing_parents": [
+          448
+        ],
+        "product_open_referencing_parents": [],
+        "modal": [
+          1,
+          1
+        ],
+        "product_flags": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "product_hidden": true,
+        "visibility_file_offset": "0x435ea72",
+        "display_callback": {
+          "va": "0x1e34708",
+          "executable": true,
+          "constant_true": true
+        },
+        "validity_callback": {
+          "va": "0x1e0c6a4",
+          "executable": true,
+          "constant_true": false
+        },
+        "model_value": 1,
+        "parameter": 1261,
+        "command": 7793,
+        "parameter_support_entry": null,
+        "subitem_count": 0,
+        "subitems_va": "0x0",
+        "product_open_same_model_value_alternatives": [
+          1845
+        ]
+      },
+      "open_same_parameter_value_records": [
+        {
+          "id": 1845,
+          "va": "0x4350890",
+          "file_offset": "0x4340890",
+          "label": {
+            "key": "0x1e04e6d8",
+            "offset": "0x1a4f0",
+            "text": "Off",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c7560",
+            "offset": "0x43cb4",
+            "text": "Displays all images shot with interval shooting one by one.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 447,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            447
+          ],
+          "product_open_referencing_parents": [
+            447
+          ],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "product_hidden": false,
+          "visibility_file_offset": "0x43408b2",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e0c6a4",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1261,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ]
+    },
+    {
+      "hidden_old_record": {
+        "id": 532,
+        "va": "0x43fddc0",
+        "file_offset": "0x43eddc0",
+        "label": {
+          "key": "0x1e04e07c",
+          "offset": "0x32cc",
+          "text": "On",
+          "file": "string_english.uxc"
+        },
+        "description": {
+          "key": "0x1e1c7c2a",
+          "offset": "0x57d4c",
+          "text": "Updates the server date-time automatically when connected to a network.",
+          "file": "string_english_f.uxc"
+        },
+        "owner": 180,
+        "owner_range_matches": true,
+        "referencing_parents": [
+          180
+        ],
+        "product_open_referencing_parents": [],
+        "modal": [
+          1,
+          1
+        ],
+        "product_flags": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "product_hidden": true,
+        "visibility_file_offset": "0x43edde2",
+        "display_callback": {
+          "va": "0x1e34708",
+          "executable": true,
+          "constant_true": true
+        },
+        "validity_callback": {
+          "va": "0x1dfd594",
+          "executable": true,
+          "constant_true": false
+        },
+        "model_value": 0,
+        "parameter": 1043,
+        "command": 7793,
+        "parameter_support_entry": null,
+        "subitem_count": 0,
+        "subitems_va": "0x0",
+        "product_open_same_model_value_alternatives": [
+          2576
+        ]
+      },
+      "open_same_parameter_value_records": [
+        {
+          "id": 2576,
+          "va": "0x4403638",
+          "file_offset": "0x43f3638",
+          "label": {
+            "key": "0x1e04e07c",
+            "offset": "0x32cc",
+            "text": "On",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c7c2a",
+            "offset": "0x57d4c",
+            "text": "Updates the server date-time automatically when connected to a network.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 868,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            868
+          ],
+          "product_open_referencing_parents": [
+            868
+          ],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "product_hidden": false,
+          "visibility_file_offset": "0x43f365a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1dfd594",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 1043,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ]
+    },
+    {
+      "hidden_old_record": {
+        "id": 533,
+        "va": "0x43fde58",
+        "file_offset": "0x43ede58",
+        "label": {
+          "key": "0x1e04e6d8",
+          "offset": "0x1a4f0",
+          "text": "Off",
+          "file": "string_english.uxc"
+        },
+        "description": {
+          "key": "0x1e1c7c2b",
+          "offset": "0x57d98",
+          "text": "Does not update server date-time automatically.",
+          "file": "string_english_f.uxc"
+        },
+        "owner": 180,
+        "owner_range_matches": true,
+        "referencing_parents": [
+          180
+        ],
+        "product_open_referencing_parents": [],
+        "modal": [
+          1,
+          1
+        ],
+        "product_flags": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "product_hidden": true,
+        "visibility_file_offset": "0x43ede7a",
+        "display_callback": {
+          "va": "0x1e34708",
+          "executable": true,
+          "constant_true": true
+        },
+        "validity_callback": {
+          "va": "0x1dfd55c",
+          "executable": true,
+          "constant_true": false
+        },
+        "model_value": 1,
+        "parameter": 1043,
+        "command": 7793,
+        "parameter_support_entry": null,
+        "subitem_count": 0,
+        "subitems_va": "0x0",
+        "product_open_same_model_value_alternatives": [
+          2577
+        ]
+      },
+      "open_same_parameter_value_records": [
+        {
+          "id": 2577,
+          "va": "0x44036d0",
+          "file_offset": "0x43f36d0",
+          "label": {
+            "key": "0x1e04e6d8",
+            "offset": "0x1a4f0",
+            "text": "Off",
+            "file": "string_english.uxc"
+          },
+          "description": {
+            "key": "0x1e1c7c2b",
+            "offset": "0x57d98",
+            "text": "Does not update server date-time automatically.",
+            "file": "string_english_f.uxc"
+          },
+          "owner": 868,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            868
+          ],
+          "product_open_referencing_parents": [
+            868
+          ],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "product_hidden": false,
+          "visibility_file_offset": "0x43f36f2",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1dfd55c",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 1,
+          "parameter": 1043,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ]
+    },
+    {
+      "hidden_old_record": {
+        "id": 91,
+        "va": "0x4330760",
+        "file_offset": "0x4320760",
+        "label": {
+          "key": "0x1e1c624d",
+          "offset": "0xc7e0",
+          "text": "Extra fine",
+          "file": "string_english_f.uxc"
+        },
+        "description": {
+          "key": "0x1e04e012",
+          "offset": "0x1b68",
+          "text": "Records JPEG images of maximum quality.\nRecords beautiful images with little\ncompression.",
+          "file": "string_english.uxc"
+        },
+        "owner": 27,
+        "owner_range_matches": true,
+        "referencing_parents": [
+          27
+        ],
+        "product_open_referencing_parents": [],
+        "modal": [
+          1,
+          0
+        ],
+        "product_flags": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "product_hidden": true,
+        "visibility_file_offset": "0x4320782",
+        "display_callback": {
+          "va": "0x1e34708",
+          "executable": true,
+          "constant_true": true
+        },
+        "validity_callback": {
+          "va": "0x1e2fe10",
+          "executable": true,
+          "constant_true": false
+        },
+        "model_value": 0,
+        "parameter": 904,
+        "command": 7793,
+        "parameter_support_entry": null,
+        "subitem_count": 0,
+        "subitems_va": "0x0",
+        "product_open_same_model_value_alternatives": [
+          17
+        ]
+      },
+      "open_same_parameter_value_records": [
+        {
+          "id": 17,
+          "va": "0x43e7be8",
+          "file_offset": "0x43d7be8",
+          "label": {
+            "key": "0x1e1c624d",
+            "offset": "0xc7e0",
+            "text": "Extra fine",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e012",
+            "offset": "0x1b68",
+            "text": "Records JPEG images of maximum quality.\nRecords beautiful images with little\ncompression.",
+            "file": "string_english.uxc"
+          },
+          "owner": 11,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            11
+          ],
+          "product_open_referencing_parents": [
+            11
+          ],
+          "modal": [
+            1,
+            0
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "product_hidden": false,
+          "visibility_file_offset": "0x43d7c0a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e2fe10",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 0,
+          "parameter": 904,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ]
+    },
+    {
+      "hidden_old_record": {
+        "id": 1620,
+        "va": "0x4379780",
+        "file_offset": "0x4369780",
+        "label": {
+          "key": "0x1e1c664e",
+          "offset": "0x1802c",
+          "text": "Continuous AF",
+          "file": "string_english_f.uxc"
+        },
+        "description": {
+          "key": "0x1e04e08e",
+          "offset": "0x3730",
+          "text": "Continues focusing while shutter button is halfway down for moving subjects.",
+          "file": "string_english.uxc"
+        },
+        "owner": 374,
+        "owner_range_matches": true,
+        "referencing_parents": [
+          374
+        ],
+        "product_open_referencing_parents": [
+          374
+        ],
+        "modal": [
+          0,
+          1
+        ],
+        "product_flags": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "product_hidden": true,
+        "visibility_file_offset": "0x43697a2",
+        "display_callback": {
+          "va": "0x1e34708",
+          "executable": true,
+          "constant_true": true
+        },
+        "validity_callback": {
+          "va": "0x1e10924",
+          "executable": true,
+          "constant_true": false
+        },
+        "model_value": 2,
+        "parameter": 1197,
+        "command": 7793,
+        "parameter_support_entry": null,
+        "subitem_count": 0,
+        "subitems_va": "0x0",
+        "product_open_same_model_value_alternatives": [
+          1619
+        ]
+      },
+      "open_same_parameter_value_records": [
+        {
+          "id": 1619,
+          "va": "0x43796e8",
+          "file_offset": "0x43696e8",
+          "label": {
+            "key": "0x1e1c664e",
+            "offset": "0x1802c",
+            "text": "Continuous AF",
+            "file": "string_english_f.uxc"
+          },
+          "description": {
+            "key": "0x1e04e08e",
+            "offset": "0x3730",
+            "text": "Continues focusing while shutter button is halfway down for moving subjects.",
+            "file": "string_english.uxc"
+          },
+          "owner": 374,
+          "owner_range_matches": true,
+          "referencing_parents": [
+            374
+          ],
+          "product_open_referencing_parents": [
+            374
+          ],
+          "modal": [
+            1,
+            1
+          ],
+          "product_flags": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "product_hidden": false,
+          "visibility_file_offset": "0x436970a",
+          "display_callback": {
+            "va": "0x1e34708",
+            "executable": true,
+            "constant_true": true
+          },
+          "validity_callback": {
+            "va": "0x1e10924",
+            "executable": true,
+            "constant_true": false
+          },
+          "model_value": 2,
+          "parameter": 1197,
+          "command": 7793,
+          "parameter_support_entry": null,
+          "subitem_count": 0,
+          "subitems_va": "0x0",
+          "product_open_same_model_value_alternatives": []
+        }
+      ]
+    }
+  ],
+  "parent_alias_counterexamples": [
+    {
+      "owner": 210,
+      "va": "0x432dce0",
+      "file_offset": "0x431dce0",
+      "label": {
+        "key": "0x1e1c7228",
+        "offset": "0x3a9c0",
+        "text": "Drive Mode",
+        "file": "string_english_f.uxc"
+      },
+      "description": {
+        "key": "0x1e1c61c8",
+        "offset": "0xb378",
+        "text": "Sets the shooting method such as self-timer, bracket, etc.",
+        "file": "string_english_f.uxc"
+      },
+      "modal_raw": [
+        1,
+        0
+      ],
+      "product_flags_raw": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "product_flag_start": "0x2b",
+      "product_hidden": false,
+      "column7_zero_raw": false,
+      "visibility_file_offset": "0x431dd12",
+      "item_count": 20,
+      "items_va": "0x4325cf8",
+      "parameter": 1057,
+      "command": 5807,
+      "display_callback": {
+        "va": "0x1e34708",
+        "executable": true,
+        "constant_true": true
+      },
+      "getter": {
+        "va": "0x1e231fc",
+        "executable": true,
+        "constant_true": false
+      },
+      "setter": {
+        "va": "0x1e36a9c",
+        "executable": true,
+        "constant_true": false
+      },
+      "command_callback": {
+        "va": "0x1e4cc48",
+        "executable": true,
+        "constant_true": false
+      },
+      "validity_callback": {
+        "va": "0x1e22e0c",
+        "executable": true,
+        "constant_true": false
+      },
+      "product_open_same_parameter_alternatives": []
+    },
+    {
+      "owner": 211,
+      "va": "0x4323398",
+      "file_offset": "0x4313398",
+      "label": {
+        "key": "0x1e1c7228",
+        "offset": "0x3a9c0",
+        "text": "Drive Mode",
+        "file": "string_english_f.uxc"
+      },
+      "description": {
+        "key": "0x1e04e094",
+        "offset": "0x38d4",
+        "text": "Sets the shooting method to continuous shooting, self-timer, etc.",
+        "file": "string_english.uxc"
+      },
+      "modal_raw": [
+        1,
+        0
+      ],
+      "product_flags_raw": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "product_flag_start": "0x2b",
+      "product_hidden": true,
+      "column7_zero_raw": true,
+      "visibility_file_offset": "0x43133ca",
+      "item_count": 20,
+      "items_va": "0x4325cf8",
+      "parameter": 1057,
+      "command": 5807,
+      "display_callback": {
+        "va": "0x1e34708",
+        "executable": true,
+        "constant_true": true
+      },
+      "getter": {
+        "va": "0x1e231fc",
+        "executable": true,
+        "constant_true": false
+      },
+      "setter": {
+        "va": "0x1e36a9c",
+        "executable": true,
+        "constant_true": false
+      },
+      "command_callback": {
+        "va": "0x1e4cc48",
+        "executable": true,
+        "constant_true": false
+      },
+      "validity_callback": {
+        "va": "0x1e22e0c",
+        "executable": true,
+        "constant_true": false
+      },
+      "product_open_same_parameter_alternatives": [
+        210
+      ]
+    },
+    {
+      "owner": 521,
+      "va": "0x437be28",
+      "file_offset": "0x436be28",
+      "label": {
+        "key": "0x1e1c76fa",
+        "offset": "0x488f4",
+        "text": "Bluetooth Rmt Ctrl",
+        "file": "string_english_f.uxc"
+      },
+      "description": {
+        "key": "0x1e1c67db",
+        "offset": "0x1c198",
+        "text": "Sets acceptance of the remote control operation via Bluetooth connection.",
+        "file": "string_english_f.uxc"
+      },
+      "modal_raw": [
+        1,
+        1
+      ],
+      "product_flags_raw": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "product_flag_start": "0x2b",
+      "product_hidden": true,
+      "column7_zero_raw": true,
+      "visibility_file_offset": "0x436be5a",
+      "item_count": 2,
+      "items_va": "0x4369d20",
+      "parameter": 1313,
+      "command": 6270,
+      "display_callback": {
+        "va": "0x1e34708",
+        "executable": true,
+        "constant_true": true
+      },
+      "getter": {
+        "va": "0x1e06afc",
+        "executable": true,
+        "constant_true": false
+      },
+      "setter": {
+        "va": "0x1e3f9e4",
+        "executable": true,
+        "constant_true": false
+      },
+      "command_callback": {
+        "va": "0x1e4e588",
+        "executable": true,
+        "constant_true": false
+      },
+      "validity_callback": {
+        "va": "0x1e06a54",
+        "executable": true,
+        "constant_true": false
+      },
+      "product_open_same_parameter_alternatives": [
+        599
+      ]
+    },
+    {
+      "owner": 599,
+      "va": "0x4388a20",
+      "file_offset": "0x4378a20",
+      "label": {
+        "key": "0x1e1c76fa",
+        "offset": "0x488f4",
+        "text": "Bluetooth Rmt Ctrl",
+        "file": "string_english_f.uxc"
+      },
+      "description": {
+        "key": "0x1e1c67db",
+        "offset": "0x1c198",
+        "text": "Sets acceptance of the remote control operation via Bluetooth connection.",
+        "file": "string_english_f.uxc"
+      },
+      "modal_raw": [
+        1,
+        1
+      ],
+      "product_flags_raw": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "product_flag_start": "0x2b",
+      "product_hidden": false,
+      "column7_zero_raw": false,
+      "visibility_file_offset": "0x4378a52",
+      "item_count": 2,
+      "items_va": "0x4369d20",
+      "parameter": 1313,
+      "command": 6270,
+      "display_callback": {
+        "va": "0x1e34708",
+        "executable": true,
+        "constant_true": true
+      },
+      "getter": {
+        "va": "0x1e06afc",
+        "executable": true,
+        "constant_true": false
+      },
+      "setter": {
+        "va": "0x1e3f9e4",
+        "executable": true,
+        "constant_true": false
+      },
+      "command_callback": {
+        "va": "0x1e4e588",
+        "executable": true,
+        "constant_true": false
+      },
+      "validity_callback": {
+        "va": "0x1e06a54",
+        "executable": true,
+        "constant_true": false
+      },
+      "product_open_same_parameter_alternatives": []
+    },
+    {
+      "owner": 485,
+      "va": "0x43b4b90",
+      "file_offset": "0x43a4b90",
+      "label": {
+        "key": "0x1e1c7287",
+        "offset": "0x3b964",
+        "text": "FTP Function",
+        "file": "string_english_f.uxc"
+      },
+      "description": {
+        "key": "0x1e1c6e1f",
+        "offset": "0x2e640",
+        "text": "Sets whether or not to use the FTP Transfer Func.",
+        "file": "string_english_f.uxc"
+      },
+      "modal_raw": [
+        1,
+        1
+      ],
+      "product_flags_raw": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "product_flag_start": "0x2b",
+      "product_hidden": true,
+      "column7_zero_raw": true,
+      "visibility_file_offset": "0x43a4bc2",
+      "item_count": 2,
+      "items_va": "0x43c42d0",
+      "parameter": 1290,
+      "command": 6011,
+      "display_callback": {
+        "va": "0x1e34708",
+        "executable": true,
+        "constant_true": true
+      },
+      "getter": {
+        "va": "0x1e09064",
+        "executable": true,
+        "constant_true": false
+      },
+      "setter": {
+        "va": "0x1e3ed50",
+        "executable": true,
+        "constant_true": false
+      },
+      "command_callback": {
+        "va": "0x1e50fc8",
+        "executable": true,
+        "constant_true": false
+      },
+      "validity_callback": {
+        "va": "0x1e08fbc",
+        "executable": true,
+        "constant_true": false
+      },
+      "product_open_same_parameter_alternatives": [
+        543
+      ]
+    },
+    {
+      "owner": 543,
+      "va": "0x43dd028",
+      "file_offset": "0x43cd028",
+      "label": {
+        "key": "0x1e1c7287",
+        "offset": "0x3b964",
+        "text": "FTP Function",
+        "file": "string_english_f.uxc"
+      },
+      "description": {
+        "key": "0x1e1c6e1f",
+        "offset": "0x2e640",
+        "text": "Sets whether or not to use the FTP Transfer Func.",
+        "file": "string_english_f.uxc"
+      },
+      "modal_raw": [
+        1,
+        1
+      ],
+      "product_flags_raw": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "product_flag_start": "0x2b",
+      "product_hidden": false,
+      "column7_zero_raw": false,
+      "visibility_file_offset": "0x43cd05a",
+      "item_count": 2,
+      "items_va": "0x43c42d0",
+      "parameter": 1290,
+      "command": 6011,
+      "display_callback": {
+        "va": "0x1e34708",
+        "executable": true,
+        "constant_true": true
+      },
+      "getter": {
+        "va": "0x1e09064",
+        "executable": true,
+        "constant_true": false
+      },
+      "setter": {
+        "va": "0x1e3ed50",
+        "executable": true,
+        "constant_true": false
+      },
+      "command_callback": {
+        "va": "0x1e50fc8",
+        "executable": true,
+        "constant_true": false
+      },
+      "validity_callback": {
+        "va": "0x1e08fbc",
+        "executable": true,
+        "constant_true": false
+      },
+      "product_open_same_parameter_alternatives": []
+    }
+  ],
+  "not_product_hidden_counterexamples": [
+    {
+      "owner": 410,
+      "va": "0x437ca08",
+      "file_offset": "0x436ca08",
+      "label": {
+        "key": "0x1e1c61f9",
+        "offset": "0xbbd8",
+        "text": "Focus Map",
+        "file": "string_english_f.uxc"
+      },
+      "description": {
+        "key": "0x1e1c6a45",
+        "offset": "0x23544",
+        "text": "Sets whether or not to display the amount of defocus in gradation around the focused areas on the shooting screen.",
+        "file": "string_english_f.uxc"
+      },
+      "modal_raw": [
+        0,
+        1
+      ],
+      "product_flags_raw": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "product_flag_start": "0x2b",
+      "product_hidden": false,
+      "column7_zero_raw": false,
+      "visibility_file_offset": "0x436ca3a",
+      "item_count": 2,
+      "items_va": "0x4322830",
+      "parameter": 1229,
+      "command": 6427,
+      "display_callback": {
+        "va": "0x1e34708",
+        "executable": true,
+        "constant_true": true
+      },
+      "getter": {
+        "va": "0x1e0e544",
+        "executable": true,
+        "constant_true": false
+      },
+      "setter": {
+        "va": "0x1e3cfc8",
+        "executable": true,
+        "constant_true": false
+      },
+      "command_callback": {
+        "va": "0x1e4e188",
+        "executable": true,
+        "constant_true": false
+      },
+      "validity_callback": {
+        "va": "0x1e0e49c",
+        "executable": true,
+        "constant_true": false
+      },
+      "product_open_same_parameter_alternatives": []
+    },
+    {
+      "owner": 783,
+      "va": "0x437cd28",
+      "file_offset": "0x436cd28",
+      "label": {
+        "key": "0x1e1c72b0",
+        "offset": "0x3bfe8",
+        "text": "Screen Reader",
+        "file": "string_english_f.uxc"
+      },
+      "description": {
+        "key": "0x1e1c68e5",
+        "offset": "0x1f670",
+        "text": "Reads out text on the screen and information required for operation.",
+        "file": "string_english_f.uxc"
+      },
+      "modal_raw": [
+        1,
+        1
+      ],
+      "product_flags_raw": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "product_flag_start": "0x2b",
+      "product_hidden": false,
+      "column7_zero_raw": false,
+      "visibility_file_offset": "0x436cd5a",
+      "item_count": 2,
+      "items_va": "0x43a43b8",
+      "parameter": 1487,
+      "command": 7793,
+      "display_callback": {
+        "va": "0x1e34708",
+        "executable": true,
+        "constant_true": true
+      },
+      "getter": {
+        "va": "0x1e0217c",
+        "executable": true,
+        "constant_true": false
+      },
+      "setter": {
+        "va": "0x1e43cd8",
+        "executable": true,
+        "constant_true": false
+      },
+      "command_callback": {
+        "va": "0x0",
+        "executable": true,
+        "constant_true": false
+      },
+      "validity_callback": {
+        "va": "0x1e020d4",
+        "executable": true,
+        "constant_true": false
+      },
+      "product_open_same_parameter_alternatives": []
+    },
+    {
+      "owner": 227,
+      "va": "0x43cf810",
+      "file_offset": "0x43bf810",
+      "label": {
+        "key": "0x1e1c7874",
+        "offset": "0x4cf8c",
+        "text": "Interval Shooting",
+        "file": "string_english_f.uxc"
+      },
+      "description": {
+        "key": "0x1e1c6a03",
+        "offset": "0x22aac",
+        "text": "Continues to perform continuous shooting of still images in the set shooting interval and stops shooting when reaching the set number of shots.",
+        "file": "string_english_f.uxc"
+      },
+      "modal_raw": [
+        1,
+        0
+      ],
+      "product_flags_raw": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "product_flag_start": "0x2b",
+      "product_hidden": false,
+      "column7_zero_raw": false,
+      "visibility_file_offset": "0x43bf842",
+      "item_count": 2,
+      "items_va": "0x43d1790",
+      "parameter": 1071,
+      "command": 6111,
+      "display_callback": {
+        "va": "0x1e34708",
+        "executable": true,
+        "constant_true": true
+      },
+      "getter": {
+        "va": "0x1e2158c",
+        "executable": true,
+        "constant_true": false
+      },
+      "setter": {
+        "va": "0x1e379ec",
+        "executable": true,
+        "constant_true": false
+      },
+      "command_callback": {
+        "va": "0x1e50608",
+        "executable": true,
+        "constant_true": false
+      },
+      "validity_callback": {
+        "va": "0x1e214e4",
+        "executable": true,
+        "constant_true": false
+      },
+      "product_open_same_parameter_alternatives": []
+    }
+  ],
+  "all_products_disabled_not_a_candidate": [
+    {
+      "id": 630,
+      "va": "0x4325ec0",
+      "file_offset": "0x4315ec0",
+      "label": {
+        "key": "0x1e1c6a32",
+        "offset": "0x232d8",
+        "text": "Cont. Shooting",
+        "file": "string_english_f.uxc"
+      },
+      "description": {
+        "key": "0x1e04e15d",
+        "offset": "0x60cc",
+        "text": "Hold down shutter button for continuous shooting.",
+        "file": "string_english.uxc"
+      },
+      "owner": 211,
+      "owner_range_matches": true,
+      "referencing_parents": [
+        210,
+        211
+      ],
+      "product_open_referencing_parents": [
+        210
+      ],
+      "modal": [
+        1,
+        0
+      ],
+      "product_flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "product_hidden": false,
+      "visibility_file_offset": "0x4315ee2",
+      "display_callback": {
+        "va": "0x1e34708",
+        "executable": true,
+        "constant_true": true
+      },
+      "validity_callback": {
+        "va": "0x1e23154",
+        "executable": true,
+        "constant_true": false
+      },
+      "model_value": 2,
+      "parameter": 1057,
+      "command": 7793,
+      "parameter_support_entry": null,
+      "subitem_count": 3,
+      "subitems_va": "0x43b6f80",
+      "product_open_same_model_value_alternatives": []
+    },
+    {
+      "id": 632,
+      "va": "0x4325ff0",
+      "file_offset": "0x4315ff0",
+      "label": {
+        "key": "0x1e1c7235",
+        "offset": "0x3ac1c",
+        "text": "Single Burst Shoot.",
+        "file": "string_english_f.uxc"
+      },
+      "description": {
+        "key": "0x1e1c79a5",
+        "offset": "0x50d98",
+        "text": "Captures 7 consecutive images when shutter button is pressed.\nImages are shot at higher speed than Continuous Shooting making it easier to capture the desired moment.",
+        "file": "string_english_f.uxc"
+      },
+      "owner": 211,
+      "owner_range_matches": true,
+      "referencing_parents": [
+        210,
+        211
+      ],
+      "product_open_referencing_parents": [
+        210
+      ],
+      "modal": [
+        1,
+        0
+      ],
+      "product_flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "product_hidden": false,
+      "visibility_file_offset": "0x4316012",
+      "display_callback": {
+        "va": "0x1e34708",
+        "executable": true,
+        "constant_true": true
+      },
+      "validity_callback": {
+        "va": "0x1e230e4",
+        "executable": true,
+        "constant_true": false
+      },
+      "model_value": 4,
+      "parameter": 1057,
+      "command": 7793,
+      "parameter_support_entry": null,
+      "subitem_count": 3,
+      "subitems_va": "0x43b7070",
+      "product_open_same_model_value_alternatives": []
+    },
+    {
+      "id": 634,
+      "va": "0x4326120",
+      "file_offset": "0x4316120",
+      "label": {
+        "key": "0x1e1c6cc7",
+        "offset": "0x2a704",
+        "text": "Self-portrait",
+        "file": "string_english_f.uxc"
+      },
+      "description": {
+        "key": "0x1e04e3f3",
+        "offset": "0x1033c",
+        "text": "Registering...",
+        "file": "string_english.uxc"
+      },
+      "owner": 211,
+      "owner_range_matches": true,
+      "referencing_parents": [
+        210,
+        211
+      ],
+      "product_open_referencing_parents": [
+        210
+      ],
+      "modal": [
+        1,
+        0
+      ],
+      "product_flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "product_hidden": false,
+      "visibility_file_offset": "0x4316142",
+      "display_callback": {
+        "va": "0x1e34708",
+        "executable": true,
+        "constant_true": true
+      },
+      "validity_callback": {
+        "va": "0x1e23074",
+        "executable": true,
+        "constant_true": false
+      },
+      "model_value": 6,
+      "parameter": 1057,
+      "command": 7793,
+      "parameter_support_entry": null,
+      "subitem_count": 2,
+      "subitems_va": "0x43833c0",
+      "product_open_same_model_value_alternatives": []
+    },
+    {
+      "id": 643,
+      "va": "0x4326678",
+      "file_offset": "0x4316678",
+      "label": {
+        "key": "0x1e1c6bdb",
+        "offset": "0x2802c",
+        "text": "LPF Bracket",
+        "file": "string_english_f.uxc"
+      },
+      "description": {
+        "key": "0x1e1c72b4",
+        "offset": "0x3c048",
+        "text": "Hold down shutter button to shoot 3 low pass filter effect images in the order of standard, high, and off.",
+        "file": "string_english_f.uxc"
+      },
+      "owner": 211,
+      "owner_range_matches": true,
+      "referencing_parents": [
+        210,
+        211
+      ],
+      "product_open_referencing_parents": [
+        210
+      ],
+      "modal": [
+        1,
+        0
+      ],
+      "product_flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "product_hidden": false,
+      "visibility_file_offset": "0x431669a",
+      "display_callback": {
+        "va": "0x1e34708",
+        "executable": true,
+        "constant_true": true
+      },
+      "validity_callback": {
+        "va": "0x1e22eec",
+        "executable": true,
+        "constant_true": false
+      },
+      "model_value": 13,
+      "parameter": 1057,
+      "command": 7793,
+      "parameter_support_entry": null,
+      "subitem_count": 0,
+      "subitems_va": "0x0",
+      "product_open_same_model_value_alternatives": []
+    },
+    {
+      "id": 644,
+      "va": "0x4326710",
+      "file_offset": "0x4316710",
+      "label": {
+        "key": "0x1e04e8f4",
+        "offset": "0x21d74",
+        "text": "Remote Commander",
+        "file": "string_english.uxc"
+      },
+      "description": {
+        "key": "0x1e04e642",
+        "offset": "0x17d10",
+        "text": "Use remote control for shooting.",
+        "file": "string_english.uxc"
+      },
+      "owner": 211,
+      "owner_range_matches": true,
+      "referencing_parents": [
+        210,
+        211
+      ],
+      "product_open_referencing_parents": [
+        210
+      ],
+      "modal": [
+        1,
+        0
+      ],
+      "product_flags": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "product_hidden": false,
+      "visibility_file_offset": "0x4316732",
+      "display_callback": {
+        "va": "0x1e34708",
+        "executable": true,
+        "constant_true": true
+      },
+      "validity_callback": {
+        "va": "0x1e22eb4",
+        "executable": true,
+        "constant_true": false
+      },
+      "model_value": 14,
+      "parameter": 1057,
+      "command": 7793,
+      "parameter_support_entry": null,
+      "subitem_count": 0,
+      "subitems_va": "0x0",
+      "product_open_same_model_value_alternatives": []
+    }
+  ],
+  "validation": {
+    "host_tests": "14 passed in 0.30s",
+    "physical_device_operations": false,
+    "vm_started": false,
+    "firmware_modified": false,
+    "new_menu_ui_verified": false,
+    "capture_verified": false,
+    "recording_verified": false
+  },
+  "implementation_sha256": {
+    "tools/inspect-hidden-menu.py": "ffeea9a288c0905af0a5014788330acf39ef5c5d5b6463085dfd56b6b24dd790",
+    "runtime/analysis/test_fx30_hidden_menu.py": "f08931f6ab5b0d0045177ebcb3707da3e0ff7d714fd23a470c12c1ce5d40012f"
+  },
+  "full_private_inventory_sha256": "1be59bc98e6ff6d2dc3a238c40c14ec16542f7ae8be4037753edcf4f61e385f4"
+}

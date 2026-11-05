@@ -6,9 +6,9 @@ from pathlib import Path
 import pytest
 
 
-@pytest.mark.parametrize('compact', [False, True])
+@pytest.mark.parametrize('profile', ['hevc', 'compact', 'pixel'])
 @pytest.mark.parametrize('target,symlink', [('original', True), ('original', False), ('derived', False), ('guest', False)])
-def test_hevc_manifest_alias_is_rejected_before_firmware_write(tmp_path, monkeypatch, target, symlink, compact):
+def test_derived_manifest_alias_is_rejected_before_firmware_write(tmp_path, monkeypatch, target, symlink, profile):
     script=Path(__file__).resolve().parents[2] / 'tools/stage-ui.py'
     tools=tmp_path / 'tools'
     tools.mkdir()
@@ -18,7 +18,7 @@ def test_hevc_manifest_alias_is_rejected_before_firmware_write(tmp_path, monkeyp
     (tools / 'fx30-burst-config.py').write_text('')
     (tools / 'patch-appfw-burst.py').write_text('APPFW_SHA256=' + repr(digest))
     kit=tmp_path / 'runtime/analysis'
-    derived_dir='appfw-hevc30-compact' if compact else 'appfw-hevc30'
+    derived_dir={'hevc':'appfw-hevc30','compact':'appfw-hevc30-compact','pixel':'appfw-pixel-shift'}[profile]
     paths={'original': kit / 'ui-originals/appFw.so',
            'derived': kit / derived_dir / 'appFw.so',
            'guest': kit / 'menu-root/usr/lib/appFw.so'}
@@ -36,13 +36,11 @@ def test_hevc_manifest_alias_is_rejected_before_firmware_write(tmp_path, monkeyp
     monkeypatch.setitem(sys.modules,'fx30_session',types.SimpleNamespace(setup_commands=forbidden))
     monkeypatch.setitem(sys.modules,'fx30_ntsc',types.SimpleNamespace(make_ntsc_backup=forbidden))
     monkeypatch.setattr(sys,'path',list(sys.path))
-    monkeypatch.setenv('FX30_HEVC30','1')
-    if compact:
-        monkeypatch.setenv('FX30_HEVC_COMPACT','1')
-    else:
-        monkeypatch.delenv('FX30_HEVC_COMPACT',raising=False)
-    for name in ('FX30_BURST_CONFIG','FX30_APPFW_BURST','FX30_NTSC'):
+    for name in ('FX30_BURST_CONFIG','FX30_APPFW_BURST','FX30_NTSC','FX30_HEVC30','FX30_HEVC_COMPACT','FX30_PIXEL_SHIFT'):
         monkeypatch.delenv(name,raising=False)
+    monkeypatch.setenv('FX30_PIXEL_SHIFT' if profile=='pixel' else 'FX30_HEVC30','1')
+    if profile=='compact':
+        monkeypatch.setenv('FX30_HEVC_COMPACT','1')
     with pytest.raises(ValueError,match='manifest'):
         runpy.run_path(str(stage),run_name='__main__')
     assert all(path.read_bytes()==name.encode() for name,path in paths.items())

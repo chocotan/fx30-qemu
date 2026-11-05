@@ -6,6 +6,9 @@
 
 | 文档 | 内容 |
 | --- | --- |
+| [像素位移原菜单开发](../../report/2026-11-05-fx30-pixel-shift-menu/README.md) | 28B等长派生；原M入口、4/16及18间隔getter/168输入、RAW联动/Off恢复通过；自然快门未成片 |
+| [像素位移可行性源调查](../../report/2026-11-05-fx30-pixel-shift/README.md) | 原AP序列/CP Trinity/未压缩RAW规则与组信息消费者；真实位移与稳定反馈、RAW producer仍未闭合 |
+| [FX30原生隐藏菜单](../../report/2026-11-05-fx30-hidden-menu/README.md) | 4166主候选/1124有效父/420子项的原资源和产品过滤，连续自拍/包围/RAW/DMF等；共享入口去重、820记录CSV、14项host测试，功能执行未验 |
 | [HEVC紧凑ELF](../../report/2026-11-04-fx30-hevc-compact/README.md) | 消除重复原RELA表，新增仅310KiB；237回归与原NTSC/PAL两个VM通过，真机/成片未验 |
 | [loader审核](../../report/2026-11-04-fx30-hevc-compact/loader-audit.md) | 原glibc2.25 DT_INIT/RELRO/PHDR指令与新增RW初始化时序 |
 | [存储审核](../../report/2026-11-04-fx30-hevc-compact/storage-audit.md) | 22,931,240B增长精确分账、原表无空项/扩展空隙及4232条来源 |

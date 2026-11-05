@@ -1,0 +1,35 @@
+{
+  "validation": "original7PNG, menu168inputs/18getter values, actual guest ELF and capture negative evidence verified; source hashes/links/syntax checked",
+  "menu_selectable_verified": true,
+  "capture_verified": false,
+  "pixel_shift_verified": false,
+  "report_links_checked": 52,
+  "remaining_owned_qemu_pids": [],
+  "artifacts_sha256": {
+    "report/2026-11-05-fx30-pixel-shift-menu/README.md": "64d578b6511d54ff8124d709633cd6dc4256f2e6cd5e6facca647359405652ee",
+    "report/2026-11-05-fx30-pixel-shift-menu/capture-attempt.py": "a49fed759721aeeef9c8eeb40d565ab023bc79c0b077abe738fd65fb3acf59f1",
+    "report/2026-11-05-fx30-pixel-shift-menu/evidence.json": "c838188b9981a5500fcccc90b4ba7d1919695dbdbc94aeef54c6fb37cd88fa4a",
+    "report/2026-11-05-fx30-pixel-shift-menu/four-30-seconds.png": "60926464b45a8208996d1181488446d13fe37c21fe0c274f154fb309ae41d5b6",
+    "report/2026-11-05-fx30-pixel-shift-menu/four-shortest.png": "6e4edfcb84a6f8e5b6fa96fba48dfd8c691bd7d2829e2ed4adaf01e03f1f6d34",
+    "report/2026-11-05-fx30-pixel-shift-menu/menu-entry-enabled.png": "e66d0e19a6149764c26b2a0f00405831dfc584ac41c6220dc74a63250c478d7e",
+    "report/2026-11-05-fx30-pixel-shift-menu/mode-input.md": "214b44f89b0697033be9e229bf138d97e29fad9c87b7174d840876b60b73341d",
+    "report/2026-11-05-fx30-pixel-shift-menu/navigation.md": "c08e63e6a5ce44db176d2b672a0278c5694c10bc482524fe22a1969d65b64b91",
+    "report/2026-11-05-fx30-pixel-shift-menu/original-auto-refusal.png": "1e7a175e70148d8864c559e089272b204b94db7e813b5312f7490f597da80353",
+    "report/2026-11-05-fx30-pixel-shift-menu/reproduce.py": "3b71a13d86196daec195d9da19b1a080ac9b4107ef826be6e29f59db793f7419",
+    "report/2026-11-05-fx30-pixel-shift-menu/restored-off.png": "e66d0e19a6149764c26b2a0f00405831dfc584ac41c6220dc74a63250c478d7e",
+    "report/2026-11-05-fx30-pixel-shift-menu/sixteen-10-seconds.png": "7db12665ccd68bdb4da745450bc7be587c232b505e9703870367e56eab08a207",
+    "report/2026-11-05-fx30-pixel-shift-menu/sixteen-30-seconds.png": "9faaf5ef7d70b2e51ed8d3fa1a4ba5e6ff5bae911202a190f08a00131446f89b",
+    "report/2026-11-05-fx30-pixel-shift-menu/validity.md": "1cc87ae48e0363fb05092835cabb456dd5aba37f0d858a62d53567b777db4b9d"
+  },
+  "implementation_sha256": {
+    "tools/patch-appfw-pixel-shift.py": "29f79ce4b8d14f2c0758e75b49ebfb2a8fd62400e103c93159da13b8dc0f1f72",
+    "tools/stage-ui.py": "5067d024f211a2ebd2ae2fb6d1ccfbf12cbe6eb8c18d2ee005a721462add3514",
+    "tools/run-ui.py": "a9a59f14315daff978ca9de0f39d2b4419e0f94f790d56ce48c2ff3a1f0de1e7",
+    "guest/ui/menu-observe.c": "85b2af2d3ad78ccbafad7a8c6039153ba6b1cd788f05c4f3d66cb289640ec847",
+    "guest/ui/fx30-input.c": "b90dbe3e33a532cf7ec6769a8542cbaafab9bb8e301d4bc2881b039456539a6a",
+    "runtime/analysis/test_fx30_pixel_shift.py": "35f207edb8379bfd4950bbe2c91ed0fc1740d5b2059fee6861e867f4094ebe58",
+    "runtime/analysis/test_fx30_stage_ui.py": "eb3a76b13452c2d40a32879c31eacb8ccd0593fe14565018e196703aeeaaca82",
+    "runtime/analysis/test_fx30_run_ui.py": "7bbb51887ec7ff85252ff1ef72112cf3b8df7734f5504dd8dc95bcc28c4aa4b7",
+    "tools/fx30_elf.py": "55c25b9e018524f78b022122ffb8947ee01bc117070995cd4afa0fc5c59e1b70"
+  }
+}

@@ -28,31 +28,34 @@ if burst_enabled and ntsc_enabled:
 appfw_enabled=os.environ.get('FX30_APPFW_BURST') == '1'
 hevc_enabled=os.environ.get('FX30_HEVC30') == '1'
 hevc_compact=os.environ.get('FX30_HEVC_COMPACT') == '1'
+pixel_enabled=os.environ.get('FX30_PIXEL_SHIFT') == '1'
 if hevc_compact and not hevc_enabled:
     raise ValueError('FX30_HEVC_COMPACT requires FX30_HEVC30')
-if sum((burst_enabled, appfw_enabled, hevc_enabled)) > 1:
-    raise ValueError('select one of FX30_BURST_CONFIG, FX30_APPFW_BURST or FX30_HEVC30')
+if sum((burst_enabled, appfw_enabled, hevc_enabled, pixel_enabled)) > 1:
+    raise ValueError('select one of FX30_BURST_CONFIG, FX30_APPFW_BURST, FX30_HEVC30 or FX30_PIXEL_SHIFT')
 spec=importlib.util.spec_from_file_location('patch_appfw_burst', ROOT/'tools/patch-appfw-burst.py')
 appfw_module=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(appfw_module)
 appfw_audit={'enabled':appfw_enabled}
 hevc_audit={'enabled':hevc_enabled}
+pixel_audit={'enabled':pixel_enabled}
 appfw_target=root/'usr/lib/appFw.so'
 original_appfw=KIT/'ui-originals/appFw.so'
 if not original_appfw.exists():
     if sha256_file(appfw_target) != appfw_module.APPFW_SHA256:
         raise ValueError('no pristine appFw.so in ui-originals')
     shutil.copy2(appfw_target,original_appfw)
-derived_appfw=KIT/('appfw-hevc30-compact' if hevc_compact else
+derived_appfw=KIT/('appfw-pixel-shift' if pixel_enabled else
+                  'appfw-hevc30-compact' if hevc_compact else
                   'appfw-hevc30' if hevc_enabled else 'appfw-burst')/'appFw.so'
-hevc_manifest=derived_appfw.parent/'manifest.json'
-if hevc_enabled:
-    if hevc_manifest.is_symlink():
-        raise ValueError('refusing a symlink HEVC manifest')
+derived_manifest=derived_appfw.parent/'manifest.json'
+if hevc_enabled or pixel_enabled:
+    if derived_manifest.is_symlink():
+        raise ValueError('refusing a symlink derived manifest')
     for protected in (original_appfw, derived_appfw, appfw_target):
-        if hevc_manifest.resolve() == protected.resolve() or (
-                hevc_manifest.exists() and protected.exists() and hevc_manifest.samefile(protected)):
-            raise ValueError('HEVC manifest aliases firmware')
+        if derived_manifest.resolve() == protected.resolve() or (
+                derived_manifest.exists() and protected.exists() and derived_manifest.samefile(protected)):
+            raise ValueError('derived manifest aliases firmware')
 if sha256_file(original_appfw) != appfw_module.APPFW_SHA256:
     raise ValueError('pristine appFw.so identity mismatch')
 for output_path in (derived_appfw, appfw_target):
@@ -78,8 +81,19 @@ if hevc_enabled:
     if derived_appfw.read_bytes() != patched:
         raise ValueError('derived HEVC appFw.so readback mismatch')
     hevc_audit['enabled']=True
-    hevc_manifest.write_text(json.dumps(hevc_audit,indent=2,sort_keys=True)+'\n')
-appfw_source=derived_appfw if appfw_enabled or hevc_enabled else original_appfw
+    derived_manifest.write_text(json.dumps(hevc_audit,indent=2,sort_keys=True)+'\n')
+if pixel_enabled:
+    spec=importlib.util.spec_from_file_location('patch_appfw_pixel_shift', ROOT/'tools/patch-appfw-pixel-shift.py')
+    pixel_module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pixel_module)
+    patched,pixel_audit=pixel_module.patch_bytes(original_appfw.read_bytes())
+    derived_appfw.parent.mkdir(exist_ok=True)
+    derived_appfw.write_bytes(patched)
+    if derived_appfw.read_bytes() != patched:
+        raise ValueError('derived pixel-shift appFw.so readback mismatch')
+    pixel_audit['enabled']=True
+    derived_manifest.write_text(json.dumps(pixel_audit,indent=2,sort_keys=True)+'\n')
+appfw_source=derived_appfw if appfw_enabled or hevc_enabled or pixel_enabled else original_appfw
 appfw_target.chmod(0o755)
 shutil.copy2(appfw_source,appfw_target)
 appfw_target.chmod(0o555)
@@ -186,8 +200,10 @@ if os.environ.get('FX30_CAPTURE_INPUT_PROBE') == '1':
 if burst_enabled:
     settings=settings.replace('export LD_PRELOAD=', 'export FX30_BURST_CONFIG=1\nexport LD_PRELOAD=', 1)
     settings += '(sleep 8; /simulation/backup-dump 0x02cf013b 1; /simulation/backup-dump 0x02cf02ae 1) &\n'
-if appfw_enabled:
+if appfw_enabled or pixel_enabled:
     settings=settings.replace('export LD_PRELOAD=', 'export FX30_NATIVE_STILL=1\nexport LD_PRELOAD=', 1)
+if pixel_enabled:
+    settings=settings.replace('export LD_PRELOAD=', 'export FX30_PIXEL_SHIFT_OBSERVE=1\nexport LD_PRELOAD=', 1)
 if ntsc_enabled or hevc_enabled:
     settings=settings.replace('export LD_PRELOAD=', 'export FX30_VIDEO_OBSERVE=1\nexport LD_PRELOAD=', 1)
     settings += '(sleep 8; /simulation/backup-dump 0x010704fd 1) &\n'
@@ -218,6 +234,7 @@ manifest={'schema':1,'model':'0x11030082','version':'6.01',
           'ntsc_seed':ntsc_audit,
           'appfw_burst':appfw_audit,
           'appfw_hevc30':hevc_audit,
+          'appfw_pixel_shift':pixel_audit,
           'cpio':{'path':output.name,'size':size,'sha256':sha256_file(output)},
           'guest_files':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
                          for p in [root/'cp/SysSound.bin',target,usb_target,*sorted((root/'simulation').glob('*.so')),
@@ -226,7 +243,7 @@ if burst_enabled:
     manifest['guest_files']['simulation/Backup-burst.bin']=sha256_file(burst_image)
 if ntsc_enabled:
     manifest['guest_files']['simulation/Backup-ntsc.bin']=sha256_file(ntsc_image)
-if appfw_enabled or hevc_enabled:
+if appfw_enabled or hevc_enabled or pixel_enabled:
     manifest['guest_files']['usr/lib/appFw.so']=sha256_file(appfw_target)
 (KIT/'ui-assets.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\n')
 print('UI_CPIO',size)
