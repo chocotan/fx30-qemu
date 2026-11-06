@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "date": "2026-11-06",
+  "run": "menu-20261106-094634-burst-movie-focus-mode",
+  "request": "Select original Movie, then Fn Focus Mode",
+  "appfw_sha256": "8d09a190c1eb3da9783f72fa5d1c638e5a3d5a50889b61498e56a34b8c4fe137",
+  "original_mode_input_raw": "0x71c7",
+  "original_mode_input_name": "UIBIZ_KEY_TACT_EXPOSURE_MODE",
+  "physical_mode_button_wiring_verified": false,
+  "movie_selected_before_fn": true,
+  "original_ui_shoot_mode_value": 5,
+  "general_current_value": 1,
+  "exposure_current_value": 15,
+  "sq_classification_for_exposure_15": false,
+  "observations": [
+    {
+      "request_frame": "13-explicit-movie-original-confirm",
+      "original_u32_pairs": {
+        "shooting-general": [
+          1,
+          0
+        ],
+        "shoot-mode-selection": [
+          5,
+          5
+        ],
+        "shooting-exposure": [
+          15,
+          0
+        ],
+        "direct-rec": [
+          1,
+          1
+        ],
+        "mode": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "request_frame": "15-explicit-movie-fn-focus",
+      "original_u32_pairs": {
+        "shooting-general": [
+          1,
+          0
+        ],
+        "shoot-mode-selection": [
+          5,
+          5
+        ],
+        "shooting-exposure": [
+          15,
+          0
+        ],
+        "direct-rec": [
+          1,
+          1
+        ],
+        "mode": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "request_frame": "17-explicit-movie-fn-mf-commit",
+      "original_u32_pairs": {
+        "shooting-general": [
+          1,
+          0
+        ],
+        "shoot-mode-selection": [
+          5,
+          5
+        ],
+        "shooting-exposure": [
+          15,
+          0
+        ],
+        "direct-rec": [
+          1,
+          1
+        ],
+        "mode": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "request_frame": "18-explicit-movie-fn-mf-reopen",
+      "original_u32_pairs": {
+        "shooting-general": [
+          1,
+          0
+        ],
+        "shoot-mode-selection": [
+          5,
+          5
+        ],
+        "shooting-exposure": [
+          15,
+          0
+        ],
+        "direct-rec": [
+          1,
+          1
+        ],
+        "mode": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "request_frame": "19-explicit-movie-restore-initial-afa",
+      "original_u32_pairs": {
+        "shooting-general": [
+          1,
+          0
+        ],
+        "shoot-mode-selection": [
+          5,
+          5
+        ],
+        "shooting-exposure": [
+          15,
+          0
+        ],
+        "direct-rec": [
+          1,
+          1
+        ],
+        "mode": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "request_frame": "20-explicit-movie-final-fn-panel",
+      "original_u32_pairs": {
+        "shooting-general": [
+          1,
+          0
+        ],
+        "shoot-mode-selection": [
+          5,
+          5
+        ],
+        "shooting-exposure": [
+          15,
+          0
+        ],
+        "direct-rec": [
+          1,
+          1
+        ],
+        "mode": [
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "raw_adjacent_values_note": "General pair1/0 and exposure pair15/0 retained as read; not claimed synchronized1/1 or15/15. ShootMode is5/5. direct_rec is not the ordinary/SQ flag.",
+  "focus_options_observed": [
+    "AF-S",
+    "AF-A",
+    "AF-C",
+    "DMF",
+    "MF"
+  ],
+  "mf_commit_and_reopen": [
+    6,
+    6
+  ],
+  "original_afa_restored": [
+    1,
+    1
+  ],
+  "requests": 22,
+  "original_input_events": 66,
+  "all_input_rc_zero": true,
+  "qmp_shutdown_rc": 0,
+  "explicit_quit": true,
+  "result_json_sha256": "24d277bdef1306752b848cc956e83bb41e8e872df264080d6b3440d6d30ab516",
+  "image_sha256": {
+    "movie-mode-selected.png": "d138b854f9aba71c533068dc72b55ac04ff85405e5fef426a0b43e0a16e66024",
+    "movie-mode-confirmed.png": "ba29fe7c2f5a7217f07bccae210330dafa9fda362ff8aca990647d44e0dcd7f8",
+    "movie-fn-panel.png": "75b7fb1f19a3d7466674569eb72b4153458ab587a90b7e971766d7db95d41803",
+    "movie-fn-focus-upper.png": "aaa9d8e971ddd868e618bd4f18bc7323c3e8c6331c4e655d61f4e6f874560b02",
+    "movie-fn-focus-mf.png": "63e3d85119ae3b41d492dc9df703eac40f4f8a55db653ed2e6b610efd65a5714"
+  },
+  "capture_verified": false,
+  "autofocus_verified": false,
+  "physical_device_operations": false,
+  "prior_failed_attempt": "092848: wrong generic7027 key no UI; extra Still->Movie attempt failed and later input mailbox not consumed, QMP0; not counted as passed"
+}

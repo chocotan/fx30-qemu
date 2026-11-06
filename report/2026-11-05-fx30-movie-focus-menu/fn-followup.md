@@ -4,7 +4,7 @@
 
 ![原Fn面板](fn-panel.png)
 
-[机器证据](fn-recovery-validation.json) · [可复现步骤](first-setup-reproduction.md) · [收集器](collect-fn-validation.py) · [早期失败](failures.md)
+[机器证据](fn-recovery-validation.json) · [可复现步骤](first-setup-reproduction.md) · [明确选Movie后再Fn复核](movie-fn-verification.md) · [收集器](collect-fn-validation.py) · [早期失败](failures.md)
 
 ## 问题与根因
 

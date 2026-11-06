@@ -205,8 +205,8 @@
     },
     {
       "path": "report/2026-11-05-fx30-movie-focus-menu/fn-followup.md",
-      "bytes": 6565,
-      "sha256": "dac5ea89248b8e859c7046856aff5e679f819a50903c9b43f73e4ad6a85168c0"
+      "bytes": 6625,
+      "sha256": "27ca2b834cf48e27dc1166c55a44fca3d7747c176f89f22926c7a9f07ca8a08a"
     },
     {
       "path": "report/2026-11-05-fx30-movie-focus-menu/fn-panel.png",
@@ -239,6 +239,41 @@
       "sha256": "d6c326915db540f5c8f6a907cd7aadb79d235431a8b3c54c4e71b9570db17bf2"
     },
     {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/movie-fn-focus-mf.png",
+      "bytes": 11689,
+      "sha256": "63e3d85119ae3b41d492dc9df703eac40f4f8a55db653ed2e6b610efd65a5714"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/movie-fn-focus-upper.png",
+      "bytes": 12133,
+      "sha256": "aaa9d8e971ddd868e618bd4f18bc7323c3e8c6331c4e655d61f4e6f874560b02"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/movie-fn-panel.png",
+      "bytes": 18776,
+      "sha256": "75b7fb1f19a3d7466674569eb72b4153458ab587a90b7e971766d7db95d41803"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/movie-fn-validation.json",
+      "bytes": 4521,
+      "sha256": "52a7e2f79b4c426f992b8f0e3026b414187aaaddf3f5b0f5bcf4584e2e9ba0aa"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/movie-fn-verification.md",
+      "bytes": 3959,
+      "sha256": "8c57e88758b7ec095ac1d88c9f297a7c4d8162d737751a49e4bd38ecd9bdd292"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/movie-mode-confirmed.png",
+      "bytes": 7536,
+      "sha256": "ba29fe7c2f5a7217f07bccae210330dafa9fda362ff8aca990647d44e0dcd7f8"
+    },
+    {
+      "path": "report/2026-11-05-fx30-movie-focus-menu/movie-mode-selected.png",
+      "bytes": 18868,
+      "sha256": "d138b854f9aba71c533068dc72b55ac04ff85405e5fef426a0b43e0a16e66024"
+    },
+    {
       "path": "report/2026-11-05-fx30-movie-focus-menu/review.md",
       "bytes": 1289,
       "sha256": "c5c4d7dd34b64314ba2ae72bba6cd686263d799b34e354156a667575a88ce7a1"
@@ -255,13 +290,13 @@
     },
     {
       "path": "report/2026-11-05-fx30-movie-focus-menu/test-fixtures/menu_console.py",
-      "bytes": 11020,
-      "sha256": "091daa6aa6fa0768af92a20cd948e5f6610d8b7ff9aeded4e204a3558f1db7fb"
+      "bytes": 11290,
+      "sha256": "14d8e22657eb8762ab7d16eccf0828e99577c91c449fb7e9ad2f9da47c1e1a5f"
     },
     {
       "path": "report/2026-11-05-fx30-movie-focus-menu/test-fixtures/menu_request.py",
-      "bytes": 1637,
-      "sha256": "d2a0d67a36baf2353aa9b8cf88b2f7b0d7c90d20f7941502230c14063664e7ea"
+      "bytes": 1645,
+      "sha256": "d568be90951097e652f11087526a14f6785dad8cef2c3dd601f97c99af4cf8e4"
     },
     {
       "path": "report/2026-11-05-fx30-movie-focus-menu/test-fixtures/virtual-lens-context.c",
@@ -306,5 +341,6 @@
   ],
   "fn_menu_open_verified": true,
   "fn_to_focus_verified": true,
-  "original_privacy_first_setup_verified": true
+  "original_privacy_first_setup_verified": true,
+  "explicit_movie_before_fn_verified": true
 }

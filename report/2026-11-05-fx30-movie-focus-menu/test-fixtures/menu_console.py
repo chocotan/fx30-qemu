@@ -29,7 +29,7 @@ tag = ('stock' if expected.startswith('72d9136f') else
        'burst-base' if expected.startswith('ab0333be') else 'burst-movie-focus-mode')
 run = Path(str(run) + tag)
 run.mkdir()
-keys = {'MENU': 0x1ab, 'FN': 0x7095, 'DELETE': 0x1f8, 'ENTER': 0x1ac, 'UP': 3, 'DOWN': 0x30, 'LEFT': 0x15, 'RIGHT': 0x1af}
+keys = {'MENU': 0x1ab, 'FN': 0x7095, 'MODE': 0x71c7, 'DELETE': 0x1f8, 'ENTER': 0x1ac, 'UP': 3, 'DOWN': 0x30, 'LEFT': 0x15, 'RIGHT': 0x1af}
 result = {'run': str(run), 'image': str(image), 'expected_appfw_sha256': expected,
           'requests': [], 'physical_device_operations': False, 'capture_verified': False}
 extra = 'fx30.run=1 memrsv=0x00020000@0x41d000000:uc fullsystem.sound-owner=1 memrsv=0x00500000@0x41e100000:uc memrsv=0x00160000@0x41c000000:uc fullsystem.pin-control-memory=1 memrsv=0x00002000@0x500000000:uc'
@@ -103,8 +103,8 @@ with tempfile.TemporaryDirectory(prefix='fx30-menu-') as short:
                 for key in request.get('keys', []):
                     raw = keys[key]
                     for down in (1, 0):
-                        if key == 'DELETE':
-                            # The original Infra20 receiver supplies Delete's cache/dispatch behavior.
+                        if key in ('DELETE', 'MODE'):
+                            # Use the original Infra20 receiver for these physical-key subscriptions.
                             command = 'LD_PRELOAD= /simulation/inject-key 0x807a0020 0x92840747 %#x 0 %d 0 1' % (raw, down)
                         else:
                             command = "echo '%x %d' > /tmp/fx30-key.request.new; mv /tmp/fx30-key.request.new /tmp/fx30-key.request; sleep 0.15; tries=0; while test -e /tmp/fx30-key.request && test $tries -lt 50; do sleep 0.1; tries=$((tries + 1)); done; test ! -e /tmp/fx30-key.request" % (raw, down)
@@ -119,7 +119,9 @@ with tempfile.TemporaryDirectory(prefix='fx30-menu-') as short:
                 ppm_to_png(run / (name + '.ppm'), run / (name + '.png'))
                 entry['frame'] = str(run / (name + '.png'))
                 if request.get('state'):
-                    for label, address, size in (('mode', 0x831f780, 32), ('area', 0x831f868, 32),
+                    for label, address, size in (('shooting-general', 0x83224fc, 32), ('direct-rec', 0x822edd8, 32),
+                                                 ('shoot-mode-selection', 0x83214ac, 32), ('shooting-exposure', 0x83229cc, 32),
+                                                 ('mode', 0x831f780, 32), ('area', 0x831f868, 32),
                                                  ('spot-tracking', 0x83219c8, 48), ('limits', 0x8229a70, 224),
                                                  ('lens-type', 0x8228248, 80), ('lens-caps', 0x8229c8c, 192),
                                                  ('fn-mode-guard', 0x822f630, 32), ('fn-selector-guard', 0x822ae98, 32),

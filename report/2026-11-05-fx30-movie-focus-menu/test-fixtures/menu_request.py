@@ -7,7 +7,7 @@ import sys
 
 out = Path(__file__).resolve().parents[3] / 'runtime/analysis/menu-runs/movie-focus-context'
 name, *arguments = sys.argv[1:]
-known = {'MENU', 'FN', 'DELETE', 'ENTER', 'UP', 'DOWN', 'LEFT', 'RIGHT'}
+known = {'MENU', 'FN', 'MODE', 'DELETE', 'ENTER', 'UP', 'DOWN', 'LEFT', 'RIGHT'}
 assert all(arg in known or arg in ('--state', '--backup', '--quit', '--export-card') for arg in arguments)
 request = {'name': name, 'keys': [arg for arg in arguments if arg in known],
            'state': '--state' in arguments or '--backup' in arguments,
