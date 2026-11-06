@@ -1,5 +1,7 @@
 # FX30 6.01：现用 burst-v7 叠加六字节视频 FocusMode v3
 
+> **任何固件修改后，上实机测试前必须清理 WBI；apply 与 restore 两个方向都适用。** 本目录脚本只检查 WBI，不会自动清理。必须按[已验证的 FX30 流程](../../2026-11-04-fx30-device-burst/README.md)先完成旧镜像失效及读回，再满足下文脚本守卫；写入后至实机测试前还须确认没有重新生成有效旧快照，并完整冷启动核对实际加载。不能用历史清理记录、单独 `image_mode=0` 或脚本返回成功代替本次验证。
+
 **状态：同一 `8d09a190…` 组合已通过原 Sony AP 的 QEMU 菜单验收，五项均由原菜单提交并重开读回。** 证据见上级[主报告](../README.md)及 [validation.json](../validation.json)。本目录同时保留设备脚本的构建与隔离 host 测试；本轮没有 USB、真实 SD、实机写入或物理 AF 验收。profile 固定为 `appfw-native-burst-v7-movie-focus-mode-v3`。用户已撤回的 23B Tracking/Area 候选不属于本交付。
 
 这里只补视频 FocusMode。对焦区域、Tracking、其它文件字节及现有七字节连拍均保留；恢复脚本返回当前已部署的 burst-v7，不返回 stock。脚本沿用[旧 burst 设备交付](../../2026-11-04-fx30-device-burst/README.md)的固定设备路径、版本、root 判据、WBI 冷载前提和原生定点 I/O。完整备份须由宿主机在执行前读出并校验，helper 不在内部创建大文件备份。
@@ -50,7 +52,7 @@ python3 -m pytest test_apply_focus.py -q
 以下仅说明后续部署接口，本轮没有执行这些设备命令。
 
 1. 本次同一 `8d09a190…` 身份的 QEMU 原 AP 验收已保存于上级报告。执行 apply 前，以既有分包读回协议将当前完整 `/usr/lib/appFw.so` 保存到宿主机，独立确认长度和 `ab0333be…` SHA；执行 restore 前同样保存当前完整组合文件并确认 `8d09a190…`。保留原始输出与 SHA，不在相机内部复制 79 MB 库。
-2. 按旧交付已经验证的冷载准备流程检查 WBI。要求 `/sys/power/image_mode` 为 `0`、`/sys/power/image_dev` 为字面量 `*wbi4`，`/dev/cnflasha5` 首 512 B 的 SHA 必须为 `076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560`。**本脚本只读取这些状态，不清 WBI，不擦 boot 分区，也禁止回写旧 WBI 快照。** mode0 只说明当前状态，不证明冷启动默认值永久改变；细节参考旧报告的 WBI 步骤与冷启动要求。
+2. apply 与 restore 均须先按旧交付已经验证的冷载准备流程清理 WBI，并读回确认旧镜像已失效，再检查脚本前提。要求 `/sys/power/image_mode` 为 `0`、`/sys/power/image_dev` 为字面量 `*wbi4`，`/dev/cnflasha5` 首 512 B 的 SHA 必须为 `076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560`。**本脚本只读取这些状态，不清 WBI，不擦 boot 分区，也禁止回写旧 WBI 快照。** mode0 只说明当前状态，不证明冷启动默认值永久改变；细节参考旧报告的 WBI 步骤与冷启动要求。
 3. 使用既有已验证 root 服务会话，仅上传 `fx30-focus-pwrite` 与本次所选的一个脚本到 `/tmp/jiritsu/`。helper 为 2664 B，事务脚本为千字节级；脚本只创建并清理 512 B 头读回文件。所有输出由宿主机保存，不在内部写日志。没有任何卡大写入；后续如需向卡写 bulk 数据，必须先按项目约定验证 ext2 及可用空间，算不出就不写。
 4. 在相机 shell 中选择且只运行本次需要的方向：
 

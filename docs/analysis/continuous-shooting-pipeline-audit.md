@@ -10,7 +10,7 @@
 2. **`1007` 才是已固定的连续计数通知。** 原 CP 构造 16B 通知，AP 取 `u32 +0x0c`，扩成 `u64` 交给计数回调。它与每帧 `1017` 在 AP 的队列中会合，不能把计数通知本身当作帧。
 3. **本轮没有找到一个普通连拍的独立“repeat/continue ACK”。** 原件证明 start/end 意图保持、CP 对应状态、逐帧 data-entry、still-info、计数和分组结束；没有证据支持由 host 定时重复投成功完成包来代替它们。
 4. **`2003:010e` 请求及其 32B completion 属于另一个 still 编码接口，已确认它的 AP 调用者为 HEIF 裁切与从电影内容取 still。** 不能把它直接当作普通 CMOS 连拍的编码工作入口。`2003:0201/8201` 仍是 `mc_avsc_enc_start`，更不能作为通用 ready。
-5. **现有 FX30 imaging model 会拒绝 `4036/4038/4039` 等未实现 capture 操作；CMOS source 没有调用方。** 尚缺把原 capture 意图变成实际帧、编码字节、有效 still-info/DMM 描述符及其生命周期的设备模型。文件卡后端可复用，但单独的 Fsys 读写测试不证明这条拍摄链已消费数据。
+5. **FX30目录内的imaging model源码会拒绝`4036/4038/4039`等未实现capture操作，但当前observer未编入／调用该模型；CMOS source也没有调用方。** 2026-11-04已核源码及built符号：当前实际启用的是旧`cp_release_service()`的403d回复，不含capture/inhibit生命周期，见[运行时接线核对](opengate-runtime-gap.md)。尚缺把原capture意图变成实际帧、编码字节、有效still-info/DMM描述符及其生命周期的设备模型。文件卡后端可复用，但单独Fsys读写不证明拍摄链已消费数据。
 
 ## 地址、样本与 E-imports／E-exports
 
@@ -207,7 +207,7 @@ AP **`+0x2dc1dd8`** 从完成 payload 的 `u32 +0/+4` 取 **media ID / unique ID
 
 ## 当前源码阻塞与主线动态验收边界
 
-当前 `guest/ui/device-models/imaging-device.c` 顶部明确限定为 boot/control subset。`full_imaging_dispatch()` 除 `4037` 特例，仅处理 `403d/4040`；`4036/4038/4039` 落入未建模拒绝。`full_imaging_capture_begin()` 只有 active/inhibit 维护，不会产生帧，不能取代命令消费。源码没有调用 CMOS source，也没有普通 still JPEG/RAW/HEIF producer。
+当前`guest/ui/device-models/imaging-device.c`顶部限定为boot/control subset。其`full_imaging_dispatch()`除4037特例仅处理403d/4040，4036/4038/4039落入未建模拒绝；`full_imaging_capture_begin()`只维护active/inhibit，不产帧。**2026-11-04接线复核：该源码没有编入当前observer，也没有外部调用，不能把源码拒绝策略写成当前VM实际拒绝行为。** 实际旧403d回复和原AP Avbbc接收线程的边界见[运行时接线核对](opengate-runtime-gap.md)。CMOS source同样未接，没有普通still JPEG/RAW/HEIF producer。
 
 缺少的模型／接口是具体的：
 

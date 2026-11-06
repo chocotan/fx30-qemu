@@ -1,0 +1,386 @@
+{
+  "scope": "local offline read-only investigation; no hardware or firmware writes",
+  "model": "ILME-FX30",
+  "firmware": "6.01",
+  "internal_version": "31182_15.2025122501",
+  "libjit": {
+    "a7c2": {
+      "path": "analysis/qemu-runtime/analysis/menu-root/usr/lib/libJiritsu.so",
+      "bytes": 233416,
+      "sha256": "87dc24912938be8dd59965e62306e79fdd8c672e10ed6f9734c88454b1d144a8",
+      "function_va": "0x986c",
+      "function_bytes": 1120,
+      "function_sha256": "bfe0b74a962495fe812b18075aa721ef94ef53c9d5b0564ed4106c93b74e8e7b",
+      "calls": [
+        {
+          "va": "0x98a0",
+          "name": "_ZN10libJiritsu11CFileAccessC1Ev"
+        },
+        {
+          "va": "0x98b0",
+          "name": "memset"
+        },
+        {
+          "va": "0x9900",
+          "name": "sys_mount"
+        },
+        {
+          "va": "0x9944",
+          "name": "get_access_filename"
+        },
+        {
+          "va": "0x9954",
+          "name": "_ZN6DmmMgr13CheckUnitTypeEm"
+        },
+        {
+          "va": "0x9960",
+          "name": "_ZN6DmmMgr9dmm_allocEj"
+        },
+        {
+          "va": "0x99b0",
+          "name": "_ZdaPv"
+        },
+        {
+          "va": "0x99d0",
+          "name": "_Znam"
+        },
+        {
+          "va": "0x9a04",
+          "name": "memcpy"
+        },
+        {
+          "va": "0x9a30",
+          "name": "free"
+        },
+        {
+          "va": "0x9a40",
+          "name": "_ZN10libJiritsu11CFileAccess5closeEv"
+        },
+        {
+          "va": "0x9a7c",
+          "name": "strcmp"
+        },
+        {
+          "va": "0x9a90",
+          "name": "strcmp"
+        },
+        {
+          "va": "0x9aa8",
+          "name": "strcmp"
+        },
+        {
+          "va": "0x9ab8",
+          "name": "sys_file_chk_exist"
+        },
+        {
+          "va": "0x9ad4",
+          "name": "sys_get_dir_size"
+        },
+        {
+          "va": "0x9af8",
+          "name": "_Z18jiritsu_cpp_logrechPKcj"
+        },
+        {
+          "va": "0x9b04",
+          "name": "sys_dir_create2"
+        },
+        {
+          "va": "0x9b18",
+          "name": "_Z18jiritsu_cpp_logrechPKc"
+        },
+        {
+          "va": "0x9b30",
+          "name": "_ZN6DmmMgr13CheckUnitTypeEm"
+        },
+        {
+          "va": "0x9b3c",
+          "name": "_ZN6DmmMgr9dmm_allocEj"
+        },
+        {
+          "va": "0x9b64",
+          "name": "_ZN10libJiritsu11CFileAccess4openEPKci"
+        },
+        {
+          "va": "0x9b80",
+          "name": "_Z18jiritsu_cpp_logrechPKcj"
+        },
+        {
+          "va": "0x9b94",
+          "name": "libCommuTalk"
+        },
+        {
+          "va": "0x9ba0",
+          "name": "strlen"
+        },
+        {
+          "va": "0x9bb8",
+          "name": "_Z22jiritsu_cppdump_logrechPKcPhj"
+        },
+        {
+          "va": "0x9bdc",
+          "name": "_ZN10libJiritsu11CFileAccess5writeEPKvm"
+        },
+        {
+          "va": "0x9be8",
+          "name": "_ZN10libJiritsu11CFileAccess5fsyncEv"
+        },
+        {
+          "va": "0x9bf0",
+          "name": "_ZN10libJiritsu11CFileAccess5closeEv"
+        },
+        {
+          "va": "0x9c0c",
+          "name": "_Z18jiritsu_cpp_logrechPKcj"
+        },
+        {
+          "va": "0x9c24",
+          "name": "strcmp"
+        },
+        {
+          "va": "0x9c40",
+          "name": "_Z22jiritsu_cppdump_logrechPKcPhj"
+        },
+        {
+          "va": "0x9c4c",
+          "name": "dlopen"
+        },
+        {
+          "va": "0x9c64",
+          "name": "_Z22jiritsu_cppdump_logrechPKcPhj"
+        },
+        {
+          "va": "0x9c6c",
+          "name": "dlclose"
+        },
+        {
+          "va": "0x9cc0",
+          "name": "_ZN10libJiritsu11CFileAccess5closeEv"
+        },
+        {
+          "va": "0x9cc8",
+          "name": "_Unwind_Resume"
+        }
+      ]
+    },
+    "fx30": {
+      "path": "scratch/fx30-qemu-work/usr/lib/libJiritsu.so",
+      "bytes": 233416,
+      "sha256": "563573d0a3286b3a76a7d5d8c1b9d53aab0895906e5dd89cbcdc588a6f0f555b",
+      "function_va": "0x9858",
+      "function_bytes": 1120,
+      "function_sha256": "96ab54bca6cf5d212bc21cf1689fe295b91f2e49de559a35b31df40158d8d7fc",
+      "calls": [
+        {
+          "va": "0x988c",
+          "name": "_ZN10libJiritsu11CFileAccessC1Ev"
+        },
+        {
+          "va": "0x989c",
+          "name": "memset"
+        },
+        {
+          "va": "0x98ec",
+          "name": "sys_mount"
+        },
+        {
+          "va": "0x9930",
+          "name": "get_access_filename"
+        },
+        {
+          "va": "0x9940",
+          "name": "_ZN6DmmMgr13CheckUnitTypeEm"
+        },
+        {
+          "va": "0x994c",
+          "name": "_ZN6DmmMgr9dmm_allocEj"
+        },
+        {
+          "va": "0x999c",
+          "name": "_ZdaPv"
+        },
+        {
+          "va": "0x99bc",
+          "name": "_Znam"
+        },
+        {
+          "va": "0x99f0",
+          "name": "memcpy"
+        },
+        {
+          "va": "0x9a1c",
+          "name": "free"
+        },
+        {
+          "va": "0x9a2c",
+          "name": "_ZN10libJiritsu11CFileAccess5closeEv"
+        },
+        {
+          "va": "0x9a68",
+          "name": "strcmp"
+        },
+        {
+          "va": "0x9a7c",
+          "name": "strcmp"
+        },
+        {
+          "va": "0x9a94",
+          "name": "strcmp"
+        },
+        {
+          "va": "0x9aa4",
+          "name": "sys_file_chk_exist"
+        },
+        {
+          "va": "0x9ac0",
+          "name": "sys_get_dir_size"
+        },
+        {
+          "va": "0x9ae4",
+          "name": "_Z18jiritsu_cpp_logrechPKcj"
+        },
+        {
+          "va": "0x9af0",
+          "name": "sys_dir_create2"
+        },
+        {
+          "va": "0x9b04",
+          "name": "_Z18jiritsu_cpp_logrechPKc"
+        },
+        {
+          "va": "0x9b1c",
+          "name": "_ZN6DmmMgr13CheckUnitTypeEm"
+        },
+        {
+          "va": "0x9b28",
+          "name": "_ZN6DmmMgr9dmm_allocEj"
+        },
+        {
+          "va": "0x9b50",
+          "name": "_ZN10libJiritsu11CFileAccess4openEPKci"
+        },
+        {
+          "va": "0x9b6c",
+          "name": "_Z18jiritsu_cpp_logrechPKcj"
+        },
+        {
+          "va": "0x9b80",
+          "name": "libCommuTalk"
+        },
+        {
+          "va": "0x9b8c",
+          "name": "strlen"
+        },
+        {
+          "va": "0x9ba4",
+          "name": "_Z22jiritsu_cppdump_logrechPKcPhj"
+        },
+        {
+          "va": "0x9bc8",
+          "name": "_ZN10libJiritsu11CFileAccess5writeEPKvm"
+        },
+        {
+          "va": "0x9bd4",
+          "name": "_ZN10libJiritsu11CFileAccess5fsyncEv"
+        },
+        {
+          "va": "0x9bdc",
+          "name": "_ZN10libJiritsu11CFileAccess5closeEv"
+        },
+        {
+          "va": "0x9bf8",
+          "name": "_Z18jiritsu_cpp_logrechPKcj"
+        },
+        {
+          "va": "0x9c10",
+          "name": "strcmp"
+        },
+        {
+          "va": "0x9c2c",
+          "name": "_Z22jiritsu_cppdump_logrechPKcPhj"
+        },
+        {
+          "va": "0x9c38",
+          "name": "dlopen"
+        },
+        {
+          "va": "0x9c50",
+          "name": "_Z22jiritsu_cppdump_logrechPKcPhj"
+        },
+        {
+          "va": "0x9c58",
+          "name": "dlclose"
+        },
+        {
+          "va": "0x9cac",
+          "name": "_ZN10libJiritsu11CFileAccess5closeEv"
+        },
+        {
+          "va": "0x9cb4",
+          "name": "_Unwind_Resume"
+        }
+      ]
+    },
+    "same_37_call_sequence": true,
+    "historical_fx30_device_root_verified": true,
+    "historical_fx30_uid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "historical_fx30_gid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "root_entry_is_not_a_new_unknown": true,
+    "current_renamed_payload_device_retested": false
+  },
+  "im_byte_identical": true,
+  "upm": [
+    {
+      "path": "analysis/evidence/fastboot-entry-20261021/usr/kmod/upm.ko",
+      "module_sha256": "a8b16e1484be48d32c4a401897d13378cf45e5ef6654ebdcfdef5fc593da32eb",
+      "function_section_offset": "0xb990",
+      "function_sha256": "436a0be81a90afe52a7320fe95f585befee4bfa89bd569366d3a6d1fc43e56be"
+    },
+    {
+      "path": "scratch/fx30-qemu-work/usr/kmod/upm.ko",
+      "module_sha256": "c17c863e08ca40dd5de52b9aa517edd252dc76715e62ec559eb03dd21dee697b",
+      "function_section_offset": "0xb4a8",
+      "function_sha256": "436a0be81a90afe52a7320fe95f585befee4bfa89bd569366d3a6d1fc43e56be"
+    }
+  ],
+  "reports": {
+    "final/fx30-qemu/docs/analysis/fx30-wbi-kernel-compat.md": "d16a71745954e369613707a41cce8ce3227aff96d3dd93c1f89ac33613921c29",
+    "final/fx30-qemu/docs/analysis/fx30-wbi-loader-compat.md": "05d7443af4cb00638545ae518b4b57ca219f92863ec60caaf6526515c138a88e"
+  },
+  "wbi_mechanism_source_and_release_binary_verified": true,
+  "fx30_wbi_drop_executed_this_run": false,
+  "fx30_active_b0_obtained": false,
+  "fx30_cold_boot_after_drop_verified": false,
+  "patched_ap_device_consumption_verified": false,
+  "patched_cp_device_consumption_verified": false,
+  "capture_verified": false,
+  "recording_verified": false,
+  "opengate_verified": false,
+  "device_preflight": {
+    "observed_at_utc": "2026-11-04T15:42:12.637890+00:00",
+    "method": "host USB sysfs only",
+    "sony_devices": [
+      {
+        "sysfs": "8-5",
+        "vid_pid": "054c:0e8a",
+        "product": "ILCE-7CM2"
+      }
+    ],
+    "authenticated_device_this_run": false,
+    "device_write_executed": false,
+    "execution_blocker": "FX30 not attached; observed ILCE-7CM2",
+    "appfw_candidates_sha256_checked": {
+      "burst_v7": "ab0333be5f3b467ea80ed0b6eb1aa635b7103a10f5c18710941e5a2ff8b79886",
+      "hevc_v3": "8f3960ef9d1171ca5f2bb5354db59dea6f8f76d807ea5b26598757f67509e50b"
+    }
+  }
+}

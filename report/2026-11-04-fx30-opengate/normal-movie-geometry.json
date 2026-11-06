@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "profile": "fx30-normal-movie-geometry-readonly-v1",
+  "source_sha256": "2ba4e927c2f9eef19802c46adbce8de3902536af300a9827b22356658924e9ce",
+  "source_size": 3517008,
+  "symbol": "_ZN3mpr16g_videoParamCombE",
+  "symbol_va": "0x2cb138",
+  "symbol_size": 312,
+  "row_size": 24,
+  "rows": [
+    {
+      "id": 0,
+      "va": "0x2cb138",
+      "file_offset": "0x2cb138",
+      "codec_code": 0,
+      "width": 3840,
+      "height": 2160,
+      "pixel_ratio": [
+        16,
+        9
+      ],
+      "stored_aspect_code": 1,
+      "color_code": 0,
+      "bit_depth_code": 0,
+      "gop_code": 0,
+      "resolution_query_code": 3,
+      "square_pixel_three_by_two": false
+    },
+    {
+      "id": 1,
+      "va": "0x2cb150",
+      "file_offset": "0x2cb150",
+      "codec_code": 0,
+      "width": 1920,
+      "height": 1080,
+      "pixel_ratio": [
+        16,
+        9
+      ],
+      "stored_aspect_code": 1,
+      "color_code": 0,
+      "bit_depth_code": 0,
+      "gop_code": 0,
+      "resolution_query_code": 2,
+      "square_pixel_three_by_two": false
+    },
+    {
+      "id": 2,
+      "va": "0x2cb168",
+      "file_offset": "0x2cb168",
+      "codec_code": 0,
+      "width": 3840,
+      "height": 2160,
+      "pixel_ratio": [
+        16,
+        9
+      ],
+      "stored_aspect_code": 1,
+      "color_code": 1,
+      "bit_depth_code": 1,
+      "gop_code": 0,
+      "resolution_query_code": 3,
+      "square_pixel_three_by_two": false
+    },
+    {
+      "id": 3,
+      "va": "0x2cb180",
+      "file_offset": "0x2cb180",
+      "codec_code": 0,
+      "width": 1920,
+      "height": 1080,
+      "pixel_ratio": [
+        16,
+        9
+      ],
+      "stored_aspect_code": 1,
+      "color_code": 1,
+      "bit_depth_code": 1,
+      "gop_code": 0,
+      "resolution_query_code": 2,
+      "square_pixel_three_by_two": false
+    },
+    {
+      "id": 4,
+      "va": "0x2cb198",
+      "file_offset": "0x2cb198",
+      "codec_code": 1,
+      "width": 7680,
+      "height": 4320,
+      "pixel_ratio": [
+        16,
+        9
+      ],
+      "stored_aspect_code": 1,
+      "color_code": 0,
+      "bit_depth_code": 1,
+      "gop_code": 0,
+      "resolution_query_code": 4,
+      "square_pixel_three_by_two": false
+    },
+    {
+      "id": 5,
+      "va": "0x2cb1b0",
+      "file_offset": "0x2cb1b0",
+      "codec_code": 1,
+      "width": 3840,
+      "height": 2160,
+      "pixel_ratio": [
+        16,
+        9
+      ],
+      "stored_aspect_code": 1,
+      "color_code": 0,
+      "bit_depth_code": 1,
+      "gop_code": 0,
+      "resolution_query_code": 3,
+      "square_pixel_three_by_two": false
+    },
+    {
+      "id": 6,
+      "va": "0x2cb1c8",
+      "file_offset": "0x2cb1c8",
+      "codec_code": 1,
+      "width": 1920,
+      "height": 1080,
+      "pixel_ratio": [
+        16,
+        9
+      ],
+      "stored_aspect_code": 1,
+      "color_code": 0,
+      "bit_depth_code": 1,
+      "gop_code": 0,
+      "resolution_query_code": 2,
+      "square_pixel_three_by_two": false
+    },
+    {
+      "id": 7,
+      "va": "0x2cb1e0",
+      "file_offset": "0x2cb1e0",
+      "codec_code": 1,
+      "width": 3840,
+      "height": 2160,
+      "pixel_ratio": [
+        16,
+        9
+      ],
+      "stored_aspect_code": 1,
+      "color_code": 1,
+      "bit_depth_code": 1,
+      "gop_code": 0,
+      "resolution_query_code": 3,
+      "square_pixel_three_by_two": false
+    },
+    {
+      "id": 8,
+      "va": "0x2cb1f8",
+      "file_offset": "0x2cb1f8",
+      "codec_code": 1,
+      "width": 1920,
+      "height": 1080,
+      "pixel_ratio": [
+        16,
+        9
+      ],
+      "stored_aspect_code": 1,
+      "color_code": 1,
+      "bit_depth_code": 1,
+      "gop_code": 0,
+      "resolution_query_code": 255,
+      "square_pixel_three_by_two": false
+    },
+    {
+      "id": 9,
+      "va": "0x2cb210",
+      "file_offset": "0x2cb210",
+      "codec_code": 0,
+      "width": 3840,
+      "height": 2160,
+      "pixel_ratio": [
+        16,
+        9
+      ],
+      "stored_aspect_code": 1,
+      "color_code": 1,
+      "bit_depth_code": 1,
+      "gop_code": 1,
+      "resolution_query_code": 3,
+      "square_pixel_three_by_two": false
+    },
+    {
+      "id": 10,
+      "va": "0x2cb228",
+      "file_offset": "0x2cb228",
+      "codec_code": 0,
+      "width": 1920,
+      "height": 1080,
+      "pixel_ratio": [
+        16,
+        9
+      ],
+      "stored_aspect_code": 1,
+      "color_code": 1,
+      "bit_depth_code": 1,
+      "gop_code": 1,
+      "resolution_query_code": 2,
+      "square_pixel_three_by_two": false
+    },
+    {
+      "id": 11,
+      "va": "0x2cb240",
+      "file_offset": "0x2cb240",
+      "codec_code": 0,
+      "width": 1280,
+      "height": 720,
+      "pixel_ratio": [
+        16,
+        9
+      ],
+      "stored_aspect_code": 1,
+      "color_code": 0,
+      "bit_depth_code": 0,
+      "gop_code": 0,
+      "resolution_query_code": 1,
+      "square_pixel_three_by_two": false
+    },
+    {
+      "id": 12,
+      "va": "0x2cb258",
+      "file_offset": "0x2cb258",
+      "codec_code": 0,
+      "width": 4096,
+      "height": 2160,
+      "pixel_ratio": [
+        256,
+        135
+      ],
+      "stored_aspect_code": 5,
+      "color_code": 1,
+      "bit_depth_code": 1,
+      "gop_code": 1,
+      "resolution_query_code": 6,
+      "square_pixel_three_by_two": false
+    }
+  ],
+  "table_sha256": "5ce088a5cedd468cbf3ebd997449a3ca5d7ce3795ef3d3b9ceabca835d25176b",
+  "three_by_two_normal_video_ids": [],
+  "hevc_geometry_ids": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "firmware_executed": false,
+  "source_modified": false,
+  "opengate_verified": false,
+  "capture_verified": false,
+  "recording_verified": false,
+  "limits": [
+    "Only the named normal-MPR combination table and resolution consumer are inventoried.",
+    "A 3:2 pixel tuple alone cannot prove full sensor field of view or continuous readout.",
+    "Generic 8K/4K entries are not proof of the FX30 sensor or encoder hardware accepting them.",
+    "Sensor modes, ISP/source geometry, buffers, codec channels and original MP4 writeback require independent evidence."
+  ]
+}

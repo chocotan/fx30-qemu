@@ -1,0 +1,329 @@
+{
+  "date": "2026-11-04",
+  "scope": "actual original AP/UI input attempts in isolated local QEMU; no real camera or physical SD",
+  "code_changes": "none; existing capture input probe enabled in generated disposable sessions only",
+  "default_photo_mode": "original getter0, J-FINE26M, AF-S",
+  "default_movie_mode": "original getter1, HD50p",
+  "rec_mapping": {
+    "raw": "0x1f0",
+    "canonical": "0x1c",
+    "events": [
+      "0x1b000f",
+      "0x1b0010"
+    ],
+    "raw_map_va": "0x2f9d388",
+    "subscription_va": "0x2f9956c",
+    "action_table_va": "0x47d17c0"
+  },
+  "runs": [
+    {
+      "kind": "probe_precondition_failure",
+      "run_project_relative": "final/fx30-qemu/runtime/analysis/menu-runs/20261104-220903-actual-still-s1-s2-attempt",
+      "qemu_pid": 2393396,
+      "qmp_closed": true,
+      "qemu_returncode": 0,
+      "error": "original getter has not confirmed still mode",
+      "events": [
+        {
+          "name": "cancel-prompt-down",
+          "raw": "0x1ac",
+          "status": 1,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 4923227
+        },
+        {
+          "name": "cancel-prompt-up",
+          "raw": "0x1ac",
+          "status": 0,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 4981906
+        },
+        {
+          "name": "enter-still-menu-down",
+          "raw": "0x1ab",
+          "status": 1,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 5117488
+        },
+        {
+          "name": "enter-still-menu-up",
+          "raw": "0x1ab",
+          "status": 0,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 5222908
+        },
+        {
+          "name": "back-to-shooting-down",
+          "raw": "0x1ab",
+          "status": 1,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 5354531
+        },
+        {
+          "name": "back-to-shooting-up",
+          "raw": "0x1ab",
+          "status": 0,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 5409456
+        }
+      ],
+      "cpio": {
+        "path": "ui.cpio",
+        "sha256": "fdff48ea0d5827a4b894adce7678f5927b061413125a9a4cddda5761a1eeb979",
+        "size": 743644160
+      },
+      "profile": "appfw-native-burst-menu-v7-seven-byte-speed",
+      "console_sha256": "cd5f6b87d236c2846ab68beacb3efd9de04b1d5d9ee3a82881a0089cc935742a",
+      "result_sha256": "308d95a40161711df0ee5da5306a3dfc281371b8c2f0c947cfcfca17cdeeb9dd",
+      "card_before_error": null,
+      "card_after_error": null
+    },
+    {
+      "kind": "still",
+      "run_project_relative": "final/fx30-qemu/runtime/analysis/menu-runs/20261104-221318-actual-still-s1-s2-confirmed",
+      "qemu_pid": 2400014,
+      "qmp_closed": true,
+      "qemu_returncode": 0,
+      "error": null,
+      "events": [
+        {
+          "name": "cancel-prompt-down",
+          "raw": "0x1ac",
+          "status": 1,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 4930913
+        },
+        {
+          "name": "cancel-prompt-up",
+          "raw": "0x1ac",
+          "status": 0,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 4987179
+        },
+        {
+          "name": "enter-still-menu-down",
+          "raw": "0x1ab",
+          "status": 1,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 5122751
+        },
+        {
+          "name": "enter-still-menu-up",
+          "raw": "0x1ab",
+          "status": 0,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 5230990
+        },
+        {
+          "name": "back-to-shooting-down",
+          "raw": "0x1ab",
+          "status": 1,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 5369542
+        },
+        {
+          "name": "back-to-shooting-up",
+          "raw": "0x1ab",
+          "status": 0,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 5426285
+        },
+        {
+          "name": "half-down",
+          "raw": "0x1f1",
+          "status": 1,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 5593602
+        },
+        {
+          "name": "full-down",
+          "raw": "0xa7",
+          "status": 1,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 5662995
+        },
+        {
+          "name": "full-up",
+          "raw": "0xa7",
+          "status": 0,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 5727983
+        },
+        {
+          "name": "half-up",
+          "raw": "0x1f1",
+          "status": 0,
+          "mailbox_rc": 0,
+          "bridge_result": 0,
+          "console_offset": 5766265
+        }
+      ],
+      "cpio": {
+        "path": "ui.cpio",
+        "sha256": "fdff48ea0d5827a4b894adce7678f5927b061413125a9a4cddda5761a1eeb979",
+        "size": 743644160
+      },
+      "profile": "appfw-native-burst-menu-v7-seven-byte-speed",
+      "console_sha256": "4339db0298213db0156dfcc4046e8435ef570872a44b308b36ba0c8dfee25a2f",
+      "result_sha256": "3f8ab9596dca4f0604cd34af926c62344b58fd15ccbe05fcf17a9a70b4d559da",
+      "card_before_error": "interleaved card hex output; not accepted",
+      "card_after_error": "interleaved card hex output; not accepted",
+      "original_general_mode": 0,
+      "delta_offsets": [
+        5593602,
+        6355531
+      ],
+      "original_app_received": [
+        "KEY_RECV tid=320 pid=230 code=0x1f1 status=1 bytes=32",
+        "KEY_RECV tid=320 pid=230 code=0xa7 status=1 bytes=32",
+        "KEY_RECV tid=320 pid=230 code=0xa7 status=0 bytes=32",
+        "KEY_RECV tid=320 pid=230 code=0x1f1 status=0 bytes=32"
+      ],
+      "fatal_or_assert_count": 0,
+      "capture_or_codec_request_log_count": 0,
+      "fsys_trace_in_window_count": 0,
+      "missing_endpoints_in_window": {
+        "0x8fc": 220,
+        "0x86f": 10
+      },
+      "same_endpoints_already_before_input": [
+        "0x86f",
+        "0x8fc"
+      ],
+      "card_directory_verified": false
+    },
+    {
+      "kind": "movie",
+      "run_project_relative": "final/fx30-qemu/runtime/analysis/menu-runs/20261104-222100-actual-movie-rec-startstop",
+      "qemu_pid": 2431521,
+      "qmp_closed": true,
+      "qemu_returncode": 0,
+      "error": null,
+      "events": [
+        {
+          "name": "rec1-down",
+          "status": 1,
+          "shell_rc": 0,
+          "native_send_result_zero": true,
+          "console_offset": 5199662
+        },
+        {
+          "name": "rec1-up",
+          "status": 0,
+          "shell_rc": 0,
+          "native_send_result_zero": true,
+          "console_offset": 5232196
+        },
+        {
+          "name": "rec2-down",
+          "status": 1,
+          "shell_rc": 0,
+          "native_send_result_zero": true,
+          "console_offset": 5678709
+        },
+        {
+          "name": "rec2-up",
+          "status": 0,
+          "shell_rc": 0,
+          "native_send_result_zero": true,
+          "console_offset": 5710350
+        }
+      ],
+      "cpio": {
+        "path": "ui.cpio",
+        "sha256": "41704b92cc935cd3cc2579bcb7db1f8d19b942e1b6e3907a2c2356c1ed155be7",
+        "size": 766575104
+      },
+      "profile": "fx30-hevc30-menu-model-v3-quality-route",
+      "console_sha256": "1538a23d5d3d876d510dc103a58f79aa745de29e613df40ed98afecaa6007468",
+      "result_sha256": "88c664f34cba8e33ae648b671ee3acdc0e85323836613b21be311f63973253c0",
+      "card_before_error": "interleaved or short card read",
+      "card_after_error": "interleaved or short card read",
+      "original_general_mode": 1,
+      "delta_offsets": [
+        5199662,
+        6134490
+      ],
+      "original_app_received": [
+        "KEY_RECV tid=322 pid=232 code=0x1f0 status=1 bytes=32",
+        "KEY_RECV tid=322 pid=232 code=0x1f0 status=0 bytes=32",
+        "KEY_RECV tid=322 pid=232 code=0x1f0 status=1 bytes=32",
+        "KEY_RECV tid=322 pid=232 code=0x1f0 status=0 bytes=32"
+      ],
+      "fatal_or_assert_count": 0,
+      "capture_or_codec_request_log_count": 0,
+      "fsys_trace_in_window_count": 0,
+      "missing_endpoints_in_window": {
+        "0x8fc": 284,
+        "0x86f": 14
+      },
+      "same_endpoints_already_before_input": [
+        "0x86f",
+        "0x8fc"
+      ],
+      "card_directory_verified": false
+    }
+  ],
+  "screenshots": {
+    "movie-after-rec1.png": "0cb934963aa4c09d997e25eb640195f7b0648f707dec5de55e3ab25ebb1dfc48",
+    "movie-after-rec2.png": "c5561b760d5696ed4ae53752f6c914dbef406e182e45063b0c2e846b871f1a43",
+    "movie-before-rec.png": "c5561b760d5696ed4ae53752f6c914dbef406e182e45063b0c2e846b871f1a43",
+    "still-after-shutter.png": "9bec331ea925b10a0015013a06d68b1c5d668f7644ce70cf992f120ad825c0b1"
+  },
+  "observations": {
+    "new_fatal_error_observed": false,
+    "new_error_popup_in_saved_frames": false,
+    "movie_red_rec_or_advancing_record_timer_in_saved_frames": false,
+    "capture_or_codec_work_observed": false,
+    "fsys_media_write_observed_in_capture_window": false,
+    "card_mount_and_database_initialization_observed": true,
+    "valid_A_drive_free_space_query_observed": true,
+    "displayed_remaining": "0 still images / 0 movie minutes; reason not determined",
+    "card_directory_readback": "rejected because UART log interleaving; no empty-card or absence-of-file claim",
+    "full_card_export_completed": false,
+    "fsys_flush_close_verified": false,
+    "capture_completion_or_ready_forced": false,
+    "cp_experiment_installed": false
+  },
+  "probe_failures_preserved": [
+    "first run stopped before shutter because helper matched general=0 instead of actual general_shooting_mode=0; rerun after parser-only correction",
+    "FAT metadata snapshots rejected on interleaved hex data; no successful directory verification claimed"
+  ],
+  "capture_verified": false,
+  "recording_verified": false,
+  "opengate_verified": false,
+  "physical_hardware_verified": false,
+  "cleanup": {
+    "normal_ui_profile_restored": true,
+    "temporary_capture_probe_disabled": true,
+    "owned_qemu_pids_absent": true,
+    "qmp_quit_returncodes": [
+      0,
+      0,
+      0
+    ],
+    "full_card_export_or_fsys_close_verified": false
+  },
+  "original_sha256_after_tests": {
+    "appFw.so": "72d9136ff0ace1a10220f3da354fb61b1b8aa61236b62f5a42d5cbe4afb24883",
+    "libmpr.so": "2ba4e927c2f9eef19802c46adbce8de3902536af300a9827b22356658924e9ce",
+    "cpapp-b.bin": "2877ba56332e9157bfea7610b2ac8561e6edfbea9c26ff8bafa0531f8fe3a247",
+    "av-cam.bin": "35a17d2db0131a1c2a83f29a11722b69924ea70eae801ff69d343cecddded8a3",
+    "DmmCfg.bin": "0855ee746568af6f64ba178803feae5739c71b1079048c96cd77b53e7f66dc74"
+  }
+}

@@ -2,7 +2,9 @@
 
 **后续菜单成果：** [原菜单开发与QEMU验收](../2026-11-05-fx30-pixel-shift-menu/README.md)已验证4／16、两组18间隔、原格式联动和Off恢复。本文保留此前只读可行性调查；真实位移和RAW成片仍未通过。
 
-日期：2026-11-05。
+日期：2026-11-05；CMOS入口续查更新：2026-11-06。
+
+**CMOS续查：** [原IMX684驱动入口与PSMS连接边界](cmos-entry.md)确认曝光、读出和提交有真实参数消费者及原拍摄调用者；`4014`局部允许capture-mode `0x17`。PSMS事件订阅、参数复制、mode17到驱动分支及位移稳定同步尚未闭合，未确认专用PSMS CMOS mode／phase。新原件合同可用[CMOS验证器](verify-cmos-entry.py)和[证据清单](cmos-entry-evidence.json)复核。
 
 **当前判断：原固件里有实际的像素位移软件实现路径，值得继续适配；但还不能确认FX30能完成真实像素位移拍摄，不能按“改菜单即可使用”交付。** 原AP的4／16张序列、计时、结束／取消和CP专用请求均有指令证据。尚未闭合的关键是**传感器受控位移及到位反馈**，以及**未压缩RAW和正确组元数据的实际写出**。目前也没有足够证据判定FX30硬件永久无法实现。
 
@@ -12,16 +14,17 @@
 
 | 层 | 原代码／数据结论 | 是否已经实际工作 |
 |---|---|---|
-| 原菜单 | Off／Shoot 4 Shots／Shoot 16 Shots；两活动模式各9档间隔，原资源和提交接口都在 | 新菜单未实跑 |
+| 原菜单 | Off／Shoot 4 Shots／Shoot 16 Shots；两活动模式各9档间隔，原资源和提交接口都在 | 后续QEMU菜单已验，见页首成果；不代表实拍 |
 | 产品适配 | 父、主叶、间隔子项与3整参数合计25处已知拒绝；另3个RAW类型参数也拒绝 | 不是已验收补丁，更不是全部必要修改清单 |
 | AP拍摄序列 | 明确4／16计数、逐帧进度、间隔timer、完成判断、取消／清理 | 原代码已核对，完整触发／capture订阅链未全部闭合 |
 | AP→CP | `0x40ee`配置、`0x40ef`清理；原12B报文与CP原表能对应 | 仅静态接口证据，未执行CP RTOS |
 | CP拍摄控制 | Trinity参数保存、特殊capture-mode约束、序号／结束／末帧条件及下游参数消费者 | 尚不等于执行器移动或曝光前已稳定 |
+| CMOS控制 | 原IMX684共用SetExposure／SetRead／提交已接入拍摄代码，参数确实进入descriptor | 静态已核；PSMS到达条件、4／16帧与物理读出未验证 |
 | 位移执行 | 尚未确认绝对XY／半像素目标、4／16两套轨迹及到位反馈与曝光许可的闭环 | **未验证，主要阻塞** |
 | RAW／组信息 | 原MPR读MakerNote `0x202f`、原AP读组ID／当前帧／总数，RAW writer承载上游MakerNote | PSMS编码producer、4／16张实际ARW写出／解码尚未验证 |
 | 合成 | 本轮不证明机内合成；若采用电脑流程，还需验证FX30文件识别和实际合成消费 | 未验证 |
 
-专题：[AP序列](ap-sequence.md)、[CP／IBIS](cp-ibis.md)、[执行器最后消费者](actuator-boundary.md)、[RAW保存](raw-storage.md)、[产品原规则](product-rules.md)。关键字段与检查结果见[evidence.json](evidence.json)。
+专题：[AP序列](ap-sequence.md)、[CP／IBIS](cp-ibis.md)、[CMOS入口](cmos-entry.md)、[执行器最后消费者](actuator-boundary.md)、[RAW保存](raw-storage.md)、[产品原规则](product-rules.md)。关键字段与检查结果见[evidence.json](evidence.json)。
 
 ## 说明它值得继续研究的源证据
 

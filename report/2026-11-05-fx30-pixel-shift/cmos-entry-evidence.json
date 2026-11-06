@@ -1,0 +1,481 @@
+{
+  "date": "2026-11-06",
+  "scope": "offline original source investigation; no VM/device/patch",
+  "sources": {
+    "cp": {
+      "bytes": 17220776,
+      "sha256": "2877ba56332e9157bfea7610b2ac8561e6edfbea9c26ff8bafa0531f8fe3a247",
+      "address": "CPVA=file_offset+0x108000; Thumb"
+    },
+    "appfw": {
+      "bytes": 79032104,
+      "sha256": "72d9136ff0ace1a10220f3da354fb61b1b8aa61236b62f5a42d5cbe4afb24883",
+      "address": "ELF VA; fragment file offsets explicitly given"
+    }
+  },
+  "cp_contracts": {
+    "bytes": {
+      "0x8e5b18": {
+        "hex": "0b6b",
+        "decoded": "ldr r3, [r1, #0x30]"
+      },
+      "0x8e5b64": {
+        "hex": "4b6b",
+        "decoded": "ldr r3, [r1, #0x34]"
+      },
+      "0x8e5bb8": {
+        "hex": "d1f838c0",
+        "decoded": "ldr.w ip, [r1, #0x38]"
+      },
+      "0x8e5c06": {
+        "hex": "cb6b",
+        "decoded": "ldr r3, [r1, #0x3c]"
+      },
+      "0x8e5c38": {
+        "hex": "d3f8b830",
+        "decoded": "ldr.w r3, [r3, #0xb8]"
+      },
+      "0x8e5ce8": {
+        "hex": "096c",
+        "decoded": "ldr r1, [r1, #0x40]"
+      },
+      "0x8e5ec2": {
+        "hex": "dcf8d4c0",
+        "decoded": "ldr.w ip, [ip, #0xd4]"
+      },
+      "0x8e5ece": {
+        "hex": "dcf8d8c0",
+        "decoded": "ldr.w ip, [ip, #0xd8]"
+      },
+      "0x352db8": {
+        "hex": "d4f83405",
+        "decoded": "ldr.w r0, [r4, #0x534]"
+      },
+      "0x352dbc": {
+        "hex": "0128",
+        "decoded": "cmp r0, #1"
+      },
+      "0x352dd6": {
+        "hex": "b1f800a0",
+        "decoded": "ldrh.w sl, [r1]"
+      },
+      "0x352dea": {
+        "hex": "b1f80680",
+        "decoded": "ldrh.w r8, [r1, #6]"
+      },
+      "0x352df4": {
+        "hex": "b1f80490",
+        "decoded": "ldrh.w sb, [r1, #4]"
+      },
+      "0x352dfe": {
+        "hex": "4d7a",
+        "decoded": "ldrb r5, [r1, #9]"
+      },
+      "0x352e74": {
+        "hex": "81f80290",
+        "decoded": "strb.w sb, [r1, #2]"
+      },
+      "0x352e98": {
+        "hex": "81f802a0",
+        "decoded": "strb.w sl, [r1, #2]"
+      },
+      "0x353312": {
+        "hex": "bbf80200",
+        "decoded": "ldrh.w r0, [fp, #2]"
+      },
+      "0x3533a2": {
+        "hex": "9bf80600",
+        "decoded": "ldrb.w r0, [fp, #6]"
+      },
+      "0x3533d4": {
+        "hex": "9bf80a10",
+        "decoded": "ldrb.w r1, [fp, #0xa]"
+      },
+      "0x3534ba": {
+        "hex": "9bf80e00",
+        "decoded": "ldrb.w r0, [fp, #0xe]"
+      },
+      "0x3534d2": {
+        "hex": "bbf81000",
+        "decoded": "ldrh.w r0, [fp, #0x10]"
+      },
+      "0x353510": {
+        "hex": "9bf81220",
+        "decoded": "ldrb.w r2, [fp, #0x12]"
+      },
+      "0x8e8c54": {
+        "hex": "f0b5",
+        "decoded": "push {r4, r5, r6, r7, lr}"
+      },
+      "0x8e8c94": {
+        "hex": "008b",
+        "decoded": "ldrh r0, [r0, #0x18]"
+      },
+      "0xa6fa6c": {
+        "hex": "04f5e871",
+        "decoded": "add.w r1, r4, #0x1d0"
+      },
+      "0xa6fa72": {
+        "hex": "76f640f8",
+        "decoded": "bl #0x8e5af6"
+      },
+      "0xa6faa6": {
+        "hex": "04f51171",
+        "decoded": "add.w r1, r4, #0x244"
+      },
+      "0xa6faae": {
+        "hex": "76f66ef8",
+        "decoded": "bl #0x8e5b8e"
+      },
+      "0xa6fae2": {
+        "hex": "76f6eef8",
+        "decoded": "bl #0x8e5cc2"
+      },
+      "0xa6fb82": {
+        "hex": "76f69bf9",
+        "decoded": "bl #0x8e5ebc"
+      },
+      "0xa6fb86": {
+        "hex": "0528",
+        "decoded": "cmp r0, #5"
+      },
+      "0x43f186": {
+        "hex": "06f29c64",
+        "decoded": "addw r4, r6, #0x69c"
+      },
+      "0x43f18c": {
+        "hex": "30f268f4",
+        "decoded": "bl #0xa6fa60"
+      },
+      "0x43f1a8": {
+        "hex": "30f273f4",
+        "decoded": "bl #0xa6fa92"
+      },
+      "0x4489ae": {
+        "hex": "9df0a2f0",
+        "decoded": "bl #0x8e5af6"
+      },
+      "0x4489c8": {
+        "hex": "9df0e1f0",
+        "decoded": "bl #0x8e5b8e"
+      },
+      "0x4489ce": {
+        "hex": "27f27ef0",
+        "decoded": "bl #0xa6face"
+      },
+      "0x8e919e": {
+        "hex": "00201870587005207047",
+        "meaning": "complete unknown query +d4 clears2 bytes and returns5"
+      },
+      "0x8e91a0": {
+        "hex": "1870",
+        "decoded": "strb r0, [r3]"
+      },
+      "0x8e91a2": {
+        "hex": "5870",
+        "decoded": "strb r0, [r3, #1]"
+      },
+      "0x8e91a4": {
+        "hex": "0520",
+        "decoded": "movs r0, #5"
+      },
+      "0x8e91a6": {
+        "hex": "7047",
+        "decoded": "bx lr"
+      },
+      "0x8e91aa": {
+        "hex": "c3e90000",
+        "decoded": "strd r0, r0, [r3]"
+      },
+      "0x8e91ae": {
+        "hex": "9860",
+        "decoded": "str r0, [r3, #8]"
+      },
+      "0x30e230": {
+        "hex": "f0b5",
+        "decoded_mnemonic": "push"
+      },
+      "0x30e23a": {
+        "hex": "46f63878",
+        "decoded_mnemonic": "movw"
+      },
+      "0x30e240": {
+        "hex": "c0f21f18",
+        "decoded_mnemonic": "movt"
+      },
+      "0x30e244": {
+        "hex": "207a",
+        "decoded_mnemonic": "ldrb"
+      },
+      "0x30e274": {
+        "hex": "99f8b810",
+        "decoded_mnemonic": "ldrb.w"
+      },
+      "0x30e298": {
+        "hex": "1721",
+        "decoded_mnemonic": "movs"
+      },
+      "0x30e2ca": {
+        "hex": "4ff69042",
+        "decoded_mnemonic": "movw"
+      },
+      "0x30e2d0": {
+        "hex": "c2f24302",
+        "decoded_mnemonic": "movt"
+      },
+      "0x30e304": {
+        "hex": "c8f83411",
+        "decoded_mnemonic": "str.w"
+      },
+      "0x30e318": {
+        "hex": "e068",
+        "decoded_mnemonic": "ldr"
+      },
+      "0x30e31a": {
+        "hex": "c8f82001",
+        "decoded_mnemonic": "str.w"
+      },
+      "0x30d6de": {
+        "hex": "c5f82031",
+        "decoded_mnemonic": "str.w"
+      },
+      "0x821a66": {
+        "hex": "0128",
+        "decoded_mnemonic": "cmp"
+      },
+      "0x821a6a": {
+        "hex": "1928",
+        "decoded_mnemonic": "cmp"
+      },
+      "0x821a88": {
+        "hex": "0120",
+        "decoded_mnemonic": "movs"
+      },
+      "0xa63dbe": {
+        "hex": "4cf6d814",
+        "decoded_mnemonic": "movw"
+      },
+      "0xa63dc2": {
+        "hex": "c0f22b14",
+        "decoded_mnemonic": "movt"
+      },
+      "0xa63de4": {
+        "hex": "04f10800",
+        "decoded_mnemonic": "add.w"
+      },
+      "0x427f3c": {
+        "hex": "3bf23df7",
+        "decoded_mnemonic": "bl"
+      },
+      "0x427f5a": {
+        "hex": "1720",
+        "decoded_mnemonic": "movs"
+      },
+      "0x427f5e": {
+        "hex": "c6e95501",
+        "decoded_mnemonic": "strd"
+      },
+      "0x427f9a": {
+        "hex": "06f12000",
+        "decoded_mnemonic": "add.w"
+      },
+      "0x427fa2": {
+        "hex": "3bf2d6f3",
+        "decoded_mnemonic": "bl"
+      },
+      "0x429dac": {
+        "hex": "b8f1170f",
+        "decoded_mnemonic": "cmp.w"
+      },
+      "0x429dc4": {
+        "hex": "c5f89c01",
+        "decoded_mnemonic": "str.w"
+      },
+      "0x429e8e": {
+        "hex": "c5e9556a",
+        "decoded_mnemonic": "strd"
+      },
+      "0x429e92": {
+        "hex": "c5f840b1",
+        "decoded_mnemonic": "str.w"
+      },
+      "0xa63758": {
+        "hex": "d4f83401",
+        "decoded_mnemonic": "ldr.w"
+      },
+      "0xa63764": {
+        "hex": "d4f82001",
+        "decoded_mnemonic": "ldr.w"
+      },
+      "0x429bce": {
+        "hex": "d5f82041",
+        "decoded_mnemonic": "ldr.w"
+      },
+      "0x8e91a8": {
+        "hex": "0020c3e90000986005207047",
+        "meaning": "complete unknown query +d8 clears3 words and returns5"
+      },
+      "0xa6faec": {
+        "hex": "1af045bb",
+        "meaning": "opaque epilogue tail-call a8a17a; required by CPU-local wrapper test"
+      }
+    },
+    "vtable_words": {
+      "0xd10c6c": "0x8e8a4f",
+      "0xd10c7c": "0x352dad",
+      "0xd10c80": "0x8e7aff",
+      "0xd10c84": "0x3532e9",
+      "0xd10c88": "0x353685",
+      "0xd10c8c": "0x35388d",
+      "0xd10d04": "0x8e8c55",
+      "0xd10d0c": "0x8e8fab",
+      "0xd10d10": "0x8e906d",
+      "0xd10d1c": "0x8e919d",
+      "0xd10d20": "0x8e919f",
+      "0xd10d24": "0x8e91a9",
+      "0xd10d28": "0x8e91b5",
+      "0xd10d2c": "0x8e91b9",
+      "0xd10d30": "0x8e8343",
+      "0xd10d34": "0x8e91fd",
+      "0xd10d38": "0x8e845f",
+      "0xd10c90": "0x8e8147"
+    },
+    "descriptor_commands": {
+      "0x1123e2c": "0x12",
+      "0x1123e30": "0x13",
+      "0x1123e3c": "0x16",
+      "0x1123e40": "0x17",
+      "0x1123e98": "0x2d",
+      "0x1123e9c": "0x2e",
+      "0x1123ea0": "0x2f"
+    },
+    "command_tables": {
+      "0x1035f18": [
+        "0x4014",
+        "0x30e231",
+        "0x1",
+        "0x0",
+        "0x3170cd"
+      ],
+      "0x1035d88": [
+        "0x4008",
+        "0x30d6a9",
+        "0x1",
+        "0x0",
+        "0x315fe1"
+      ]
+    }
+  },
+  "ap_fragments": [
+    {
+      "name": "request-capture",
+      "va_start": "0x2db76d4",
+      "va_end": "0x2db7840",
+      "file_offset": "0x2db76d4",
+      "length": 364,
+      "sha256": "523c156a21050f1ab217d08db2a39ae47cbb86aae41521bb1ab0b9f0fac27f1b"
+    },
+    {
+      "name": "event-send-wrapper",
+      "va_start": "0x2737e44",
+      "va_end": "0x2737e4c",
+      "file_offset": "0x2737e44",
+      "length": 8,
+      "sha256": "c3077fe80d9017d19c26f45600294c66e3d606cb337f8d25e3800da19082ca60"
+    },
+    {
+      "name": "event-send",
+      "va_start": "0x2eafc04",
+      "va_end": "0x2eafd08",
+      "file_offset": "0x2eafc04",
+      "length": 260,
+      "sha256": "e79fcf805335e1eed8a7676a9f41dfc42f32fec3798ae105d575cdc195da82b4"
+    },
+    {
+      "name": "capture-command",
+      "va_start": "0x27175dc",
+      "va_end": "0x2717608",
+      "file_offset": "0x27175dc",
+      "length": 44,
+      "sha256": "aab6b78a28ff229dd68a0b57e0b1114e6528ff60dc8a3b6b2b8eaf805c171431"
+    },
+    {
+      "name": "capture-factory",
+      "va_start": "0x2c36dc0",
+      "va_end": "0x2c36e20",
+      "file_offset": "0x2c36dc0",
+      "length": 96,
+      "sha256": "59f7234e19590497781848cb7f604ecbd74a0df2f689b8e0a400f81bf5139d15"
+    },
+    {
+      "name": "capture-constructor",
+      "va_start": "0x2c36a9c",
+      "va_end": "0x2c36b58",
+      "file_offset": "0x2c36a9c",
+      "length": 188,
+      "sha256": "6ea35db4905ae27c3e0b85b9a6fbef38e7cb655ecf5fd57a14d42e974a379277"
+    },
+    {
+      "name": "capture-run",
+      "va_start": "0x2dcd404",
+      "va_end": "0x2dcd53c",
+      "file_offset": "0x2dcd404",
+      "length": 312,
+      "sha256": "69e2c907ee2c5ac1dcbcf9dc0d3274945fc92cb38f3e560079a39da70a4c842a"
+    },
+    {
+      "name": "capture-wrapper",
+      "va_start": "0x2dd87a4",
+      "va_end": "0x2dd87e4",
+      "file_offset": "0x2dd87a4",
+      "length": 64,
+      "sha256": "928ace5673115cb36e99795f33688d45f093cae47d0828c6a2557dd67f596635"
+    },
+    {
+      "name": "capture-builder",
+      "va_start": "0x2e35f5c",
+      "va_end": "0x2e36050",
+      "file_offset": "0x2e35f5c",
+      "length": 244,
+      "sha256": "8793c54a73bb9ce111f46e151944af8ee85cc2a4c1154ecb0d39251cda9088a2"
+    },
+    {
+      "name": "selector-getters",
+      "va_start": "0x29300d0",
+      "va_end": "0x293010c",
+      "file_offset": "0x29300d0",
+      "length": 60,
+      "sha256": "fbafac21afc9ad80a19079438193339f0e2749afd010639c1b7669c08f66ad2e"
+    }
+  ],
+  "findings": {
+    "generic_cmos_mode_exposure_read_submission_entries": "confirmed_static_real_parameter_consumption",
+    "dedicated_psms_cmos_mode_or_phase": "not_confirmed",
+    "normal_capture_mode17_local_acceptance": "mask0x2043fc90 bit0x17 clear; not a capability result",
+    "capture_mode17_sensor_table_index": "different_namespaces; no mapping established",
+    "AP_request_capture_to_capture_start_subscriber": "not_closed",
+    "LiroSeq_L_to_snapshot_S_copy": "not_closed",
+    "mode17_to_imx684_read_path": "not_closed",
+    "unknown_query_plus_d4_d8": "returns5 but method meaning unknown; not PSMS rejection evidence"
+  },
+  "cpu_local_wrapper_test": {
+    "cases": 6,
+    "result": "PASS_original_wrapper_forwarding",
+    "original_entries": [
+      "0xa6fa92",
+      "0xa6face"
+    ],
+    "external_stubs": [
+      "0x8e5838",
+      "0x8e5b8e",
+      "0x8e5be4",
+      "0x8e5cc2",
+      "0xa8a17a"
+    ],
+    "sensor_driver_executed": false,
+    "source": "local research verify_cmos_wrappers.py; final checker performs no instruction execution"
+  },
+  "pixel_shift_verified": false,
+  "capture_verified": false,
+  "physical_asic_compatibility_verified": false
+}

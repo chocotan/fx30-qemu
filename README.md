@@ -1,5 +1,7 @@
 # FX30 QEMU 运行时（ILME-FX30 6.01）
 
+> **实机测试前必须清理 WBI：任何固件修改后（包括补丁部署、更新和恢复），上实机测试前都必须清理 WBI（Warm Boot Image，快速启动镜像），避免从旧快照恢复并继续运行旧代码。** 清理前保留原始值和恢复方案；按目标机型、固件版本已验证的流程操作，并读回确认旧镜像已失效，再完整冷启动并核对实际加载的新代码。不能只看命令返回成功，也不能因为以前清过就跳过本次检查。FX30 6.01 的已验证失效与读回步骤见[实机连拍部署记录](report/2026-11-04-fx30-device-burst/README.md)，机制与误判边界见[WBI 兼容性报告](report/2026-11-04-fx30-libjit-wbi/README.md)。现有部署／恢复脚本只检查 WBI，不会自动清理；其它机型不可照搬 FX30 的分区号、偏移或命令。
+
 在 Linux 电脑的隔离 QEMU 中启动 Sony FX30 6.01 原厂系统，显示原厂拍摄页面，并通过原输入回调操作 MENU。实验 profile 已支持 **XAVC HS 4K 29.97p／25p**，也保留原 Drive Mode 的四档连拍速度设置。
 
 **基础菜单验收（2026-11-04）：原 HS4K 菜单可确认29.97p／25p，帧率往返、格式重入与四档记录画质通过；原连拍菜单的Hi+、Hi、Mid、Lo也已验证。** 拍摄页面、MENU 和原输入链已于 2026-11-02 通过验收。取景区域保持黑色，CMOS、拍照、录像和成片尚未验证；较长多轮菜单切换仍存在消息池等待。
@@ -8,11 +10,19 @@
 
 [真机连拍文件部署（2026-11-04）](report/2026-11-04-fx30-device-burst/README.md)：已清WBI旧头并读回512B全零，以原生pwrite只改7个数据字节；完整79032104B设备文件已读回，与QEMU v7候选逐字节一致（SHA `ab0333be…`）。`/usr`恢复只读，工具清理验证通过；完整断电后菜单及实际连拍尚待验收。HEVC和合并库未写入真机。
 
+[libJit/WBI兼容性（2026-11-04）](report/2026-11-04-fx30-libjit-wbi/README.md)：FX30同款root已于2026-10-18实机走通，后续直接复用。已完成FX30发布内核及官方清头工具核对；后续实机写入及读回见上方部署记录。
+
 | 原厂拍摄页面 | 按 MENU 后的原厂菜单 |
 |---|---|
 | ![FX30 拍摄页面](docs/images/fx30-shooting.png) | ![FX30 MENU](docs/images/fx30-menu.png) |
 
 两图来自同一次原固件运行的 QMP `screendump`。原 AP 绘制字体、图片和控件；菜单不是主机重新绘制的替代界面。截图摘要与输入/ramfb 消费记录见 [验收证据](validation/evidence/ui-acceptance.json)，原因与实现见 [技术报告](report/2026-11-02-fx30-qemu-bringup/README.md)。
+
+## Open Gate（2026-11-04，尚未实现）
+
+已从FX30原CP确认6192×4128及3096×2064的3:2主帧记录，但完整有效区域和连续读出尚未证实。原AP的movie 3:2值会触发CP发布断言；普通MPR、固定CreateCh及HEVC二级配置也没有现成3:2项。当前虚拟CMOS→编码→原MPR/Fsys录像数据链尚未接通，Open Gate录像未实现。另已完成[8字节派生CP选模实验](report/2026-11-04-fx30-opengate/cp-experiment.md)：原Thumb代码实际查询并返回3:2候选`5002`、原能力拒绝与0820回退保留，原patcher实际写入后25项descriptor内容改变。局部CPU验证不代表CP系统启动或持续出帧。[深入review](report/2026-11-04-fx30-opengate/review.md)另复现了kind23路径5002→不存在的5004，当前候选须先修后继选模；其余输入回传、消息owner和CMOS问题也已列明。
+
+[调查结果、复核工具与具体阻塞](report/2026-11-04-fx30-opengate/README.md) · [机器证据](report/2026-11-04-fx30-opengate/evidence.json)。所有Open Gate／capture／recording验收标志保持false；原静态尺寸不代表物理硬件不可能，也不算功能已完成。
 
 ## 视频对焦模式（2026-11-05，QEMU设置链通过）
 
@@ -173,6 +183,7 @@ python3 tools/run-ui.py --seconds 25 --key ENTER --key MENU --name shooting-and-
 | 显示 | 原 GPE 请求实际写像素，OSD 在原 bitmap 锁保护下读当前像素，ramfb 消费后 QMP 截图 |
 | 虚拟卡 | 独立 128 MiB FAT 文件；原 Fsys 挂载 RM3，并创建原数据库/媒体目录 |
 | 声表 | FX30 官方静态声表、原 AP 动态 PCM，经真实复制和逐字节读回后注册 |
+| Open Gate | 录像尚未实现；已完成8字节CP选模及局部原Thumb执行实验，实际full-FOV／编码／成片仍未验收 |
 | CMOS、真实镜头、AF、拍照录像 | 本阶段没有实现/验收 |
 | 设置与虚拟卡跨次持久化 | 未验收；每次启动复制独立的空虚拟卡 |
 
@@ -185,7 +196,9 @@ bash tools/test-ui.sh
 python3 -m pytest runtime/analysis/test_*.py -q
 ```
 
-当前结果：6 项 ASan/UBSan 内容自检通过，Python 回归 **142 passed**（本机提供固定原件，无skip）；guest 注入库及辅助程序仅依赖至 `GLIBC_2.17`，可在原 glibc 2.25 中加载。公开checkout没有原固件时，相关私有原件集成测试会skip；可显式设置 `FX30_APPFW=/path/to/original/appFw.so APPFW_ORIGINAL=/path/to/original/appFw.so` 再运行完整回归。
+2026-11-06 提交前的 Python 集中回归为 **418 passed、5 subtests passed，0 skipped**（78.05 秒，本机提供固定原件与可选 Unicorn 2.1.4）；传感器检查器的10项自检及 CMOS 入口的76处字节、18个虚表槽、7条 descriptor 命令、2张命令表、10段 AP 摘要复核通过。既有6项 ASan/UBSan 内容自检结果保留；guest 运行代码本轮未改，未重复构建或运行菜单 VM。注入库及辅助程序仅依赖至 `GLIBC_2.17`，可在原 glibc 2.25 中加载。
+
+公开 checkout 缺原固件或可选 CPU 工具时，相关集成项明确 skip。AP 原件可由 `FX30_APPFW`／`APPFW_ORIGINAL` 指定；CP 补丁测试读取 `FX30_CP`，CP CPU 测试读取 `FX30_CPAPP`，MPR 测试读取 `FX30_LIBMPR`。组合库测试另需本仓库 `runtime/analysis/ui-originals/appFw.so` 与 `runtime/analysis/appfw-hevc30/appFw.so`；codec 测试仍需研究工作区的私有 `scratch/fx30-qemu-work/` 原件布局。环境变量不能代替这些固定路径前提。Unicorn 安装与 `PYTHONPATH` 设置见[CP实验复现](report/2026-11-04-fx30-opengate/cp-experiment.md)。
 
 `./start.sh shell --command 'uname -a'` 和 `./start.sh app --tap` 保留为内核/基线应用诊断入口；上面的 UI 工具启用本次已验收的完整 UI 服务与显示配置。需要自行编译 QEMU 时使用 [build-qemu.sh](build-qemu.sh)。
 

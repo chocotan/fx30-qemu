@@ -1,0 +1,369 @@
+{
+  "profile": "fx30-cp-movie-5002-experiment-v1",
+  "source_sha256": "2877ba56332e9157bfea7610b2ac8561e6edfbea9c26ff8bafa0531f8fe3a247",
+  "candidate_sha256": "b773ff43e75d34efcad1cb1a2ac031ef3d51a6c4420d398aa8bd08b5b11c2ab3",
+  "patch_bytes": 8,
+  "evidence_type": "bounded local original/derived Thumb function execution in Unicorn",
+  "fixture": "initialized controller, original vtable/mode table and read-only global slot; constructor/RTOS did not run",
+  "mapper_original": {
+    "entry_va": 4635648,
+    "stop_va": 536932352,
+    "trap": "method_return",
+    "r0": 2176,
+    "instructions": 91,
+    "unicorn_version": "2.1.4",
+    "executed_ranges": [
+      [
+        9345510,
+        9345544
+      ],
+      [
+        4635648,
+        4636116
+      ],
+      [
+        9328696,
+        9328706
+      ],
+      [
+        9329016,
+        9329026
+      ],
+      [
+        9342146,
+        9342196
+      ]
+    ],
+    "descriptor_write_count": 0,
+    "memory_policy": "default RO; exact PC/read/write allowlists; no MMIO",
+    "capability_queries": [
+      2176
+    ],
+    "args": [
+      0,
+      2,
+      0,
+      0
+    ],
+    "blocked_mode": 0,
+    "mode_id": 2176
+  },
+  "mapper_derived": {
+    "entry_va": 4635648,
+    "stop_va": 536932352,
+    "trap": "method_return",
+    "r0": 20482,
+    "instructions": 196,
+    "unicorn_version": "2.1.4",
+    "executed_ranges": [
+      [
+        9345510,
+        9345544
+      ],
+      [
+        4635648,
+        4636116
+      ],
+      [
+        9328696,
+        9328706
+      ],
+      [
+        9329016,
+        9329026
+      ],
+      [
+        9342146,
+        9342196
+      ]
+    ],
+    "descriptor_write_count": 0,
+    "memory_policy": "default RO; exact PC/read/write allowlists; no MMIO",
+    "capability_queries": [
+      20482
+    ],
+    "args": [
+      0,
+      2,
+      0,
+      0
+    ],
+    "blocked_mode": 0,
+    "mode_id": 20482
+  },
+  "derived_original_fallback": {
+    "entry_va": 4635648,
+    "stop_va": 536932352,
+    "trap": "method_return",
+    "r0": 2080,
+    "instructions": 251,
+    "unicorn_version": "2.1.4",
+    "executed_ranges": [
+      [
+        9345510,
+        9345544
+      ],
+      [
+        4635648,
+        4636116
+      ],
+      [
+        9328696,
+        9328706
+      ],
+      [
+        9329016,
+        9329026
+      ],
+      [
+        9342146,
+        9342196
+      ]
+    ],
+    "descriptor_write_count": 0,
+    "memory_policy": "default RO; exact PC/read/write allowlists; no MMIO",
+    "capability_queries": [
+      20482,
+      2080
+    ],
+    "args": [
+      0,
+      2,
+      0,
+      0
+    ],
+    "blocked_mode": 20482,
+    "mode_id": 2080
+  },
+  "unchanged_control_branches": [
+    {
+      "entry_va": 4635648,
+      "stop_va": 4636074,
+      "trap": "movie_mapper_rejected",
+      "r0": 0,
+      "instructions": 272,
+      "unicorn_version": "2.1.4",
+      "executed_ranges": [
+        [
+          9345510,
+          9345544
+        ],
+        [
+          4635648,
+          4636116
+        ],
+        [
+          9328696,
+          9328706
+        ],
+        [
+          9329016,
+          9329026
+        ],
+        [
+          9342146,
+          9342196
+        ]
+      ],
+      "descriptor_write_count": 0,
+      "memory_policy": "default RO; exact PC/read/write allowlists; no MMIO",
+      "capability_queries": [
+        640
+      ],
+      "args": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "blocked_mode": 0,
+      "mode_id": null
+    },
+    {
+      "entry_va": 4635648,
+      "stop_va": 536932352,
+      "trap": "method_return",
+      "r0": 2848,
+      "instructions": 385,
+      "unicorn_version": "2.1.4",
+      "executed_ranges": [
+        [
+          9345510,
+          9345544
+        ],
+        [
+          4635648,
+          4636116
+        ],
+        [
+          9328696,
+          9328706
+        ],
+        [
+          9329016,
+          9329026
+        ],
+        [
+          9342146,
+          9342196
+        ]
+      ],
+      "descriptor_write_count": 0,
+      "memory_policy": "default RO; exact PC/read/write allowlists; no MMIO",
+      "capability_queries": [
+        2944,
+        2848
+      ],
+      "args": [
+        0,
+        4,
+        0,
+        0
+      ],
+      "blocked_mode": 0,
+      "mode_id": 2848
+    },
+    {
+      "entry_va": 4635648,
+      "stop_va": 536932352,
+      "trap": "method_return",
+      "r0": 10272,
+      "instructions": 404,
+      "unicorn_version": "2.1.4",
+      "executed_ranges": [
+        [
+          9345510,
+          9345544
+        ],
+        [
+          4635648,
+          4636116
+        ],
+        [
+          9328696,
+          9328706
+        ],
+        [
+          9329016,
+          9329026
+        ],
+        [
+          9342146,
+          9342196
+        ]
+      ],
+      "descriptor_write_count": 0,
+      "memory_policy": "default RO; exact PC/read/write allowlists; no MMIO",
+      "capability_queries": [
+        10368,
+        10272
+      ],
+      "args": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "blocked_mode": 0,
+      "mode_id": 10272
+    },
+    {
+      "entry_va": 4635648,
+      "stop_va": 4636074,
+      "trap": "movie_mapper_rejected",
+      "r0": 0,
+      "instructions": 16,
+      "unicorn_version": "2.1.4",
+      "executed_ranges": [
+        [
+          4635648,
+          4636116
+        ]
+      ],
+      "descriptor_write_count": 0,
+      "memory_policy": "default RO; exact PC/read/write allowlists; no MMIO",
+      "capability_queries": [],
+      "args": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "blocked_mode": 0,
+      "mode_id": null
+    }
+  ],
+  "staging": [
+    {
+      "entry_va": 3484708,
+      "stop_va": 3484792,
+      "trap": "before_post_patcher_business_call",
+      "r0": 0,
+      "instructions": 1040,
+      "unicorn_version": "2.1.4",
+      "executed_ranges": [
+        [
+          9345510,
+          9345544
+        ],
+        [
+          9339416,
+          9339464
+        ],
+        [
+          3484708,
+          3484792
+        ]
+      ],
+      "descriptor_write_count": 154,
+      "memory_policy": "default RO; exact PC/read/write allowlists; no MMIO",
+      "mode_id": 2176,
+      "controller_mode": 2176,
+      "index": 4,
+      "ordered_descriptor_bytes_sha256": "3dde1cff2c41426ff36e53e2c0daf142356b5fd1142bccbff4a94b1eb7344228"
+    },
+    {
+      "entry_va": 3484708,
+      "stop_va": 3484792,
+      "trap": "before_post_patcher_business_call",
+      "r0": 0,
+      "instructions": 1250,
+      "unicorn_version": "2.1.4",
+      "executed_ranges": [
+        [
+          9345510,
+          9345544
+        ],
+        [
+          9339416,
+          9339464
+        ],
+        [
+          3484708,
+          3484792
+        ]
+      ],
+      "descriptor_write_count": 154,
+      "memory_policy": "default RO; exact PC/read/write allowlists; no MMIO",
+      "mode_id": 20482,
+      "controller_mode": 20482,
+      "index": 19,
+      "ordered_descriptor_bytes_sha256": "b799b6f33817a5a2962e730dc4d89da69a1a7491dac6cb578305a605eed478b4"
+    }
+  ],
+  "changed_staged_descriptors": 25,
+  "mapper_to_staging": "host explicitly passes the verified return value to the next original method; complete intervening CP callflow not executed",
+  "source_geometry_record": {
+    "mode": "0x5002",
+    "width": 3096,
+    "height": 2064,
+    "continuous_full_field_verified": false
+  },
+  "cp_patch_cpu_verified": true,
+  "set_movie_format_to_mapper_executed": false,
+  "cp_system_executed": false,
+  "continuous_readout_verified": false,
+  "opengate_verified": false,
+  "capture_verified": false,
+  "recording_verified": false
+}
