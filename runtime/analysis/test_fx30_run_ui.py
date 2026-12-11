@@ -128,3 +128,60 @@ def test_runner_rejects_unsupported_exposure_input_or_mixed_profiles_before_vm(m
     with pytest.raises(SystemExit) as error:
         runpy.run_path(str(script),run_name='__main__')
     assert error.value.code==2
+
+
+def test_power_save_off_prepends_validated_stock_menu_sequence(tmp_path, monkeypatch):
+    source=Path(__file__).resolve().parents[2] / 'tools/run-ui.py'
+    script=tmp_path / 'tools/run-ui.py'
+    script.parent.mkdir()
+    script.write_bytes(source.read_bytes())
+    kit=tmp_path / 'runtime/analysis'
+    kit.mkdir(parents=True)
+    image=b'test cpio image'
+    (kit/'ui.cpio').write_bytes(image)
+    (kit/'ui-assets.json').write_text(json.dumps({'cpio': {
+        'size': len(image), 'sha256': hashlib.sha256(image).hexdigest()}}))
+    commands=[]
+
+    class Guest:
+        def __init__(self, run, *args, **kwargs):
+            run.mkdir(parents=True)
+            self.console=run/'console.log'
+            self.console.write_text('guest ready\n')
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def wait_ready(self, timeout):
+            pass
+
+        def run(self, command, timeout):
+            commands.append(command)
+            return b'ok\n',0
+
+        def screendump(self, path):
+            path.write_bytes(b'frame')
+
+    def convert(source, destination):
+        destination.write_bytes(source.read_bytes())
+
+    monkeypatch.setitem(sys.modules,'fx30_qemu',types.SimpleNamespace(Guest=Guest,ppm_to_png=convert))
+    monkeypatch.setattr(sys,'path',list(sys.path))
+    monkeypatch.setattr(sys,'argv',[str(script),'--seconds','0','--power-save-off','--key','MENU','--name','power-save-test'])
+    monkeypatch.setattr(time,'sleep',lambda seconds: None)
+    runpy.run_path(str(script),run_name='__main__')
+
+    presses=[]
+    for command in commands:
+        if not command.startswith("echo '"):
+            continue
+        code,status=command.split("'",2)[1].split()
+        if status == '1':
+            presses.append(code)
+    names=(['ENTER','SHUTTER_HALF','MENU','UP'] + ['DOWN']*21 +
+           ['ENTER','UP','UP','ENTER','UP','ENTER'] + ['MENU'])
+    key_codes={'MENU':'1ab','ENTER':'1ac','UP':'3','DOWN':'30','SHUTTER_HALF':'1f1'}
+    assert presses == [key_codes[name] for name in names]
