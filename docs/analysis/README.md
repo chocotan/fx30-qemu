@@ -31,6 +31,7 @@
 | [native-burst-menu-binary.md](native-burst-menu-binary.md) | 原连拍行、产品规则与菜单有效性 |
 | [native-burst-speed-binary.md](native-burst-speed-binary.md) | 原Hi+/Hi/Mid/Lo子项与速度产品支持 |
 | [menu-vpool-wait.md](menu-vpool-wait.md) | 已知长时消息池等待，原因与剩余证据 |
+| [power-save-blackout.md](power-save-blackout.md) | 空闲黑屏的节能原因、规避方法与对照验证 |
 | [fx30-bringup-findings.md](fx30-bringup-findings.md) | 更新包/分区、内核启动参数、相机 init 顺序、`libIMDB` 表布局的否定结论、`ld.so.preload` 依赖、应用前沿与单/双 vCPU 现象 |
 
 成果总报告在 [report/2026-11-02-fx30-qemu-bringup](../../report/2026-11-02-fx30-qemu-bringup/README.md)，

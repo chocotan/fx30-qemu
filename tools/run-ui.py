@@ -11,11 +11,16 @@ KIT=ROOT/'runtime/analysis'
 sys.path.insert(0,str(KIT))
 from fx30_qemu import Guest, ppm_to_png
 
+KEY_CODES={'MENU':'1ab','FN':'7095','ENTER':'1ac','UP':'3','DOWN':'30','LEFT':'15','RIGHT':'1af','EXPOSURE_MODE':'71c7','SHUTTER':'a7','SHUTTER_HALF':'1f1'}
+POWER_SAVE_OFF_KEYS=(['ENTER','SHUTTER_HALF','MENU','UP'] + ['DOWN']*21 +
+                     ['ENTER','UP','UP','ENTER','UP','ENTER'])
+
 p=argparse.ArgumentParser()
 p.add_argument('--seconds',type=int,default=60)
 p.add_argument('--smp',type=int,default=1)
 p.add_argument('--name',default='ui')
 p.add_argument('--key',action='append',default=[],choices=['MENU','FN','ENTER','UP','DOWN','LEFT','RIGHT','EXPOSURE_MODE','SHUTTER','SHUTTER_HALF'])
+p.add_argument('--power-save-off',action='store_true',help='navigate the stock menu once to set Power Save Start Time to Off before other keys')
 p.add_argument('--hold-ms',type=int,default=1000)
 p.add_argument('--settle-ms',type=int,default=2000,help='bounded delay after each original key press/release pair')
 p.add_argument('--burst-config',action='store_true',help='use the explicitly staged virtual BK4 burst configuration')
@@ -31,6 +36,7 @@ if 'EXPOSURE_MODE' in a.key and not a.pixel_shift:
     p.error('EXPOSURE_MODE requires the staged --pixel-shift input profile')
 if not 50 <= a.hold_ms <= 5000: p.error('--hold-ms must be 50..5000')
 if not 100 <= a.settle_ms <= 5000: p.error('--settle-ms must be 100..5000')
+keys=(POWER_SAVE_OFF_KEYS if a.power_save_off else [])+a.key
 assets=json.loads((KIT/'ui-assets.json').read_text())
 staged=assets.get('burst_config',{}).get('enabled',False)
 if staged != a.burst_config:
@@ -68,17 +74,16 @@ with Guest(run, KIT/'ui.cpio', smp=a.smp,extra_cmdline='fx30.run=1 memrsv=0x0002
             break
         time.sleep(1)
     input_failure=False
-    for index,key in enumerate(a.key if not fault else []):
+    for index,key in enumerate(keys if not fault else []):
         vm.screendump(run/('before-%02d.ppm'%index))
         ppm_to_png(run/('before-%02d.ppm'%index),run/('before-%02d.png'%index))
-        codes={'MENU':'1ab','FN':'7095','ENTER':'1ac','UP':'3','DOWN':'30','LEFT':'15','RIGHT':'1af','EXPOSURE_MODE':'71c7','SHUTTER':'a7','SHUTTER_HALF':'1f1'}
         for status in (1,0):
             command=("echo '%s %d' > /tmp/fx30-key.request.new; "
                      "mv /tmp/fx30-key.request.new /tmp/fx30-key.request; "
                      "sleep %s; tries=0; "
                      "while test -e /tmp/fx30-key.request && test $tries -lt 50; do "
                      "sleep 0.1; tries=$((tries + 1)); done; "
-                     "test ! -e /tmp/fx30-key.request"%(codes[key],status,a.hold_ms/1000))
+                     "test ! -e /tmp/fx30-key.request"%(KEY_CODES[key],status,a.hold_ms/1000))
             out,rc=vm.run(command,timeout=15)
             print('KEY',key,status,'consumed_rc',rc,flush=True)
             if rc:
