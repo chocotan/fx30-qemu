@@ -32,12 +32,31 @@ BASE_DTB = KIT / 'qemu-virt-board/virt-packed.dtb'
 
 DTB_ADDR = 0x400002000
 KERNEL_ADDR = 0x400080000
-INITRD_ADDR = 0x440000000
+# The initrd must not overlap the memrsv= workspaces. The memrsv parser correctly
+# memblock-reserves every region at boot, but free_initrd_mem() later returns the
+# initrd pages to the buddy allocator purely by address range, discarding the
+# reservation underneath them. Sony drivers then vm_insert_page() those same physical
+# pages (their stream buffers live inside the large :uc memrsv areas), and the
+# get_page() refcount increment lands on the slab inuse/active counter - both sit at
+# struct page +0x18 - corrupting slab accounting until BUG_ON(page->active >=
+# cachep->num) fires in mm/slab.c:2984. 0x440000000 was inside
+# memrsv=0xCFC00000@0x430400000:uc ([0x430400000, 0x500000000)); the camera window has
+# no contiguous hole large enough for the ramdisk, so the image goes into the extra
+# memory this board declares beyond the window, clear of the 8 KiB pin-control buffer
+# at 0x500000000.
+INITRD_ADDR = 0x500100000
 RAM_MB = 24576
 # Guest DDR bank declared to the kernel. The camera passes mem=4G, but that leaves only
 # ~240 MB usable once the memrsv= workspaces are reserved, which cannot hold the ramdisk.
-# The board therefore declares one extra GiB beyond the camera's 4 GiB window.
-DDR_BYTES = 0x140000000
+# The board therefore declares extra memory beyond the camera's 4 GiB window. It must
+# now be larger than one extra GiB: with the initrd no longer overlapping the memrsv
+# workspaces, the ~730 MiB ramdisk occupies normal memory while the initramfs is
+# unpacked, so the boot-time peak is roughly image + rootfs + kernel ~= 1.7 GiB on top
+# of the memrsv carve-outs. 5 GiB total leaves only ~1.3 GiB usable and the kernel
+# panics with "Out of memory and no killable processes" inside unpack_to_rootfs.
+# QEMU backs the machine lazily, so the larger declaration costs nothing on the host
+# unless the memory is actually touched.
+DDR_BYTES = 0x200000000
 
 # Sony iomap nodes: physical address -> fixed virtual address used by Sony's
 # address-conversion helpers (documented in the A7C2 runtime; the layout is a
